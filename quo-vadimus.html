@@ -168,6 +168,7 @@
     <option value="versions/v0/quo-vadimus.html">V0</option>
   </select>
   <span class="sub" id="subtitle"></span>
+  <button class="langbtn" id="romanbtn" onclick="toggleRomanTour()"></button>
   <button class="langbtn" id="langbtn" onclick="toggleLang()"></button>
 </header>
 <div id="wrap">
@@ -262,7 +263,7 @@ const NODES = {
 
   // ---- V0.4: Ökonomische Staatskunst eines Rivalen (MERC, CHOKE) ----
   MERC: {x:900,y:620, type:"convergence", chain:3, label:"Staatskapitalistische Subvention & Yuan-Unterbewertung → Überkapazität, Handels-Asymmetrie (China-Schock 2.0)", le:"State-capitalist subsidy & yuan undervaluation → overcapacity, trade asymmetry (China shock 2.0)", note:"ÖKONOMISCHE STAATSKUNST I — der externe Treiber, den LK bisher fehlte: LK wurde nur INTERN gespeist (S2). Ein subventionierter, unterbewerteter Rivale verriegelt nationale Alleingänge von außen UND deindustrialisiert handelbare Sektoren (der originale Autor-China-Schock — in MPWR ist Autor nur für Markups zitiert, NICHT für den Handelsschock; genau der fehlte als C-Treiber). Belege: Yuan 8,5% (IMF 7/2025) bis 18–25% (IMF-Update/Goldman 2026) unterbewertet; China 30% der Weltproduktion bei 13% Konsum; OECD — Stahl-Subvention 5× jeder andere Produzent; Exportvolumen 2025 doppeltes Welttempo, Q1 2026 +15%; „China-Schock 2.0“ in der EU bereits Politik (Überkapazitäts-Instrument). Das Leck (MERC→SEC): billige Güter heben den Konsumboden — wie AUT→SEC — selbst während sie Jobs zerstören. UMSTRITTEN bleibt, ob der Yuan heute aktiv gedrückt oder nur schwach gehalten wird; der Subventions-/Überkapazitäts-Kanal ist der robustere.", ne:"ECONOMIC STATECRAFT I — the external driver LK lacked: LK was fed only INTERNALLY (S2). A subsidized, undervalued rival bolts shut national go-it-alone moves from outside AND deindustrializes tradable sectors (the original Autor China shock — in MPWR Autor is cited only for markups, NOT for the trade shock; exactly that was missing as a C driver). Evidence: yuan 8.5% (IMF 7/2025) to 18–25% (IMF update/Goldman 2026) undervalued; China 30% of world manufacturing at 13% of consumption; OECD — steel subsidization 5× every other producer; 2025 export volume twice global pace, Q1 2026 +15%; 'China shock 2.0' already EU policy (overcapacity instrument). The leak (MERC→SEC): cheap goods raise the consumption floor — like AUT→SEC — even while they destroy jobs. CONTESTED is whether the yuan is actively pushed down today or merely held weak; the subsidy/overcapacity channel is the more robust one."},
-  CHOKE: {x:1010,y:1000, type:"convergence", chain:3, label:"Strategische Ressourcen-/Lieferketten-Chokepoints als Waffe (seltene Erden, Verarbeitung)", le:"Strategic resource/supply-chain chokepoints as a weapon (rare earths, processing)", note:"ÖKONOMISCHE STAATSKUNST II — das geopolitische Analogon zu FIN: kein Endpunkt, sondern eine DROSSEL am hellen Überschuss-Motor. Automation, Robotik und Energiewende hängen an Magneten/Chips/Verarbeitung, die ein Rivale lizenziert und kappen kann → bremst AUT an der Wurzel, bevor der Überschuss verteilt werden kann. Belege: April 2025 — MOFCOM-Lizenzpflicht auf 7 mittlere/schwere SE + alle Magnete (plus Gallium/Germanium/Graphit); Chinas Hebel sitzt in der VERARBEITUNG (Know-how, Skala, Umwelt-Toleranz), nicht nur im Erz; US-Magnetproduktion erst 2027–28 → maximales Hebelfenster; Okt-2025-Eskalation nur bis 11/2026 ausgesetzt, April-Regime bleibt scharf. Härtet ORD und senkt T3 (Hebel statt Regeln) — kann aber den hellen BLOC-Fork zünden (europäische strategische Autonomie, CRMA, Friend-Shoring; umstritten, kann ebenso fragmentieren).", ne:"ECONOMIC STATECRAFT II — the geopolitical analogue of FIN: not an endpoint but a THROTTLE on the bright surplus engine. Automation, robotics and the energy transition hang on magnets/chips/processing a rival licenses and can cut → it brakes AUT at the root, before the surplus can be distributed. Evidence: April 2025 — MOFCOM licensing on 7 medium/heavy rare earths + all magnets (plus gallium/germanium/graphite); China's leverage sits in PROCESSING (know-how, scale, environmental tolerance), not just ore; US magnet production not until 2027–28 → maximum leverage window; the Oct-2025 escalation only suspended until 11/2026, the April regime stays in force. Hardens ORD and lowers T3 (leverage over rules) — but can ignite the bright BLOC fork (European strategic autonomy, CRMA, friend-shoring; contested, can equally fragment)."},
+  CHOKE: {x:1010,y:1000, type:"convergence", chain:3, label:"Strategische Ressourcen-/Lieferketten-Chokepoints als Waffe (seltene Erden, Verarbeitung)", le:"Strategic resource/supply-chain chokepoints as a weapon (rare earths, processing)", note:"ÖKONOMISCHE STAATSKUNST II — das geopolitische Analogon zu FIN: kein Endpunkt, sondern eine DROSSEL am hellen Überschuss-Motor. Automation, Robotik und Energiewende hängen an Magneten/Chips/Verarbeitung, die ein Rivale lizenziert und kappen kann → bremst AUT an der Wurzel, bevor der Überschuss verteilt werden kann. Belege: April 2025 — MOFCOM-Lizenzpflicht auf 7 mittlere/schwere SE + alle Magnete (plus Gallium/Germanium/Graphit); Chinas Hebel sitzt in der VERARBEITUNG (Know-how, Skala, Umwelt-Toleranz), nicht nur im Erz; US-Magnetproduktion erst 2027–28 → maximales Hebelfenster; Okt-2025-Eskalation nur bis 10.11.2026 ausgesetzt (läuft sie aus, schnappt die extraterritoriale 0,1%-Lizenzpflicht zurück und erfasst einen Großteil der globalen Magnet-Lieferkette), April-Regime bleibt durchgehend scharf. Härtet ORD und senkt T3 (Hebel statt Regeln) — kann aber den hellen BLOC-Fork zünden (europäische strategische Autonomie, CRMA, Friend-Shoring; umstritten, kann ebenso fragmentieren).", ne:"ECONOMIC STATECRAFT II — the geopolitical analogue of FIN: not an endpoint but a THROTTLE on the bright surplus engine. Automation, robotics and the energy transition hang on magnets/chips/processing a rival licenses and can cut → it brakes AUT at the root, before the surplus can be distributed. Evidence: April 2025 — MOFCOM licensing on 7 medium/heavy rare earths + all magnets (plus gallium/germanium/graphite); China's leverage sits in PROCESSING (know-how, scale, environmental tolerance), not just ore; US magnet production not until 2027–28 → maximum leverage window; the Oct-2025 escalation only suspended until 10 Nov 2026 (if it lapses, the extraterritorial 0.1% licensing requirement snaps back and captures much of the global magnet supply chain), the April regime stays in force throughout. Hardens ORD and lowers T3 (leverage over rules) — but can ignite the bright BLOC fork (European strategic autonomy, CRMA, friend-shoring; contested, can equally fragment)."},
 
   // ---- V0.5: Digitale Fragilität / Offense-Dominanz (CYBER) ----
   CYBER: {x:60,y:-100, type:"convergence", chain:13, label:"Digitale Fragilität: Totaldigitalisierung × KI-beschleunigte Offensive → Angriffsfläche, Offense-Dominanz", le:"Digital fragility: total digitization × AI-accelerated offense → attack surface, offense-dominance", note:"FRAGILITÄTS-MOTOR III — neben FIN (finanziell) und CHOKE (physisch) der digitale: der ganze helle Überschuss läuft auf einem vernetzten Software-Untergrund (AUT, PLAT, KI-Bildung, digitale Koordination), und KI kippt die Offense-Defense-Balance. Vierte Janus-Fläche von A (neben B/ENT/AUT). Beleg: Claude Mythos Preview (Anthropic, 7.4.2026) — tausende Zero-Days (271 in Firefox, 181 mit Exploit), autonom geknackte 17-Jahre-FreeBSD-Lücke, zurückgehalten weil zu mächtig; General Rudd: NSA-Classified-Systeme im autorisierten Red-Team „in Stunden, nicht Wochen“ (11.6.2026). KNACKPUNKT = das Vorzeichen: dasselbe Modell ist dual-use (Offensive vs. Project Glasswing/Defensive); ob KI netto Angreifer oder Verteidiger stärkt, ist umstritten (CNAS) → A→CYBER trägt das Vorzeichen-Risiko. Bewusst NICHT verkabelt, um nicht zu verwässern: die Staatenwaffe (trägt G/ORD/CHOKE), Desinformation/Deepfakes (anderer Mechanismus, ggf. eigener Knoten über TRUST), die Finanz-Kaskade (trägt FIN).", ne:"FRAGILITY ENGINE III — beside FIN (financial) and CHOKE (physical), the digital one: the entire bright surplus runs on a networked software substrate (AUT, PLAT, AI education, digital coordination), and AI tips the offense-defense balance. The fourth Janus face of A (beside B/ENT/AUT). Evidence: Claude Mythos Preview (Anthropic, 7 Apr 2026) — thousands of zero-days (271 in Firefox, 181 with exploits), autonomously cracked a 17-year FreeBSD flaw, withheld because too powerful; General Rudd: NSA classified systems in an authorized red-team 'in hours, not weeks' (11 Jun 2026). THE CRUX = the sign: the same model is dual-use (offense vs. Project Glasswing/defense); whether AI net-empowers attackers or defenders is contested (CNAS) → A→CYBER carries the sign risk. Deliberately NOT wired, to avoid dilution: the state weapon (carried by G/ORD/CHOKE), disinformation/deepfakes (a different mechanism, possibly its own node via TRUST), the financial cascade (carried by FIN)."}
@@ -405,7 +406,7 @@ const EDGES = [
   {f:"MERC", t:"E", conf:"plausibel", pol:"+", mech:"Handelsschock → protektionistischer Backlash (Zölle, EU-Überkapazitäts-Instrument) → Druck zur Renationalisierung. Kann auch supranational kanalisiert werden (EU-Instrument → BLOC/T3) — beides läuft über denselben Schock.", me:"Trade shock → protectionist backlash (tariffs, EU overcapacity instrument) → pressure to renationalize. Can also be channeled supranationally (EU instrument → BLOC/T3) — both run off the same shock."},
   {f:"MERC", t:"SEC", conf:"umstritten", pol:"+", src:"Konsum- vs. Einkommens-Ungleichheit (H03)", mech:"DAS LECK (wie AUT→SEC): billige subventionierte Güter (Solar, EVs, Elektronik) heben den Konsum-/Gebrauchswert-Boden — der SEC-Boden steigt, selbst während dieselben Importe Jobs zerstören. Beidseitig, daher umstritten.", me:"THE LEAK (like AUT→SEC): cheap subsidized goods (solar, EVs, electronics) raise the consumption/use-value floor — the SEC floor rises even while the same imports destroy jobs. Two-sided, hence contested."},
   {f:"G", t:"CHOKE", conf:"belegt", pol:"+", src:"MOFCOM April 2025 (7 SE + Magnete, Ga/Ge/Graphit); CSIS 2026", mech:"Rückkehr der Machtpolitik → Weaponisierung der Lieferkette: Exportlizenzen auf seltene Erden und Magnete als Druckmittel.", me:"Return of power politics → weaponization of the supply chain: export licensing on rare earths and magnets as a coercive lever."},
-  {f:"CHOKE", t:"AUT", conf:"plausibel", pol:"-", src:"CSIS 2026 (US-Magnete erst 2027–28)", mech:"DROSSEL (geopolitisches FIN): Automation, Robotik und Energiewende hängen an Magneten/Chips/Verarbeitung, die ein Rivale lizenziert → bremst den Überschuss-Motor an der Wurzel, bevor er verteilt werden kann.", me:"THROTTLE (geopolitical FIN): automation, robotics and the energy transition hang on magnets/chips/processing a rival licenses → it brakes the surplus engine at the root, before it can be distributed."},
+  {f:"CHOKE", t:"AUT", conf:"plausibel", pol:"-", src:"CSIS K19 (US-Magnete erst 2027–28; China ~90% der SE-Verarbeitung, bei 19/20 strateg. Mineralien führender Raffineur)", mech:"DROSSEL (geopolitisches FIN): Automation, Robotik und Energiewende hängen an Magneten/Chips/Verarbeitung, die ein Rivale lizenziert → bremst den Überschuss-Motor an der Wurzel, bevor er verteilt werden kann. KONKRETES CLIFF: Am 10.11.2026 läuft die Aussetzung der Oktober-2025-Kontrollen aus — kehrt sie nicht zurück, schnappen die extraterritorialen 0,1%-Lizenzklauseln zurück: jedes weltweit gefertigte Produkt mit chinesischem SE-Anteil bräuchte dann eine MOFCOM-Lizenz. Das April-2025-Regime (7 SE + Magnete) blieb ohnehin durchgehend scharf.", me:"THROTTLE (geopolitical FIN): automation, robotics and the energy transition hang on magnets/chips/processing a rival licenses → it brakes the surplus engine at the root, before it can be distributed. CONCRETE CLIFF: on 10 Nov 2026 the suspension of the Oct-2025 controls expires — if it is not renewed, the extraterritorial 0.1% licensing clauses snap back: any product made anywhere with Chinese rare-earth content would then need a MOFCOM license. The April-2025 regime (7 rare earths + magnets) stayed in force throughout."},
   {f:"CHOKE", t:"T3", conf:"plausibel", pol:"-", mech:"Weaponisierte Interdependenz macht regelbasierte Koordination unmöglich — Hebel statt Regeln → senkt T3, wie ORD→T3. Überdeterminiert den Master-Schalter zusätzlich.", me:"Weaponized interdependence makes rule-based coordination impossible — leverage over rules → lowers T3, like ORD→T3. Further overdetermines the master switch."},
   {f:"CHOKE", t:"ORD", conf:"plausibel", pol:"+", mech:"Demonstrierter ökonomischer Zwang (Lizenz als Waffe) verfestigt die machtbasierte Ordnung — Stärke setzt sich durch, nicht Institutionen.", me:"Demonstrated economic coercion (the license as a weapon) entrenches the power-based order — strength prevails, not institutions."},
   {f:"CHOKE", t:"BLOC", conf:"umstritten", pol:"+", mech:"GEGEN-FORK: die Lieferdrohung kann europäische strategische Autonomie zünden (Critical Raw Materials Act, Friend-Shoring, Diversifizierung) — wie G→BLOC. Umstritten: kann ebenso national zersplittern.", me:"COUNTER-FORK: the supply threat can ignite European strategic autonomy (Critical Raw Materials Act, friend-shoring, diversification) — like G→BLOC. Contested: can equally splinter nationally."},
@@ -499,6 +500,52 @@ const NAVTXT={
   de:{search:"Knoten suchen", reset:"Ansicht zurücksetzen", jump:"Springen", noMatch:"Kein Treffer"},
   en:{search:"Search node", reset:"Reset view", jump:"Jump", noMatch:"No match"}
 };
+const ROMANTXT={
+  de:{toggle:"Roman", title:"Taktverlust — der Roman auf der Karte", chapter:"Kapitel", part:"Teil",
+      carries:"Roman „Taktverlust“", edgesLbl:"Kanten dieses Kapitels",
+      about:"31 Kapitel, Berlin 2029–2037: die Dystopie-Route als Biografie. Jede Wendung des Romans läuft über eine Kante dieser Karte — Kapitel durchblättern, Kante anklicken, Mechanismus lesen."},
+  en:{toggle:"Novel", title:"Taktverlust — the novel on the map", chapter:"Chapter", part:"Part",
+      carries:"Novel “Taktverlust”", edgesLbl:"Edges of this chapter",
+      about:"31 chapters, Berlin 2029–2037: the dystopia route as a biography. Every turn of the novel runs across an edge of this map — page through the chapters, click an edge, read the mechanism."}
+};
+const ROMAN={ // Taktverlust (Fassung 2): Kapitel → tragende Kanten. Destillat aus roman/anker/anker.json (privat); nur Nummern, Teile, Kanten-IDs — spoilerfrei.
+  1:{teil:"I",kanten:[["SEC","P"]]},
+  2:{teil:"I",kanten:[["A","B"]],sek:[["B","Bm"]]},
+  3:{teil:"I",kanten:[["HOU","SEC"]],sek:[["HOU","SOZ"]]},
+  4:{teil:"I",kanten:[["Bm","Au"]]},
+  5:{teil:"II",kanten:[["A","B"],["B","Bm"]]},
+  6:{teil:"II",kanten:[["B","Bw"]],sek:[["PLAT","MPWR"]]},
+  7:{teil:"II",kanten:[["B","Bw"],["Bw","C"]]},
+  8:{teil:"II",kanten:[["Bw","C"]],sek:[["A","B"]]},
+  9:{teil:"II",kanten:[["B","Bs"],["Bs","C"]]},
+  10:{teil:"II",kanten:[["SURP","DIST"]]},
+  11:{teil:"II",kanten:[["SEC","P"]]},
+  12:{teil:"III",kanten:[["ADL","C"]],sek:[["EDU","ADL"]]},
+  13:{teil:"III",kanten:[["A","AUT"]]},
+  14:{teil:"III",kanten:[["EDU","Au"]]},
+  15:{teil:"III",kanten:[["PLAT","MPWR"]],sek:[["A","B"]]},
+  16:{teil:"III",kanten:[["C","SEC"]],sek:[["SEC","P"]]},
+  17:{teil:"III",kanten:[["MPWR","DIST"]],sek:[["SURP","DIST"]]},
+  18:{teil:"IV",kanten:[["HOU","SEC"]],sek:[["HOU","SOZ"]]},
+  19:{teil:"IV",kanten:[["DIST","C"]],sek:[["MPWR","DIST"]]},
+  20:{teil:"IV",kanten:[["C","D"]],sek:[["P","E"]]},
+  21:{teil:"IV",kanten:[["C","D"],["TRUST","D"]]},
+  22:{teil:"IV",kanten:[["PLAT","MPWR"]],sek:[["MPWR","DIST"]]},
+  23:{teil:"IV",kanten:[["C","SOZ"],["SOZ","SEC"]]},
+  24:{teil:"IV",kanten:[["SPROT","SEC"]],sek:[["MED","SEC"]]},
+  25:{teil:"IV",kanten:[["MPWR","DIST"]],sek:[["PLAT","MPWR"]]},
+  26:{teil:"IV",kanten:[["OWN","DIST"],["LK","OWN"]],sek:[["ORD","T3"],["T3","LK"]]},
+  27:{teil:"IV",kanten:[["AUT","SEC"]]},
+  28:{teil:"V",kanten:[["AUT","SEC"],["MED","SEC"]]},
+  29:{teil:"V",kanten:[["CFT","FUND"],["FUND","DIST"]]},
+  30:{teil:"V",kanten:[["SOZ","D"]],sek:[["D","E"]]},
+  31:{teil:"V",kanten:[["SEC","P"],["A","ENT"]]}
+};
+const ROMAN_MAX=Math.max.apply(null,Object.keys(ROMAN).map(Number));
+const ROMAN_BY_EDGE={};
+Object.entries(ROMAN).forEach(([nr,ch])=>ch.kanten.forEach(([f,t])=>{
+  (ROMAN_BY_EDGE[f+"→"+t]=ROMAN_BY_EDGE[f+"→"+t]||[]).push(Number(nr));
+}));
 const PANELTXT={
   de:{legend:"Legende",analysis:"Analyse",filters:"Filter",active:"aktiv",open:"öffnen",close:"schließen"},
   en:{legend:"Legend",analysis:"Analysis",filters:"Filters",active:"active",open:"open",close:"close"}
@@ -1152,18 +1199,20 @@ const gNodes=el("g");gRoot.appendChild(gNodes);
 let focusId=null, focusEdgeId=null, activeLoopId="", activeRouteId="", routeTimers=[];
 let activeTrace=null;
 let distSimMode=0, activeSim=null;
+let activeChapter=0, hashMuted=true;
 
 function setClass(node,cls,on){node.classList.toggle(cls,!!on);}
 function clearHighlight(){
   focusId=null; focusEdgeId=null; activeLoopId=""; activeRouteId="";
   activeTrace=null;
   distSimMode=0; activeSim=null;
+  activeChapter=0;
   clearRouteSequence();
   clearDistSimClasses();
   document.documentElement.style.removeProperty("--focus-glow");
   document.documentElement.style.removeProperty("--loop-tint");
   document.querySelectorAll("#stage .dim,#stage .hot,#stage .loopTint,#stage .routeStep").forEach(node=>node.classList.remove("dim","hot","loopTint","routeStep"));
-  syncLoopSelect(); syncRouteButtons(); syncTraceButtons(); syncDistSimControl(); renderAnalysis(); applyFilters();
+  syncLoopSelect(); syncRouteButtons(); syncTraceButtons(); syncDistSimControl(); syncRomanBtn(); renderAnalysis(); applyFilters();
 }
 function highlight({nodes=new Set(),edges=new Set(),tint=null}={}){
   const hasFocus=nodes.size>0||edges.size>0;
@@ -1188,7 +1237,7 @@ function highlight({nodes=new Set(),edges=new Set(),tint=null}={}){
   updateMinimap();
 }
 function focusNode(id){
-  activeLoopId=""; activeRouteId=""; activeTrace=null; distSimMode=0; activeSim=null; clearRouteSequence(); clearDistSimClasses(); syncLoopSelect(); syncRouteButtons(); syncTraceButtons(); syncDistSimControl(); renderAnalysis(); applyFilters();
+  activeLoopId=""; activeRouteId=""; activeTrace=null; distSimMode=0; activeSim=null; activeChapter=0; clearRouteSequence(); clearDistSimClasses(); syncLoopSelect(); syncRouteButtons(); syncTraceButtons(); syncDistSimControl(); syncRomanBtn(); renderAnalysis(); applyFilters();
   focusId=id; focusEdgeId=null;
   const nodes=new Set([id]), edges=new Set();
   EDGES.forEach((edge,i)=>{
@@ -1205,7 +1254,7 @@ function edgeIndex(edge){
     (candidate.f===edge.f&&candidate.t===edge.t&&candidate.mech===edge.mech&&candidate.pol===edge.pol));
 }
 function focusEdge(edge,ei=edgeIndex(edge)){
-  activeLoopId=""; activeRouteId=""; activeTrace=null; distSimMode=0; activeSim=null; clearRouteSequence(); clearDistSimClasses(); syncLoopSelect(); syncRouteButtons(); syncTraceButtons(); syncDistSimControl(); renderAnalysis(); applyFilters();
+  activeLoopId=""; activeRouteId=""; activeTrace=null; distSimMode=0; activeSim=null; activeChapter=0; clearRouteSequence(); clearDistSimClasses(); syncLoopSelect(); syncRouteButtons(); syncTraceButtons(); syncDistSimControl(); syncRomanBtn(); renderAnalysis(); applyFilters();
   focusId=null; focusEdgeId=ei;
   const nodes=new Set([edge.f,edge.t]), edges=new Set();
   if(ei>-1) edges.add(ei);
@@ -1358,6 +1407,7 @@ const KREF={
   K16:"https://www.oecd.org/en/publications/oecd-employment-outlook-2025_194a947b-en.html",
   K17:"https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/tackling-eus-shrinking-workforce-better-education-more-women-jobs-skilled-migration-2025-06-11_en",
   K18:"https://www.eurofound.europa.eu/en/publications/all/online-platform-work-european-union-implications-working-conditions-access-to-information",
+  K19:"https://www.csis.org/analysis/rare-earth-export-restrictions-one-year-later",
   DE01:"https://doku.iab.de/forschungsbericht/2025/fb2325.pdf"
 };
 function linkify(t){return t.replace(/\b(K\d{2}|DE\d{2})\b/g,m=>KREF[m]
@@ -1376,6 +1426,7 @@ function showNode(id){
   if(ins.length){h+=`<div class="row"><div class="k">${U.caused}</div>`;
     ins.forEach(e=>h+=edgeLine(e,NL(NODES[e.f]),true));h+=`</div>`;}
   document.getElementById("detail").innerHTML=h;
+  setHash("n="+id);
 }
 function showEdge(e,ei=edgeIndex(e)){
   focusEdge(e,ei);
@@ -1385,7 +1436,12 @@ function showEdge(e,ei=edgeIndex(e)){
   h+=`<span class="tag" style="background:#222732;color:#cdd2da">${polLabel(e)}</span>`;
   h+=`<div class="row"><div class="k">${U.mechh}</div><span class="mech">${EM(e)}</span></div>`;
   if(e.src) h+=`<div class="row"><div class="k">${U.beleg}</div>${linkify(e.src)}</div>`;
+  const chs=ROMAN_BY_EDGE[e.f+"→"+e.t];
+  if(chs){const R=ROMANTXT[LANG];
+    h+=`<div class="row"><div class="k">📖 ${R.carries}</div>`+
+      chs.map(n=>`<button type="button" style="margin:4px 6px 0 0" onclick="showChapter(${n})">${R.chapter} ${n} · ${R.part} ${ROMAN[n].teil}</button>`).join("")+`</div>`;}
   document.getElementById("detail").innerHTML=h;
+  setHash("e="+e.f+"-"+e.t);
 }
 function polLabel(e){const T=POLTXT[LANG];return (e.pol==="+"?T.p:T.m)+(e.loop?T.loop:"");}
 function edgeLine(e,other,incoming){
@@ -1404,6 +1460,65 @@ function clearDetail(){
   clearHighlight();
   document.getElementById("detail").innerHTML=
   `<div class="empty">${UI[LANG].empty}</div><div class="hint">${UI[LANG].hint}</div>`;
+  setHash("");
+}
+
+// ===== Roman-Layer & Hash-Router (Deep-Links: #n=KNOTEN · #e=VON-NACH · #k=KAPITEL) =====
+function setHash(h){
+  if(hashMuted) return;
+  const target=h?"#"+h:location.pathname+location.search;
+  try{history.replaceState(null,"",target);}catch(_){if(h)location.hash=h;}
+}
+function applyHash(){
+  const m=location.hash.slice(1).match(/^(n|e|k)=([A-Za-z0-9_.-]+)$/);
+  if(!m) return;
+  if(m[1]==="n"){
+    if(NODES[m[2]]){centerOnNode(m[2]);showNode(m[2]);}
+  } else if(m[1]==="e"){
+    const i=m[2].indexOf("-"), f=m[2].slice(0,i), t=m[2].slice(i+1), ei=edgeIndexByPair(f,t);
+    if(ei>-1){centerOnNode(f);showEdge(EDGES[ei],ei);}
+  } else {
+    const n=Number(m[2]);
+    if(ROMAN[n]) showChapter(n);
+  }
+}
+window.addEventListener("hashchange",applyHash);
+function chLine(e){
+  const m=EM(e);
+  return `<div style="margin:6px 0;cursor:pointer" onclick='__se(${JSON.stringify(JSON.stringify(e))})'>
+    <span style="color:${CONFHEX[e.conf]}">${e.pol==="+"?"＋":"－"}</span> ${NL(NODES[e.f])} → ${NL(NODES[e.t])}
+    <div class="mech" style="color:var(--muted);font-size:11.5px;margin:2px 0 0 14px">${m.slice(0,90)}${m.length>90?"…":""}</div></div>`;
+}
+function showChapter(n){
+  const ch=ROMAN[n]; if(!ch) return;
+  activeLoopId=""; activeRouteId=""; activeTrace=null; distSimMode=0; activeSim=null; clearRouteSequence(); clearDistSimClasses(); syncLoopSelect(); syncRouteButtons(); syncTraceButtons(); syncDistSimControl(); renderAnalysis(); applyFilters();
+  focusId=null; focusEdgeId=null; activeChapter=n;
+  const pairs=(ch.kanten||[]).concat(ch.sek||[]);
+  const sets=loopSets({edges:pairs});
+  highlight({nodes:sets.nodes,edges:sets.edges,tint:"#c9a35a"});
+  const R=ROMANTXT[LANG];
+  let h=`<div class="title">📖 ${R.chapter} ${n} / ${ROMAN_MAX} · ${R.part} ${ch.teil}</div>`;
+  h+=`<span class="tag" style="background:#2e2611;color:#e0b341">Taktverlust</span>`;
+  let nav="";
+  if(ROMAN[n-1]) nav+=`<button type="button" onclick="showChapter(${n-1})">◀ ${R.chapter} ${n-1}</button>`;
+  if(ROMAN[n+1]) nav+=`<button type="button" onclick="showChapter(${n+1})">${R.chapter} ${n+1} ▶</button>`;
+  h+=`<div style="display:flex;gap:8px;margin:10px 0;flex-wrap:wrap">${nav}</div>`;
+  h+=`<div class="row"><div class="k">${R.edgesLbl}</div>`;
+  (ch.kanten||[]).forEach(([f,t])=>{const ei=edgeIndexByPair(f,t);if(ei>-1)h+=chLine(EDGES[ei]);});
+  h+=`</div><div class="hint" style="margin-top:10px">${R.about}</div>`;
+  document.getElementById("detail").innerHTML=h;
+  if(ch.kanten&&ch.kanten.length) centerOnNode(ch.kanten[0][0]);
+  setHash("k="+n);
+  syncRomanBtn();
+  updateMinimap();
+}
+function toggleRomanTour(){ if(activeChapter) clearDetail(); else showChapter(1); }
+function syncRomanBtn(){
+  const b=document.getElementById("romanbtn"); if(!b) return;
+  const R=ROMANTXT[LANG];
+  b.textContent=activeChapter?`📖 ${activeChapter}/${ROMAN_MAX}`:`📖 ${R.toggle}`;
+  b.setAttribute("aria-label",R.title);
+  b.title=R.title;
 }
 
 function render(){
@@ -1454,6 +1569,8 @@ stage.addEventListener("click",()=>clearDetail());
 
 render();
 fit();
+hashMuted=false;
+applyHash();
 </script>
 </body>
 </html>
