@@ -4,7 +4,7 @@
 
 Quo Vadimus is an interactive map of possible social and economic developments. Each directed edge explains how a change in one quantity might affect another. Its sign gives the direction of the effect. Its color indicates the assessment of the evidence or a mathematical definition.
 
-The revised **V0.5** has 56 nodes and 129 signed edges. 46 edges include a source reference. The version menu still provides access to V0 through V0.4. The map also works as a local HTML file. [Open the map](https://3lc4pt41n.github.io/quo-vadimus/quo-vadimus.html) · [HTML file](./quo-vadimus.html)
+The revised **V0.5** has 56 nodes and 129 signed edges. 64 edges include a source reference. The version menu still provides access to V0 through V0.4. The map also works as a local HTML file. [Open the map](https://3lc4pt41n.github.io/quo-vadimus/quo-vadimus.html) · [HTML file](./quo-vadimus.html)
 
 ## What the system explores
 
@@ -20,7 +20,7 @@ The map distinguishes three quantities for the same region, period and populatio
 | `DIST` · Share | What proportion of that value reaches the group? |
 | `GAIN` · Material gain | How much reaches the group in real terms? This is surplus multiplied by share. |
 
-A group receiving 20 percent of 100 units gets 20 units. If total surplus rises to 150 at the same share, the group gets 30. If it still gets 20, its share falls to about 13 percent. The two edges from `SURP` and `DIST` to `GAIN` are therefore marked **definition**. How secure those gains make households feel (`GAIN → SEC`) is a separate, empirically testable assumption.
+A group receiving 20 percent of 100 units gets 20 units. If total surplus rises to 150 at the same share, the group gets 30. If it still gets 20, its share falls to about 13 percent. The two edges from `SURP` and `DIST` to `GAIN` are therefore marked **definition**. For the next step (`GAIN → SEC`), experiments with regular cash payments provide evidence on how recipients assess their financial security.
 
 The distribution control changes `DIST` while holding total surplus constant. Market power, worker ownership and international coordination can influence that share. Select their nodes to explore the mechanisms. The map also distinguishes political pressure for protection (`PRESS`) from implemented protection (`Dp`), which rises when funded policies actually reach households.
 
@@ -41,9 +41,26 @@ The current map contains **179 simple directed cycles**. The product of edge sig
 - **Public debt and pressure for growth (`S4 → WZ`).** An effective interest rate above nominal GDP growth makes stabilizing the debt ratio harder. A sufficient primary surplus, with revenue exceeding spending before interest, can still stabilize the ratio. The political pressure to seek faster growth is rated plausible. [IMF guidance on debt dynamics, p. 53](https://www.imf.org/external/np/pp/eng/2013/050913.pdf#page=53)
 - **AI and early careers (`A → ENT`).** Dallas Fed researchers observe fewer young US workers entering highly AI-exposed occupations. How much of this pattern comes from the automation of junior tasks remains open. This mechanism is rated plausible. [Dallas Fed study](https://www.dallasfed.org/research/economics/2026/0106)
 
-## Review of the edges previously classified as evidenced
+## Evidence on distribution, material gains and perceived security
 
-The review covered all 19 edges classified as evidenced before this revision. Each now links to primary sources. For five, the sources support the direction of the effect in the case described. For 13, an essential step remains an assumption. For one edge, the direction itself is open. Each edge explains the finding, its scope and the remaining uncertainty.
+The second review covers all 25 previously plausible edges starting or ending at the distribution share (`DIST`), material gains (`GAIN`) or perceived security (`SEC`). It added the first citation to 18 edges. With the two newly evidenced cases, the evidenced filter now shows seven edges overall. The two inputs used to calculate `GAIN` are still classified as definitions.
+
+| Classification | Count | Edges |
+| --- | ---: | --- |
+| Evidenced in the stated case | 2 | `GAIN→SEC`, `SPROT→SEC` |
+| Plausible | 16 | `S2→DIST`, `LK→DIST`, `C→SEC`, `GROW→SEC`, `ECO→SEC`, `DIST→SOZ`, `MED→SEC`, `DIST→C`, `SEC→TRUST`, `MPWR→DIST`, `ADL→DIST`, `FUND→DIST`, `OWN→DIST`, `VAC→DIST`, `FIN→SEC`, `CYBER→SEC` |
+| Contested | 2 | `SEC→P`, `AUT→SEC` |
+| Speculative | 5 | `ORD→DIST`, `WZ→DIST`, `SOZ→SEC`, `EDU→DIST`, `Au→DIST` |
+
+**What reaches a household.** In a randomized trial in two US states, people receiving higher monthly payments temporarily rated their finances more favorably. In Stockton, recipients were more confident they could cover an unexpected $400 expense before the pandemic. Later surveys found no statistically detectable difference on that measure. This supports `GAIN→SEC` for money actually received by the households studied. [Bartik et al., Table 10](https://www.nber.org/system/files/working_papers/w32784/w32784.pdf#page=61) · [West and Castro, Tables 6 and 7](https://link.springer.com/article/10.1007/s11524-023-00723-0#Tab6)
+
+**What share reaches a group.** WorkAdvance increased participants’ average earnings in the US. Establishing `ADL→DIST` would also require knowing the total additional real surplus and how much of it accrued to the specified group of households. The edge remains plausible. [WorkAdvance long-term study](https://www.mdrc.org/work/publications/long-term-effects-sectoral-advancement-strategy)
+
+**How far solidarity extends.** Findings for `SEC→P` depend on the groups being compared. In a field experiment with Thai rice farmers, tighter finances before the harvest did not strengthen favoritism toward their own village in cooperation games. Whether financial security generally broadens solidarity is therefore rated contested. [Boonmanunt and Meier, field experiment](https://docs.iza.org/dp12919.pdf#page=15)
+
+## First review of the 19 edges originally classified as evidenced
+
+The review covered all 19 edges classified as evidenced before the first review. Each now links to primary sources. For five, the sources support the direction of the effect in the case described. For 13, an essential step remains an assumption. For one edge, the direction itself is open. Each edge explains the finding, its scope and the remaining uncertainty.
 
 | Area | Evidenced in the stated case | Reclassified as plausible |
 | --- | --- | --- |
@@ -76,7 +93,7 @@ The first outside round ([r/SocialDemocracy](https://www.reddit.com/r/SocialDemo
 
 **The Bismarck loop.** V0.1 added `D→Dp` to represent the hypothesis that radicalization could prompt social reforms. The current model separates political pressure from measures that reach households (`D→PRESS→Dp`). An opposing funding channel (`C→FS`) tracks how an eroding wage base can limit what a government can finance.
 
-**Counter-edges & 2026 evidence.** The distribution gate leaks (`AUT→SEC`: consumption inequality is everywhere smaller than income inequality), mass threat historically lifted distribution (`G→DIST`, Scheve/Stasavage, contested), labor scarcity pushes `DIST` upward (`VAC→DIST`). And three "contested" bright forks have become running empirics: the global minimum tax in force (side-by-side carve-out instead of collapse), CBAM live since 1 Jan 2026, SAFE/Readiness 2030 signed by 18 member states.
+**Counter-edges and evidence in 2026.** V0.1 proposed that cheaper goods improve security and labor shortages spread gains more widely. The current assessments of these pathways appear in the evidence review above. V0.1 also discussed the historical link between mass mobilization and progressive taxation (`G→DIST`, Scheve/Stasavage, contested). And three "contested" bright forks have become running empirics: the global minimum tax in force (side-by-side carve-out instead of collapse), CBAM live since 1 Jan 2026, SAFE/Readiness 2030 signed by 18 member states.
 
 ### V0.2 — the financial-externality engine
 
@@ -122,7 +139,7 @@ The disagreement at the node is the engine. These are three assumptions I'd exam
 
 ## Reading the map
 
-- **Edge color** identifies mechanisms rated as evidenced, plausible or contested. The **definition** category marks the two mathematical inputs to material gains (`GAIN`).
+- **Edge color** identifies mechanisms rated as evidenced, plausible, contested or speculative. The **definition** category marks the two mathematical inputs to material gains (`GAIN`).
 - **Signs** show what happens as the source quantity increases. A plus means the target increases, a minus means it decreases. A curved return edge closes a highlighted feedback loop.
 - **Node symbols** identify branches (◇), converging effects (◎), potential tipping points (★), constrained policy options (🔒) and premises (⊙).
 

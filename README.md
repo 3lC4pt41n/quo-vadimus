@@ -4,7 +4,7 @@
 
 Quo Vadimus ist eine interaktive Karte möglicher gesellschaftlicher Entwicklungen. Jede gerichtete Kante erklärt, über welchen Mechanismus eine Veränderung auf eine andere Größe wirken könnte. Das Vorzeichen zeigt, ob die Zielgröße dabei steigt oder fällt. Die Farbe bezeichnet die Einschätzung der Evidenz oder eine rechnerische Definition.
 
-Die überarbeitete **V0.5** umfasst 56 Knoten und 129 signierte Kanten. 46 Kanten tragen einen Quellenhinweis. Im Versionsmenü sind V0 bis V0.4 weiterhin abrufbar. Die Karte funktioniert auch als lokale HTML-Datei. [Karte öffnen](https://3lc4pt41n.github.io/quo-vadimus/quo-vadimus.html) · [HTML-Datei](./quo-vadimus.html)
+Die überarbeitete **V0.5** umfasst 56 Knoten und 129 signierte Kanten. 64 Kanten tragen einen Quellenhinweis. Im Versionsmenü sind V0 bis V0.4 weiterhin abrufbar. Die Karte funktioniert auch als lokale HTML-Datei. [Karte öffnen](https://3lc4pt41n.github.io/quo-vadimus/quo-vadimus.html) · [HTML-Datei](./quo-vadimus.html)
 
 ## Was das System untersucht
 
@@ -20,7 +20,7 @@ Die Karte unterscheidet drei Größen, bezogen auf dieselbe Region, Periode und 
 | `DIST` · Anteil | Welcher Anteil dieses Ertrags fließt der betrachteten Gruppe zu? |
 | `GAIN` · Materieller Zugewinn | Welcher reale Betrag kommt bei der Gruppe an? Er ergibt sich aus Überschuss mal Anteil. |
 
-Erhält die Gruppe 20 Prozent von 100 Einheiten, kommen 20 Einheiten bei ihr an. Wächst der Überschuss auf 150, erhält sie beim gleichen Anteil 30. Erhält sie weiterhin 20, fällt ihr Anteil auf rund 13 Prozent. Die beiden Pfeile von `SURP` und `DIST` zu `GAIN` sind deshalb als **Definition** gekennzeichnet. Wie sicher sich Haushalte dadurch fühlen (`GAIN → SEC`), ist eine eigene, empirisch prüfbare Annahme.
+Erhält die Gruppe 20 Prozent von 100 Einheiten, kommen 20 Einheiten bei ihr an. Wächst der Überschuss auf 150, erhält sie beim gleichen Anteil 30. Erhält sie weiterhin 20, fällt ihr Anteil auf rund 13 Prozent. Die beiden Pfeile von `SURP` und `DIST` zu `GAIN` sind deshalb als **Definition** gekennzeichnet. Für den nächsten Schritt (`GAIN → SEC`) liefern Experimente mit regelmäßigen Geldzahlungen Hinweise darauf, wie sich Empfänger finanziell einschätzen.
 
 Der Verteilungsregler variiert `DIST` bei gleichbleibendem Gesamtüberschuss. Marktmacht, Belegschaftseigentum und internationale Koordination können den Anteil beeinflussen. Sie lassen sich über ihre Knoten untersuchen. Bei der Absicherung lohnt eine weitere Unterscheidung. `PRESS` steht für den politischen Druck, etwas zu tun. `Dp` steigt, wenn finanzierte Maßnahmen die Haushalte tatsächlich erreichen.
 
@@ -41,9 +41,26 @@ Die aktuelle Karte enthält **179 einfache gerichtete Zyklen**. Bei 148 ergibt d
 - **Staatsschulden und Wachstumsdruck (`S4 → WZ`).** Ein höherer effektiver Zins als das nominale BIP-Wachstum erschwert die Stabilisierung der Schuldenquote. Ein hinreichender Primärüberschuss, also höhere Einnahmen als Ausgaben vor Zinsen, kann die Quote dennoch stabilisieren. Ob daraus politischer Druck für mehr Wachstum entsteht, ist als plausibel eingestuft. [IWF, Schuldendynamik, S. 53](https://www.imf.org/external/np/pp/eng/2013/050913.pdf#page=53)
 - **KI und Berufseinstieg (`A → ENT`).** Die Dallas Fed beobachtet bei jungen Menschen in den USA geringere Zugänge zu stark KI-exponierten Tätigkeiten. Wie viel davon die Automatisierung von Junioraufgaben erklärt, bleibt offen. Dieser Mechanismus ist als plausibel eingestuft. [Untersuchung der Dallas Fed](https://www.dallasfed.org/research/economics/2026/0106)
 
-## Quellenprüfung der bisher als „belegt“ markierten Kanten
+## Quellenprüfung zu Verteilung, Zugewinn und Sicherheit
 
-Die Prüfung umfasste alle 19 Kanten, die vor dieser Überarbeitung als „belegt“ eingestuft waren. Alle 19 verweisen jetzt auf Primärquellen. Bei fünf trägt die Quelle die Wirkungsrichtung im beschriebenen Fall. Bei 13 bleibt ein wesentlicher Übergang eine Annahme. Bei einer Kante ist die Richtung offen. Der jeweilige Kantentext nennt Befund, Geltungsbereich und offene Frage.
+Die zweite Prüfung umfasst alle 25 zuvor plausiblen Kanten, die am Verteilungsgrad (`DIST`), am materiellen Zugewinn (`GAIN`) oder an der wahrgenommenen Sicherheit (`SEC`) beginnen oder enden. Bei 18 kam erstmals eine Quellenangabe hinzu. Mit den beiden neu belegten Fällen zeigt der Filter „belegt“ jetzt insgesamt sieben Kanten. Die beiden rechnerischen Eingänge in `GAIN` sind weiterhin als Definition gekennzeichnet.
+
+| Einstufung | Anzahl | Kanten |
+| --- | ---: | --- |
+| Belegt im beschriebenen Fall | 2 | `GAIN→SEC`, `SPROT→SEC` |
+| Plausibel | 16 | `S2→DIST`, `LK→DIST`, `C→SEC`, `GROW→SEC`, `ECO→SEC`, `DIST→SOZ`, `MED→SEC`, `DIST→C`, `SEC→TRUST`, `MPWR→DIST`, `ADL→DIST`, `FUND→DIST`, `OWN→DIST`, `VAC→DIST`, `FIN→SEC`, `CYBER→SEC` |
+| Umstritten | 2 | `SEC→P`, `AUT→SEC` |
+| Spekulativ | 5 | `ORD→DIST`, `WZ→DIST`, `SOZ→SEC`, `EDU→DIST`, `Au→DIST` |
+
+**Was bei einem Haushalt ankommt.** In einem randomisierten Versuch in zwei US-Bundesstaaten schätzten Menschen mit höheren monatlichen Zahlungen ihre finanzielle Lage zeitweise besser ein. In Stockton fühlten sich Empfänger vor der Pandemie eher in der Lage, eine unerwartete Ausgabe von 400 Dollar zu tragen. In späteren Befragungen war der Unterschied statistisch nicht mehr nachweisbar. Das stützt `GAIN→SEC` für Geld, das die untersuchten Haushalte tatsächlich erhielten. [Bartik et al., Tabelle 10](https://www.nber.org/system/files/working_papers/w32784/w32784.pdf#page=61) · [West und Castro, Tabellen 6 und 7](https://link.springer.com/article/10.1007/s11524-023-00723-0#Tab6)
+
+**Welchen Anteil eine Gruppe erhält.** Im US-Programm WorkAdvance stieg der Durchschnittsverdienst der Teilnehmenden. Für `ADL→DIST` müsste man zudem wissen, wie viel zusätzlicher realer Ertrag insgesamt entstand und wie viel davon der vorab festgelegten Haushaltsgruppe zufloss. Die Kante bleibt plausibel. [WorkAdvance-Langzeitstudie](https://www.mdrc.org/work/publications/long-term-effects-sectoral-advancement-strategy)
+
+**Wie weit Solidarität reicht.** Für `SEC→P` hängt der Befund davon ab, welche Gruppen man vergleicht. In einem Feldexperiment mit thailändischen Reisbauern führte die finanziell knappere Zeit vor der Ernte zu keiner stärkeren Bevorzugung des eigenen Dorfes in Kooperationsspielen. Ob finanzielle Sicherheit die Solidarität generell ausweitet, ist daher als umstritten eingestuft. [Boonmanunt und Meier, Feldexperiment](https://docs.iza.org/dp12919.pdf#page=15)
+
+## Erste Quellenprüfung der 19 ursprünglich als „belegt“ markierten Kanten
+
+Die Prüfung umfasste alle 19 Kanten, die vor der ersten Quellenprüfung als „belegt“ eingestuft waren. Alle 19 verweisen jetzt auf Primärquellen. Bei fünf trägt die Quelle die Wirkungsrichtung im beschriebenen Fall. Bei 13 bleibt ein wesentlicher Übergang eine Annahme. Bei einer Kante ist die Richtung offen. Der jeweilige Kantentext nennt Befund, Geltungsbereich und offene Frage.
 
 | Bereich | Belegt im beschriebenen Fall | Auf plausibel herabgestuft |
 | --- | --- | --- |
@@ -76,7 +93,7 @@ Die erste Außenrunde ([r/SocialDemocracy](https://www.reddit.com/r/SocialDemocr
 
 **Die Bismarck-Schleife.** V0.1 ergänzte mit `D→Dp` die Hypothese, dass politische Radikalisierung Reformen zur Absicherung begünstigen kann. In der heutigen Fassung verläuft dieser Weg über den politischen Druck (`D→PRESS→Dp`). Der gegenläufige Finanzierungsweg (`C→FS`) beschreibt, wie eine brüchige Lohnbasis die Finanzierung erschwert.
 
-**Gegenkanten & Evidenz 2026.** Das Verteilungstor leckt (`AUT→SEC`: Konsum-Ungleichheit ist überall kleiner als Einkommens-Ungleichheit), Massenbedrohung hob historisch die Verteilung (`G→DIST`, Scheve/Stasavage, umstritten), Arbeitskräfteknappheit drückt `DIST` nach oben (`VAC→DIST`). Und drei „umstrittene" helle Forks sind laufende Empirie geworden: globale Mindeststeuer in Kraft (Side-by-Side-Carve-out statt Kollaps), CBAM scharf seit 1.1.2026, SAFE/Readiness 2030 von 18 Staaten gezeichnet.
+**Gegenkanten & Evidenz 2026.** V0.1 nahm an, dass billigere Güter die Sicherheit erhöhen und Arbeitskräfteknappheit die Gewinne breiter verteilt. Die heutige Einordnung dieser Pfade steht im Quellencheck. V0.1 diskutierte auch den historischen Zusammenhang zwischen Massenmobilisierung und progressiver Besteuerung (`G→DIST`, Scheve/Stasavage, umstritten). Und drei „umstrittene" helle Forks sind laufende Empirie geworden: globale Mindeststeuer in Kraft (Side-by-Side-Carve-out statt Kollaps), CBAM scharf seit 1.1.2026, SAFE/Readiness 2030 von 18 Staaten gezeichnet.
 
 ### V0.2 — der Finanz-Externalitäts-Motor
 
@@ -122,7 +139,7 @@ Der Widerspruch am Knoten ist der Motor. Drei Annahmen, an denen ich selbst zuer
 
 ## Die Karte lesen
 
-- **Kantenfarbe** kennzeichnet als belegt, plausibel oder umstritten eingestufte Mechanismen. Die Kategorie **Definition** kennzeichnet die beiden rechnerischen Eingänge in den materiellen Zugewinn (`GAIN`).
+- **Kantenfarbe** kennzeichnet als belegt, plausibel, umstritten oder spekulativ eingestufte Mechanismen. Die Kategorie **Definition** kennzeichnet die beiden rechnerischen Eingänge in den materiellen Zugewinn (`GAIN`).
 - **Vorzeichen** geben die Richtung bei einer Zunahme der Ausgangsgröße an. Ein Plus steht für eine Zunahme der Zielgröße, ein Minus für eine Abnahme. Eine gebogene Rückkante schließt eine hervorgehobene Schleife.
 - **Knotensymbole** kennzeichnen unter anderem Verzweigungen (◇), mehrere zusammenlaufende Wirkungen (◎), mögliche Kipppunkte (★), eingeschränkte Handlungsmöglichkeiten (🔒) und Prämissen (⊙).
 
