@@ -4,11 +4,20 @@
 
 Quo Vadimus is an interactive map of possible social and economic developments. Each directed edge explains how a change in one quantity might affect another. Its sign gives the direction of the effect. Its color indicates the assessment of the evidence or a mathematical definition.
 
-The revised **V0.5** has 56 nodes and 129 signed edges. 86 edges include a source reference. The version menu still provides access to V0 through V0.4. The map also works as a local HTML file. [Open the map](https://3lc4pt41n.github.io/quo-vadimus/quo-vadimus.html) · [HTML file](./quo-vadimus.html)
+The revised **V0.5** has 62 nodes and 135 signed edges. 99 edges include a source reference. The version menu still provides access to V0 through V0.4. The map also works as a local HTML file. [Open the map](https://3lc4pt41n.github.io/quo-vadimus/quo-vadimus.html) · [HTML file](./quo-vadimus.html)
 
 ## What the system explores
 
 Automation and medical progress can create wealth. Whether households benefit depends in part on employment, ownership and social policy. If housing costs rise or earnings become less predictable, people may feel less secure even as the economy grows. The map asks when those experiences might change the scope of solidarity, political decisions and international cooperation.
+
+## Comparing France and Germany
+
+At the end of 2025, government debt stood at 115.7% of GDP in France and 62.8% in Germany. The case study traces how French budget decisions can affect activity across the border. [Open the case study on the map](./quo-vadimus.html#case=FR-DE) · [Eurostat, 2025 government finance figures](https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/2-21102026-ap)
+
+- **Demand and German exports.** If France cuts spending on goods with a high import content, German suppliers may receive fewer orders. Germany exported €118.8 billion in goods to France in 2025. The value of orders lost through a particular budget cut remains unknown. [Destatis, trade in goods by country](https://genesis.destatis.de/datenbank/online/statistic/51000/table/51000-0003)
+- **Joint investment.** If a French project partner lacks funding for its share, construction may be delayed. An EU grant can help fund the work. The Eurométropole de Strasbourg and the town of Kehl sponsored the extension of tram line D across the Rhine. Interreg IV contributed €2 million. The extension to Kehl railway station opened on 28 April 2017. [Grand Est regional audit office, section 4.4.1](https://www.ccomptes.fr/sites/default/files/2023-10/GER202018.pdf#page=18)
+
+**TARGET as an indicator.** On 31 October 2026, the Bundesbank’s net position vis-à-vis the ECB was +€1,050.4 billion and the Banque de France’s was −€222.7 billion. These balances reflect payments across the system and cannot be assigned to any single pair of countries. Deposit flows, sovereign yield spreads and monetary policy operations help interpret possible signs of financial stress. [ECB monthly observations for both countries](https://data-api.ecb.europa.eu/service/data/TGB/M.DE+FR.N.A094T.U2.EUR.E?startPeriod=2026-10&endPeriod=2026-10&format=csvdata) · [ECB guide to TARGET balances](https://www.ecb.europa.eu/ecb-and-you/explainers/tell-me/html/target-balances.en.html)
 
 ## How much reaches whom?
 
@@ -38,8 +47,22 @@ The current map contains **179 simple directed cycles**. The product of edge sig
 
 ## Two mechanisms and their evidence
 
-- **Public debt and pressure for growth (`S4 → WZ`).** An effective interest rate above nominal GDP growth makes stabilizing the debt ratio harder. A sufficient primary surplus, with revenue exceeding spending before interest, can still stabilize the ratio. The political pressure to seek faster growth is rated plausible. [IMF guidance on debt dynamics, p. 53](https://www.imf.org/external/np/pp/eng/2013/050913.pdf#page=53)
+- **Public debt and pressure for growth (`S4 → WZ`).** An effective interest rate above nominal GDP growth makes stabilizing the debt ratio harder. A sufficient primary surplus, with revenue exceeding spending before interest, can still stabilize the ratio. Italy’s 2021 fiscal plan explicitly prioritized growth through investment and reforms as a means of lowering its debt ratio. This supports a political response in this case. [Italian fiscal plan, p. V](https://www.dt.mef.gov.it/export/sites/sitodt/modules/documenti_it/analisi_progammazione/documenti_programmatici/nadef_2021/NADEF_2021.pdf#page=7) · [IMF guidance on debt dynamics, p. 53](https://www.imf.org/external/np/pp/eng/2013/050913.pdf#page=53)
 - **AI and early careers (`A → ENT`).** Dallas Fed researchers observe fewer young US workers entering highly AI-exposed occupations. How much of this pattern comes from the automation of junior tasks remains open. This mechanism is rated plausible. [Dallas Fed study](https://www.dallasfed.org/research/economics/2026/0106)
+
+## Evidence on pressure to pursue growth, economic growth and ecological degradation
+
+The fifth review covered all 12 previously plausible edges connected to policy pressure to stabilize the debt ratio through growth (`WZ`), actual real GDP growth (`GROW`) or ecological degradation (`ECO`). Seven edges received their first citation. The growth measure, time horizon and geographical scope are stated where they matter to the finding.
+
+| Classification | Count | Edges |
+| --- | ---: | --- |
+| Evidenced in the stated case | 5 | `S4→WZ`, `ECO→GROW`, `R→ECO`, `FIN→GROW`, `CYBER→GROW` |
+| Plausible | 6 | `AUT→GROW`, `GROW→SEC`, `GROW→R`, `GROW→C`, `ECO→SEC`, `GROW→FIN` |
+| Contested | 1 | `DEM→GROW` |
+
+**When environmental damage affects output.** In regions with a warm climate, unusually intense heat during the hottest five days of the year reduced same-year real GDP growth per person. Some cold regions saw a short-run gain. The researchers used climate models to estimate the human contribution to extreme heat. The observed growth effects are specific to heat and local conditions. [Callahan and Mankin, Figs. 1–3](https://ccallahan45.github.io/pdfs/Callahan-and-Mankin-SciAdv-2022.pdf#page=2) · [Dell, Jones and Olken, Table 2](https://economics.mit.edu/sites/default/files/publications/120626%20Climate%20Published.pdf#page=2)
+
+**A lower level of output can persist after growth rates recover.** In 2009 and 2010 real GDP grew more slowly in German counties more exposed to Commerzbank’s lending cuts. Growth rates subsequently converged, while the level of output in those counties remained lower through 2012. This supports the effect of a credit contraction on local growth. Whether growth itself creates financial fragility remains plausible. [German county study, Fig. 6](https://kilianhuber.github.io/website/huber_bank_crisis.pdf#page=21) · [International credit booms](https://www.nber.org/system/files/working_papers/w18379/w18379.pdf#page=22)
 
 ## Evidence on competition between jurisdictions, public budgets and social protection
 

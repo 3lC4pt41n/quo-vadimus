@@ -4,11 +4,20 @@
 
 Quo Vadimus ist eine interaktive Karte möglicher gesellschaftlicher Entwicklungen. Jede gerichtete Kante erklärt, über welchen Mechanismus eine Veränderung auf eine andere Größe wirken könnte. Das Vorzeichen zeigt, ob die Zielgröße dabei steigt oder fällt. Die Farbe bezeichnet die Einschätzung der Evidenz oder eine rechnerische Definition.
 
-Die überarbeitete **V0.5** umfasst 56 Knoten und 129 signierte Kanten. 86 Kanten tragen einen Quellenhinweis. Im Versionsmenü sind V0 bis V0.4 weiterhin abrufbar. Die Karte funktioniert auch als lokale HTML-Datei. [Karte öffnen](https://3lc4pt41n.github.io/quo-vadimus/quo-vadimus.html) · [HTML-Datei](./quo-vadimus.html)
+Die überarbeitete **V0.5** umfasst 62 Knoten und 135 signierte Kanten. 99 Kanten tragen einen Quellenhinweis. Im Versionsmenü sind V0 bis V0.4 weiterhin abrufbar. Die Karte funktioniert auch als lokale HTML-Datei. [Karte öffnen](https://3lc4pt41n.github.io/quo-vadimus/quo-vadimus.html) · [HTML-Datei](./quo-vadimus.html)
 
 ## Was das System untersucht
 
 Automation und medizinischer Fortschritt können Wohlstand schaffen. Ob ein Haushalt davon profitiert, hängt unter anderem von Beschäftigung, Eigentum und Sozialpolitik ab. Steigen gleichzeitig die Wohnkosten oder wird das Einkommen unsicher, kann die gefühlte Sicherheit trotz wachsender Wirtschaftsleistung sinken. Die Karte fragt, unter welchen Bedingungen solche Erfahrungen Solidarität, politische Entscheidungen und internationale Zusammenarbeit verändern.
+
+## Vergleichsfall Frankreich und Deutschland
+
+Ende 2025 lag die Staatsschuldenquote in Frankreich bei 115,7 % des BIP, in Deutschland bei 62,8 %. Der Vergleichsfall zeigt, über welche Entscheidungen französischer Haushaltsdruck über die Grenze wirken kann. [Vergleichsfall in der Karte öffnen](./quo-vadimus.html#case=FR-DE) · [Eurostat, Haushaltsdaten 2025](https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/2-21102026-ap)
+
+- **Nachfrage und deutsche Exporte.** Kürzt Frankreich Ausgaben für Güter mit hohem Importanteil, können deutsche Anbieter weniger Aufträge erhalten. 2025 lieferte Deutschland Waren im Wert von 118,8 Mrd. Euro nach Frankreich. Wie viele Bestellungen durch eine bestimmte Kürzung ausfallen, bleibt offen. [Destatis, Warenhandel nach Ländern](https://genesis.destatis.de/datenbank/online/statistic/51000/table/51000-0003)
+- **Gemeinsame Investitionen.** Fehlt der französischen Seite Geld für ihren Projektanteil, kann sich der Bau verzögern. Ein EU-Zuschuss kann die Finanzierung erleichtern. Die Eurométropole de Strasbourg und die Stadt Kehl trugen die Verlängerung der Tramlinie D über den Rhein. Interreg IV steuerte 2 Mio. Euro bei. Die Strecke bis zum Kehler Bahnhof wurde am 28. April 2017 eröffnet. [Rechnungshof Grand Est, Abschnitt 4.4.1](https://www.ccomptes.fr/sites/default/files/2023-10/GER202018.pdf#page=18)
+
+**TARGET als Indikator.** Am 31. Oktober 2026 betrug die Nettoposition gegenüber der EZB für die Bundesbank +1.050,4 Mrd. Euro und für die Banque de France −222,7 Mrd. Euro. Die Salden entstehen aus Zahlungen im gesamten System und lassen sich keinem einzelnen Länderpaar zuordnen. Zur Einordnung möglicher Finanzspannungen sind auch Einlagenbewegungen, Renditeaufschläge und geldpolitische Geschäfte relevant. [EZB-Monatsdaten für beide Länder](https://data-api.ecb.europa.eu/service/data/TGB/M.DE+FR.N.A094T.U2.EUR.E?startPeriod=2026-10&endPeriod=2026-10&format=csvdata) · [EZB zur Interpretation](https://www.ecb.europa.eu/ecb-and-you/explainers/tell-me/html/target-balances.de.html)
 
 ## Wie viel kommt bei wem an?
 
@@ -38,8 +47,22 @@ Die aktuelle Karte enthält **179 einfache gerichtete Zyklen**. Bei 148 ergibt d
 
 ## Zwei Wirkungsannahmen im Quellencheck
 
-- **Staatsschulden und Wachstumsdruck (`S4 → WZ`).** Ein höherer effektiver Zins als das nominale BIP-Wachstum erschwert die Stabilisierung der Schuldenquote. Ein hinreichender Primärüberschuss, also höhere Einnahmen als Ausgaben vor Zinsen, kann die Quote dennoch stabilisieren. Ob daraus politischer Druck für mehr Wachstum entsteht, ist als plausibel eingestuft. [IWF, Schuldendynamik, S. 53](https://www.imf.org/external/np/pp/eng/2013/050913.pdf#page=53)
+- **Staatsschulden und Wachstumsdruck (`S4 → WZ`).** Ein höherer effektiver Zins als das nominale BIP-Wachstum erschwert die Stabilisierung der Schuldenquote. Ein hinreichender Primärüberschuss, also höhere Einnahmen als Ausgaben vor Zinsen, kann die Quote dennoch stabilisieren. Italien gab 2021 in seinem Finanzplan Wachstum durch Investitionen und Reformen ausdrücklich Vorrang, um seine Schuldenquote zu senken. Damit ist die politische Reaktion für diesen Fall belegt. [Italienischer Finanzplan, S. V](https://www.dt.mef.gov.it/export/sites/sitodt/modules/documenti_it/analisi_progammazione/documenti_programmatici/nadef_2021/NADEF_2021.pdf#page=7) · [IWF, Schuldendynamik, S. 53](https://www.imf.org/external/np/pp/eng/2013/050913.pdf#page=53)
 - **KI und Berufseinstieg (`A → ENT`).** Die Dallas Fed beobachtet bei jungen Menschen in den USA geringere Zugänge zu stark KI-exponierten Tätigkeiten. Wie viel davon die Automatisierung von Junioraufgaben erklärt, bleibt offen. Dieser Mechanismus ist als plausibel eingestuft. [Untersuchung der Dallas Fed](https://www.dallasfed.org/research/economics/2026/0106)
+
+## Quellenprüfung zu Wachstumsdruck, Wirtschaftswachstum und ökologischer Degeneration
+
+Die fünfte Prüfung umfasste alle zwölf zuvor plausiblen Kanten am politischen Druck, die Schuldenquote durch Wachstum zu stabilisieren (`WZ`), am tatsächlichen realen BIP-Wachstum (`GROW`) oder an der ökologischen Degeneration (`ECO`). Sieben Kanten erhielten erstmals eine Quellenangabe. Wo es für den Befund entscheidend ist, nennen die Kantentexte Wachstumsmaß, Zeitraum und Region.
+
+| Einstufung | Anzahl | Kanten |
+| --- | ---: | --- |
+| Belegt im beschriebenen Fall | 5 | `S4→WZ`, `ECO→GROW`, `R→ECO`, `FIN→GROW`, `CYBER→GROW` |
+| Plausibel | 6 | `AUT→GROW`, `GROW→SEC`, `GROW→R`, `GROW→C`, `ECO→SEC`, `GROW→FIN` |
+| Umstritten | 1 | `DEM→GROW` |
+
+**Wann ein Umweltschaden die Produktion bremst.** Fielen die heißesten fünf Tage des Jahres außergewöhnlich heiß aus, wuchs in warmen Regionen das reale BIP je Einwohner im selben Jahr langsamer. In manchen kalten Regionen war die kurzfristige Wirkung positiv. Den Anteil der menschengemachten Erwärmung an diesen Extremen schätzten die Forschenden mit Klimamodellen. Die gemessene Wachstumswirkung gilt für Hitze unter den jeweiligen örtlichen Bedingungen. [Callahan und Mankin, Abb. 1–3](https://ccallahan45.github.io/pdfs/Callahan-and-Mankin-SciAdv-2022.pdf#page=2) · [Dell, Jones und Olken, Tabelle 2](https://economics.mit.edu/sites/default/files/publications/120626%20Climate%20Published.pdf#page=2)
+
+**Was nach einer Kreditklemme bleibt.** Das reale BIP wuchs 2009 und 2010 in deutschen Kreisen langsamer, die stärker von den Kreditkürzungen der Commerzbank betroffen waren. Danach glichen sich die Wachstumsraten wieder an. Der Rückstand beim Produktionsniveau bestand bis 2012. Damit ist die Wirkung der Kreditklemme auf das regionale Wachstum belegt. Die Gegenrichtung, in der Wachstum selbst finanzielle Verwundbarkeit erzeugt, bleibt plausibel. [Deutsche Kreisstudie, Abb. 6](https://kilianhuber.github.io/website/huber_bank_crisis.pdf#page=21) · [Internationaler Vergleich von Kreditbooms](https://www.nber.org/system/files/working_papers/w18379/w18379.pdf#page=22)
 
 ## Quellenprüfung zu Standortwettbewerb, Haushaltsdruck und sozialer Absicherung
 
