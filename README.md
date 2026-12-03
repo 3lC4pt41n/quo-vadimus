@@ -4,7 +4,7 @@
 
 Quo Vadimus ist eine interaktive Karte möglicher gesellschaftlicher Entwicklungen. Jede gerichtete Kante erklärt, über welchen Mechanismus eine Veränderung auf eine andere Größe wirken könnte. Das Vorzeichen zeigt, ob die Zielgröße dabei steigt oder fällt. Die Farbe bezeichnet die Einschätzung der Evidenz oder eine rechnerische Definition.
 
-Die überarbeitete **V0.5** umfasst 56 Knoten und 129 signierte Kanten. 80 Kanten tragen einen Quellenhinweis. Im Versionsmenü sind V0 bis V0.4 weiterhin abrufbar. Die Karte funktioniert auch als lokale HTML-Datei. [Karte öffnen](https://3lc4pt41n.github.io/quo-vadimus/quo-vadimus.html) · [HTML-Datei](./quo-vadimus.html)
+Die überarbeitete **V0.5** umfasst 56 Knoten und 129 signierte Kanten. 86 Kanten tragen einen Quellenhinweis. Im Versionsmenü sind V0 bis V0.4 weiterhin abrufbar. Die Karte funktioniert auch als lokale HTML-Datei. [Karte öffnen](https://3lc4pt41n.github.io/quo-vadimus/quo-vadimus.html) · [HTML-Datei](./quo-vadimus.html)
 
 ## Was das System untersucht
 
@@ -41,9 +41,26 @@ Die aktuelle Karte enthält **179 einfache gerichtete Zyklen**. Bei 148 ergibt d
 - **Staatsschulden und Wachstumsdruck (`S4 → WZ`).** Ein höherer effektiver Zins als das nominale BIP-Wachstum erschwert die Stabilisierung der Schuldenquote. Ein hinreichender Primärüberschuss, also höhere Einnahmen als Ausgaben vor Zinsen, kann die Quote dennoch stabilisieren. Ob daraus politischer Druck für mehr Wachstum entsteht, ist als plausibel eingestuft. [IWF, Schuldendynamik, S. 53](https://www.imf.org/external/np/pp/eng/2013/050913.pdf#page=53)
 - **KI und Berufseinstieg (`A → ENT`).** Die Dallas Fed beobachtet bei jungen Menschen in den USA geringere Zugänge zu stark KI-exponierten Tätigkeiten. Wie viel davon die Automatisierung von Junioraufgaben erklärt, bleibt offen. Dieser Mechanismus ist als plausibel eingestuft. [Untersuchung der Dallas Fed](https://www.dallasfed.org/research/economics/2026/0106)
 
+## Quellenprüfung zu Standortwettbewerb, Haushaltsdruck und sozialer Absicherung
+
+Die vierte Prüfung umfasste alle 16 zuvor plausiblen Kanten rund um Standortwettbewerb (`LK`), Finanzierungsdruck im Staatshaushalt (`FS`) und soziale Absicherung. Die Karte unterscheidet den politischen Druck für eine Reform (`PRESS`), ihre Finanzierbarkeit bei erhaltener Wettbewerbsfähigkeit (`T2`), die bei Haushalten ankommenden Leistungen (`Dp`) und deren Schutz vor finanziellen Belastungen (`SPROT`). Sechs Kanten erhielten erstmals eine Quellenangabe.
+
+| Einstufung | Anzahl | Kanten |
+| --- | ---: | --- |
+| Belegt im beschriebenen Fall | 6 | `PRESS→Dp`, `T3→LK`, `FS→C`, `FS→SPROT`, `C→FS`, `MERC→LK` |
+| Plausibel | 8 | `C→PRESS`, `T2→Dp`, `S2→LK`, `LK→Dp`, `LK→DIST`, `E→LK`, `S4→FS`, `D→PRESS` |
+| Umstritten | 1 | `S2→FS` |
+| Spekulativ | 1 | `P→LK` |
+
+**Wann Standortwettbewerb eine Entscheidung beeinflusst.** Für die Erweiterung eines Batteriewerks verglich LG Chem Standorte in Polen und China. Anhand der Firmenunterlagen und eines Förderangebots für den chinesischen Standort stellte die EU-Kommission fest, dass die polnische Beihilfe die Standortwahl beeinflusste. Das belegt `MERC→LK` für diesen Förderwettbewerb. Bei `LK→Dp` reicht die Evidenz weniger weit. Unter US-Countys mit hoher Zinslast gaben die Gewinner eines subventionierten Firmenprojekts danach pro Kopf weniger für Gesundheit und Sozialhilfe aus, als der Vergleich mit den unterlegenen Bewerbern erwarten ließ. Ob einzelne Haushalte dadurch weniger Leistungen erhielten, bleibt offen. [Kommissionsbeschluss, Rn. 65–77](https://publications.europa.eu/resource/cellar/161da0ac-91a0-11ef-a130-01aa75ed71a1.0006.01/DOC_1#page=12) · [US-Studie, Tabelle 10](https://www.aeaweb.org/conference/2022/preliminary/paper/r8fiHAhR#page=64)
+
+**Wie Haushaltsdruck die Absicherung schwächen kann.** Tennessee schränkte 2005 den Zugang zu TennCare ein, weil der Bundesstaat die Krankenversicherung in ihrer damaligen Form nicht mehr finanzieren konnte. In stärker von den Kürzungen betroffenen Bezirken sank die Bonität der untersuchten Erwachsenen anschließend deutlicher. Das stützt `FS→SPROT` für den finanziellen Schutz durch dieses Programm. [Programmunterlagen aus Tennessee](https://www.medicaid.gov/Medicaid-CHIP-Program-Information/By-Topics/Waivers/1115/downloads/tn/TennCare-II/tn-tenncare-ii-pending-app-ext-req-12222015.pdf#page=19) · [Studie mit Kreditregisterdaten](https://fraser.stlouisfed.org/files/docs/historical/frbatl/wp/frbatl_wp_2017-06a.pdf#page=30)
+
+**Wann aus einer Forderung eine Leistung wird.** In Idaho stimmten 2018 bei einem verbindlichen Volksentscheid 60,6 % für den Ausbau von Medicaid. Über diese Erweiterung waren im Dezember 2023 rund 94.600 Menschen krankenversichert. Das belegt `PRESS→Dp` für ein Verfahren, in dem die Bevölkerung die Reform selbst beschließen konnte. Ob die Versicherten dadurch finanziell weniger belastet waren, ist eine eigene Frage, die in der Karte zu `SPROT` gehört. [Amtliches Abstimmungsergebnis](https://canvass.sos.idaho.gov/eng/ballot_questions/view/5913/) · [Versichertenzahlen der Gesundheitsbehörde](https://healthandwelfare.idaho.gov/dhw-voice/dhw-director-dave-jeppesen-helping-implement-medicaid-expansion-was-one-my-first-and)
+
 ## Quellenprüfung zu Präkarisierung, Radikalisierung und Renationalisierung
 
-Die dritte Prüfung erfasste alle 27 zuvor plausiblen Kanten, die bei unsicherer Beschäftigung oder unsicherem Einkommen (`C`), politischer Radikalisierung (`D`) oder Renationalisierung (`E`) beginnen oder enden. Bei 16 Kanten kam erstmals eine Quellenangabe hinzu. Bei jeder Kante steht, ob die Studie einzelne Menschen, Betriebe oder politische Entscheidungen untersuchte.
+Die dritte Prüfung erfasste alle 27 zuvor plausiblen Kanten, die bei unsicherer Beschäftigung oder unsicherem Einkommen (`C`), politischer Radikalisierung (`D`) oder Renationalisierung (`E`) beginnen oder enden. Bei 16 Kanten kam erstmals eine Quellenangabe hinzu. Bei jeder Kante steht, ob die Studie einzelne Menschen, Betriebe oder politische Entscheidungen untersuchte. Die Tabelle dokumentiert den Stand nach der dritten Prüfung.
 
 | Einstufung | Anzahl | Kanten |
 | --- | ---: | --- |

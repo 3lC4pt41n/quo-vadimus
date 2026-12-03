@@ -4,7 +4,7 @@
 
 Quo Vadimus is an interactive map of possible social and economic developments. Each directed edge explains how a change in one quantity might affect another. Its sign gives the direction of the effect. Its color indicates the assessment of the evidence or a mathematical definition.
 
-The revised **V0.5** has 56 nodes and 129 signed edges. 80 edges include a source reference. The version menu still provides access to V0 through V0.4. The map also works as a local HTML file. [Open the map](https://3lc4pt41n.github.io/quo-vadimus/quo-vadimus.html) · [HTML file](./quo-vadimus.html)
+The revised **V0.5** has 56 nodes and 129 signed edges. 86 edges include a source reference. The version menu still provides access to V0 through V0.4. The map also works as a local HTML file. [Open the map](https://3lc4pt41n.github.io/quo-vadimus/quo-vadimus.html) · [HTML file](./quo-vadimus.html)
 
 ## What the system explores
 
@@ -41,9 +41,26 @@ The current map contains **179 simple directed cycles**. The product of edge sig
 - **Public debt and pressure for growth (`S4 → WZ`).** An effective interest rate above nominal GDP growth makes stabilizing the debt ratio harder. A sufficient primary surplus, with revenue exceeding spending before interest, can still stabilize the ratio. The political pressure to seek faster growth is rated plausible. [IMF guidance on debt dynamics, p. 53](https://www.imf.org/external/np/pp/eng/2013/050913.pdf#page=53)
 - **AI and early careers (`A → ENT`).** Dallas Fed researchers observe fewer young US workers entering highly AI-exposed occupations. How much of this pattern comes from the automation of junior tasks remains open. This mechanism is rated plausible. [Dallas Fed study](https://www.dallasfed.org/research/economics/2026/0106)
 
+## Evidence on competition between jurisdictions, public budgets and social protection
+
+The fourth review covered all 16 previously plausible edges connected to competition between jurisdictions (`LK`), public budget constraints (`FS`) and social protection. The map distinguishes public pressure (`PRESS`), the feasibility of funding benefits while remaining competitive (`T2`), benefits reaching households (`Dp`), and how well those benefits protect them financially (`SPROT`). Six edges received their first citation.
+
+| Classification | Count | Edges |
+| --- | ---: | --- |
+| Evidenced in the stated case | 6 | `PRESS→Dp`, `T3→LK`, `FS→C`, `FS→SPROT`, `C→FS`, `MERC→LK` |
+| Plausible | 8 | `C→PRESS`, `T2→Dp`, `S2→LK`, `LK→Dp`, `LK→DIST`, `E→LK`, `S4→FS`, `D→PRESS` |
+| Contested | 1 | `S2→FS` |
+| Speculative | 1 | `P→LK` |
+
+**When competition constrains a policy decision.** LG Chem compared Polish and Chinese locations for a battery plant expansion. The European Commission used company records and a subsidy offer for the Chinese site to establish that Polish aid influenced the choice. This supports `MERC→LK` for competition over that investment. For `LK→Dp`, a US study compared counties with high interest costs that won a subsidized investment with those that lost the bid. Winners subsequently spent less per resident on health and public welfare than the comparison would predict. The spending data leave open whether individual households received less support. [Commission decision, recitals 65–77](https://publications.europa.eu/resource/cellar/161da0ac-91a0-11ef-a130-01aa75ed71a1.0006.01/DOC_1#page=12) · [US county study, Table 10](https://www.aeaweb.org/conference/2022/preliminary/paper/r8fiHAhR#page=64)
+
+**When a budget constraint reaches households.** Tennessee restricted TennCare eligibility in 2005 because it could no longer fund the program on its existing terms. Counties where more people were exposed to the cuts subsequently saw larger declines in credit scores among the adults studied. This supports `FS→SPROT` for the financial protection provided by this insurance program. [Tennessee program records](https://www.medicaid.gov/Medicaid-CHIP-Program-Information/By-Topics/Waivers/1115/downloads/tn/TennCare-II/tn-tenncare-ii-pending-app-ext-req-12222015.pdf#page=19) · [Study using credit records](https://fraser.stlouisfed.org/files/docs/historical/frbatl/wp/frbatl_wp_2017-06a.pdf#page=30)
+
+**When a demand reaches households.** In Idaho, 60.6% voted to expand Medicaid in a binding 2018 ballot initiative. The expansion provided coverage for about 94,600 people in December 2023. This supports `PRESS→Dp` in a case where voters could enact the reform themselves. Whether recipients experienced less financial distress is a separate question, tracked by `SPROT`. [Official vote](https://canvass.sos.idaho.gov/eng/ballot_questions/view/5913/) · [Idaho health department enrollment figures](https://healthandwelfare.idaho.gov/dhw-voice/dhw-director-dave-jeppesen-helping-implement-medicaid-expansion-was-one-my-first-and)
+
 ## Evidence on precarious work, radicalization and renationalization
 
-The third review covered all 27 previously plausible edges starting or ending at employment or income insecurity (`C`), political radicalization (`D`) or renationalization (`E`). It added the first citation to 16 edges. Each edge explains whether the study examined individuals, firms or policy decisions.
+The third review covered all 27 previously plausible edges starting or ending at employment or income insecurity (`C`), political radicalization (`D`) or renationalization (`E`). It added the first citation to 16 edges. Each edge explains whether the study examined individuals, firms or policy decisions. The table records the classifications at the end of the third review.
 
 | Classification | Count | Edges |
 | --- | ---: | --- |
