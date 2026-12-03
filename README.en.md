@@ -4,7 +4,7 @@
 
 Quo Vadimus is an interactive map of possible social and economic developments. Each directed edge explains how a change in one quantity might affect another. Its sign gives the direction of the effect. Its color indicates the assessment of the evidence or a mathematical definition.
 
-The revised **V0.5** has 56 nodes and 129 signed edges. 64 edges include a source reference. The version menu still provides access to V0 through V0.4. The map also works as a local HTML file. [Open the map](https://3lc4pt41n.github.io/quo-vadimus/quo-vadimus.html) · [HTML file](./quo-vadimus.html)
+The revised **V0.5** has 56 nodes and 129 signed edges. 80 edges include a source reference. The version menu still provides access to V0 through V0.4. The map also works as a local HTML file. [Open the map](https://3lc4pt41n.github.io/quo-vadimus/quo-vadimus.html) · [HTML file](./quo-vadimus.html)
 
 ## What the system explores
 
@@ -41,9 +41,24 @@ The current map contains **179 simple directed cycles**. The product of edge sig
 - **Public debt and pressure for growth (`S4 → WZ`).** An effective interest rate above nominal GDP growth makes stabilizing the debt ratio harder. A sufficient primary surplus, with revenue exceeding spending before interest, can still stabilize the ratio. The political pressure to seek faster growth is rated plausible. [IMF guidance on debt dynamics, p. 53](https://www.imf.org/external/np/pp/eng/2013/050913.pdf#page=53)
 - **AI and early careers (`A → ENT`).** Dallas Fed researchers observe fewer young US workers entering highly AI-exposed occupations. How much of this pattern comes from the automation of junior tasks remains open. This mechanism is rated plausible. [Dallas Fed study](https://www.dallasfed.org/research/economics/2026/0106)
 
+## Evidence on precarious work, radicalization and renationalization
+
+The third review covered all 27 previously plausible edges starting or ending at employment or income insecurity (`C`), political radicalization (`D`) or renationalization (`E`). It added the first citation to 16 edges. Each edge explains whether the study examined individuals, firms or policy decisions.
+
+| Classification | Count | Edges |
+| --- | ---: | --- |
+| Evidenced in the stated case | 5 | `Bw→C`, `Dp→C`, `C→SOZ`, `ADL→C`, `FIN→C` |
+| Plausible | 18 | `Bs→C`, `C→D`, `C→PRESS`, `D→E`, `E→C`, `T1→C`, `J→C`, `E→LK`, `P→E`, `C→SEC`, `GROW→C`, `FS→C`, `TRUST→D`, `C→FS`, `D→PRESS`, `ENT→C`, `MERC→C`, `MERC→E` |
+| Contested | 3 | `SOZ→D`, `DIST→C`, `VAC→C` |
+| Speculative | 1 | `P→D` |
+
+**The political feedback loop.** After losing a job, Dutch panel respondents on average placed themselves slightly further to the left. Whether that brings someone closer to a political extreme depends on where they started. The UK’s withdrawal from the EU is documented. The contribution of political radicalization to that outcome remains open. All three edges in the `C→D→E→C` loop remain plausible. [Dutch panel study](https://eprints.lse.ac.uk/114285/1/Wiertz_Rodon_SER_2019_Political_Ideology_in_the_Face_of_Job_Loss_and_Unemployment.pdf#page=2) · [EU–UK Withdrawal Agreement](https://commission.europa.eu/strategy-and-policy/relations-united-kingdom/eu-uk-withdrawal-agreement_en)
+
+**Why `DIST→C` is now contested.** With a fixed monthly payment, incomes in Stockton fluctuated less relative to their mean in the first year. In France, profit-sharing increased total compensation for lower-skilled workers. In the large firms studied, growth in pay including the profit share was slightly more volatile than wage growth alone. How regularly workers receive payments matters for income security alongside the group’s share of the surplus. [Stockton trial](https://link.springer.com/article/10.1007/s11524-023-00723-0) · [French profit-sharing study, section 6.2](https://www.nber.org/system/files/working_papers/w31804/w31804.pdf#page=35)
+
 ## Evidence on distribution, material gains and perceived security
 
-The second review covers all 25 previously plausible edges starting or ending at the distribution share (`DIST`), material gains (`GAIN`) or perceived security (`SEC`). It added the first citation to 18 edges. With the two newly evidenced cases, the evidenced filter now shows seven edges overall. The two inputs used to calculate `GAIN` are still classified as definitions.
+The second review covered all 25 previously plausible edges starting or ending at the distribution share (`DIST`), material gains (`GAIN`) or perceived security (`SEC`). It added the first citation to 18 edges. The evidenced filter showed seven edges after this review. The table records the classifications at that time. The two inputs used to calculate `GAIN` are still classified as definitions.
 
 | Classification | Count | Edges |
 | --- | ---: | --- |
@@ -60,7 +75,7 @@ The second review covers all 25 previously plausible edges starting or ending at
 
 ## First review of the 19 edges originally classified as evidenced
 
-The review covered all 19 edges classified as evidenced before the first review. Each now links to primary sources. For five, the sources support the direction of the effect in the case described. For 13, an essential step remains an assumption. For one edge, the direction itself is open. Each edge explains the finding, its scope and the remaining uncertainty.
+The review covered all 19 edges classified as evidenced before the first review. Each now links to primary sources. At the time, the sources supported the direction of the effect in five cases. For 13, an essential step remained an assumption. For one edge, the direction itself was open. Each edge explains the finding, its scope and the remaining uncertainty.
 
 | Area | Evidenced in the stated case | Reclassified as plausible |
 | --- | --- | --- |

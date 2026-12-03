@@ -4,7 +4,7 @@
 
 Quo Vadimus ist eine interaktive Karte möglicher gesellschaftlicher Entwicklungen. Jede gerichtete Kante erklärt, über welchen Mechanismus eine Veränderung auf eine andere Größe wirken könnte. Das Vorzeichen zeigt, ob die Zielgröße dabei steigt oder fällt. Die Farbe bezeichnet die Einschätzung der Evidenz oder eine rechnerische Definition.
 
-Die überarbeitete **V0.5** umfasst 56 Knoten und 129 signierte Kanten. 64 Kanten tragen einen Quellenhinweis. Im Versionsmenü sind V0 bis V0.4 weiterhin abrufbar. Die Karte funktioniert auch als lokale HTML-Datei. [Karte öffnen](https://3lc4pt41n.github.io/quo-vadimus/quo-vadimus.html) · [HTML-Datei](./quo-vadimus.html)
+Die überarbeitete **V0.5** umfasst 56 Knoten und 129 signierte Kanten. 80 Kanten tragen einen Quellenhinweis. Im Versionsmenü sind V0 bis V0.4 weiterhin abrufbar. Die Karte funktioniert auch als lokale HTML-Datei. [Karte öffnen](https://3lc4pt41n.github.io/quo-vadimus/quo-vadimus.html) · [HTML-Datei](./quo-vadimus.html)
 
 ## Was das System untersucht
 
@@ -41,9 +41,24 @@ Die aktuelle Karte enthält **179 einfache gerichtete Zyklen**. Bei 148 ergibt d
 - **Staatsschulden und Wachstumsdruck (`S4 → WZ`).** Ein höherer effektiver Zins als das nominale BIP-Wachstum erschwert die Stabilisierung der Schuldenquote. Ein hinreichender Primärüberschuss, also höhere Einnahmen als Ausgaben vor Zinsen, kann die Quote dennoch stabilisieren. Ob daraus politischer Druck für mehr Wachstum entsteht, ist als plausibel eingestuft. [IWF, Schuldendynamik, S. 53](https://www.imf.org/external/np/pp/eng/2013/050913.pdf#page=53)
 - **KI und Berufseinstieg (`A → ENT`).** Die Dallas Fed beobachtet bei jungen Menschen in den USA geringere Zugänge zu stark KI-exponierten Tätigkeiten. Wie viel davon die Automatisierung von Junioraufgaben erklärt, bleibt offen. Dieser Mechanismus ist als plausibel eingestuft. [Untersuchung der Dallas Fed](https://www.dallasfed.org/research/economics/2026/0106)
 
+## Quellenprüfung zu Präkarisierung, Radikalisierung und Renationalisierung
+
+Die dritte Prüfung erfasste alle 27 zuvor plausiblen Kanten, die bei unsicherer Beschäftigung oder unsicherem Einkommen (`C`), politischer Radikalisierung (`D`) oder Renationalisierung (`E`) beginnen oder enden. Bei 16 Kanten kam erstmals eine Quellenangabe hinzu. Bei jeder Kante steht, ob die Studie einzelne Menschen, Betriebe oder politische Entscheidungen untersuchte.
+
+| Einstufung | Anzahl | Kanten |
+| --- | ---: | --- |
+| Belegt im beschriebenen Fall | 5 | `Bw→C`, `Dp→C`, `C→SOZ`, `ADL→C`, `FIN→C` |
+| Plausibel | 18 | `Bs→C`, `C→D`, `C→PRESS`, `D→E`, `E→C`, `T1→C`, `J→C`, `E→LK`, `P→E`, `C→SEC`, `GROW→C`, `FS→C`, `TRUST→D`, `C→FS`, `D→PRESS`, `ENT→C`, `MERC→C`, `MERC→E` |
+| Umstritten | 3 | `SOZ→D`, `DIST→C`, `VAC→C` |
+| Spekulativ | 1 | `P→D` |
+
+**Die politische Rückkopplung.** Nach einem Arbeitsplatzverlust ordneten sich Befragte in den Niederlanden im Durchschnitt etwas weiter links ein. Ob sich eine Person damit einem politischen Rand nähert, hängt von ihrer Ausgangsposition ab. Beim Brexit ist der Austritt selbst dokumentiert. Welchen Anteil eine Radikalisierung daran hatte, bleibt offen. Alle drei Kanten der Schleife `C→D→E→C` bleiben plausibel. [Niederländische Panelstudie](https://eprints.lse.ac.uk/114285/1/Wiertz_Rodon_SER_2019_Political_Ideology_in_the_Face_of_Job_Loss_and_Unemployment.pdf#page=2) · [EU–UK-Austrittsabkommen](https://commission.europa.eu/strategy-and-policy/relations-united-kingdom/eu-uk-withdrawal-agreement_en)
+
+**Warum `DIST→C` jetzt umstritten ist.** In Stockton schwankte das monatliche Einkommen mit einem festen Zuschuss im ersten Jahr relativ zu seinem Mittelwert weniger. In Frankreich erhöhte eine Gewinnbeteiligung die Gesamtvergütung geringer Qualifizierter. Bei den Beschäftigten der untersuchten Großbetriebe schwankte das Wachstum der Gesamtvergütung einschließlich Gewinnanteil etwas stärker als das Wachstum der Löhne allein. Wie regelmäßig das Geld ankommt, ist für die Sicherheit ebenso relevant wie die Höhe des Gruppenanteils. [Stockton-Experiment](https://link.springer.com/article/10.1007/s11524-023-00723-0) · [Französische Gewinnbeteiligung, Abschnitt 6.2](https://www.nber.org/system/files/working_papers/w31804/w31804.pdf#page=35)
+
 ## Quellenprüfung zu Verteilung, Zugewinn und Sicherheit
 
-Die zweite Prüfung umfasst alle 25 zuvor plausiblen Kanten, die am Verteilungsgrad (`DIST`), am materiellen Zugewinn (`GAIN`) oder an der wahrgenommenen Sicherheit (`SEC`) beginnen oder enden. Bei 18 kam erstmals eine Quellenangabe hinzu. Mit den beiden neu belegten Fällen zeigt der Filter „belegt“ jetzt insgesamt sieben Kanten. Die beiden rechnerischen Eingänge in `GAIN` sind weiterhin als Definition gekennzeichnet.
+Die zweite Prüfung umfasste alle 25 zuvor plausiblen Kanten, die am Verteilungsgrad (`DIST`), am materiellen Zugewinn (`GAIN`) oder an der wahrgenommenen Sicherheit (`SEC`) beginnen oder enden. Bei 18 kam erstmals eine Quellenangabe hinzu. Nach dieser Prüfung zeigte der Filter „belegt“ insgesamt sieben Kanten. Die Tabelle gibt den damaligen Stand wieder. Die beiden rechnerischen Eingänge in `GAIN` sind weiterhin als Definition gekennzeichnet.
 
 | Einstufung | Anzahl | Kanten |
 | --- | ---: | --- |
@@ -60,7 +75,7 @@ Die zweite Prüfung umfasst alle 25 zuvor plausiblen Kanten, die am Verteilungsg
 
 ## Erste Quellenprüfung der 19 ursprünglich als „belegt“ markierten Kanten
 
-Die Prüfung umfasste alle 19 Kanten, die vor der ersten Quellenprüfung als „belegt“ eingestuft waren. Alle 19 verweisen jetzt auf Primärquellen. Bei fünf trägt die Quelle die Wirkungsrichtung im beschriebenen Fall. Bei 13 bleibt ein wesentlicher Übergang eine Annahme. Bei einer Kante ist die Richtung offen. Der jeweilige Kantentext nennt Befund, Geltungsbereich und offene Frage.
+Die Prüfung umfasste alle 19 Kanten, die vor der ersten Quellenprüfung als „belegt“ eingestuft waren. Alle 19 verweisen jetzt auf Primärquellen. Damals trugen die Quellen bei fünf Kanten die Wirkungsrichtung im beschriebenen Fall. Bei 13 blieb ein wesentlicher Übergang eine Annahme. Bei einer Kante war die Richtung offen. Der jeweilige Kantentext nennt Befund, Geltungsbereich und offene Frage.
 
 | Bereich | Belegt im beschriebenen Fall | Auf plausibel herabgestuft |
 | --- | --- | --- |
