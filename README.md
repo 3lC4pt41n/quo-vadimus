@@ -4,7 +4,7 @@
 
 Quo Vadimus ist eine interaktive Karte möglicher gesellschaftlicher Entwicklungen. Jede gerichtete Kante erklärt, über welchen Mechanismus eine Veränderung auf eine andere Größe wirken könnte. Das Vorzeichen zeigt, ob die Zielgröße dabei steigt oder fällt. Die Farbe bezeichnet die Einschätzung der Evidenz oder eine rechnerische Definition.
 
-Die überarbeitete **V0.5** umfasst 56 Knoten und 129 signierte Kanten. 34 Kanten tragen einen Quellenhinweis. Im Versionsmenü sind V0 bis V0.4 weiterhin abrufbar. Die Karte funktioniert auch als lokale HTML-Datei. [Karte öffnen](https://3lc4pt41n.github.io/quo-vadimus/quo-vadimus.html) · [HTML-Datei](./quo-vadimus.html)
+Die überarbeitete **V0.5** umfasst 56 Knoten und 129 signierte Kanten. 46 Kanten tragen einen Quellenhinweis. Im Versionsmenü sind V0 bis V0.4 weiterhin abrufbar. Die Karte funktioniert auch als lokale HTML-Datei. [Karte öffnen](https://3lc4pt41n.github.io/quo-vadimus/quo-vadimus.html) · [HTML-Datei](./quo-vadimus.html)
 
 ## Was das System untersucht
 
@@ -40,6 +40,21 @@ Die aktuelle Karte enthält **179 einfache gerichtete Zyklen**. Bei 148 ergibt d
 
 - **Staatsschulden und Wachstumsdruck (`S4 → WZ`).** Ein höherer effektiver Zins als das nominale BIP-Wachstum erschwert die Stabilisierung der Schuldenquote. Ein hinreichender Primärüberschuss, also höhere Einnahmen als Ausgaben vor Zinsen, kann die Quote dennoch stabilisieren. Ob daraus politischer Druck für mehr Wachstum entsteht, ist als plausibel eingestuft. [IWF, Schuldendynamik, S. 53](https://www.imf.org/external/np/pp/eng/2013/050913.pdf#page=53)
 - **KI und Berufseinstieg (`A → ENT`).** Die Dallas Fed beobachtet bei jungen Menschen in den USA geringere Zugänge zu stark KI-exponierten Tätigkeiten. Wie viel davon die Automatisierung von Junioraufgaben erklärt, bleibt offen. Dieser Mechanismus ist als plausibel eingestuft. [Untersuchung der Dallas Fed](https://www.dallasfed.org/research/economics/2026/0106)
+
+## Quellenprüfung der bisher als „belegt“ markierten Kanten
+
+Die Prüfung umfasste alle 19 Kanten, die vor dieser Überarbeitung als „belegt“ eingestuft waren. Alle 19 verweisen jetzt auf Primärquellen. Bei fünf trägt die Quelle die Wirkungsrichtung im beschriebenen Fall. Bei 13 bleibt ein wesentlicher Übergang eine Annahme. Bei einer Kante ist die Richtung offen. Der jeweilige Kantentext nennt Befund, Geltungsbereich und offene Frage.
+
+| Bereich | Belegt im beschriebenen Fall | Auf plausibel herabgestuft |
+| --- | --- | --- |
+| Beschäftigung, soziale Lage und Politik | Wohnungsunsicherheit → gefühlte Sicherheit (`HOU→SEC`) | `Bs→C`, `C→D`, `D→E`, `C→SOZ` |
+| Steuern, Staatsfinanzen und Demografie | Abgaben → Arbeitskosten (`S2→L`), Haushaltsdruck → umgesetzte Absicherung (`FS→Dp`) | `LK→Dp`, `S4→FS`, `DEM→S4`, `DEM→VAC` |
+| Ressourcen und Umwelt | Subventionierter Pumpstrom → Grundwasserentnahme (`S2→R`) | `R→ECO` |
+| Marktmacht und internationale Beziehungen | Machtpolitik → Einsatz von Exportkontrollen in Verhandlungen (`G→CHOKE`) | `MPWR→DIST`, `G→ORD`, `G→MERC`, `MERC→C` |
+
+Bei der Wohnungsunsicherheit stützt sich die Einstufung auf ein konkretes Experiment. US-Familien in Notunterkünften, die per Los Vorrang für einen langfristigen Mietzuschuss erhielten, berichteten später von geringerem finanziellem Stress. Bei der Verteilung liegt die Grenze an anderer Stelle. Branchenstudien messen eine sinkende Lohnquote bei steigender Konzentration. Welcher Anteil des Überschusses nach Steuern und Transfers einzelnen Haushaltsgruppen zufließt, bleibt damit offen. [Family Options Study, Tabelle 3-12](https://www.abtglobal.com/sites/default/files/2024-09/Family-Options-Study-Full-Report.pdf#page=77) · [Autor et al. zur Lohnquote](https://www.ddorn.net/papers/ADKPV-SuperstarFirms.pdf)
+
+**Umstritten** ist der Pfeil von der internationalen Machtordnung zur autokratischen Machtkonzentration (`ORD→SYS`). Historische Machtverschiebungen gingen sowohl mit demokratischen Übergängen als auch mit autoritären Wellen einher. Der Pluspfeil zeigt hier einen möglichen Verlauf. [Gunitsky, From Shocks to Waves](https://doi.org/10.1017/S0020818314000113)
 
 ## Empirische Mediatoren (Evidenz-Schicht)
 
@@ -81,9 +96,9 @@ Die heutige Karte kennzeichnet den vermuteten Automatisierungsmechanismus `A→E
 
 Die Karte nannte die Bühne der Machtpolitik (`G` = „China/Taiwan…", `ORD` = machtbasierte Ordnung, `SYS` = Autokratie, `RES` = Rüstung/Prestige), aber nicht die *ökonomischen Waffen*. Der Riegel `LK` wurde nur *intern* getrieben (`S2`); ein externer subventionierter Rivale fehlte ganz, und der originale **Autor-China-Schock** (Importkonkurrenz → lokaler Jobkollaps) war nirgends verkabelt — `MPWR` zitiert Autor nur für *Markups*, nicht für den Handelsschock. Neu in V0.4: zwei Knoten.
 
-**`MERC` — Subvention & Yuan-Unterbewertung (China-Schock 2.0).** Der externe Treiber von `LK` *und* `C`: `MERC→LK+` (gegen einen subventionierten Rivalen matcht kein Alleingang → der Riegel beißt härter), `MERC→C+` (Deindustrialisierung handelbarer Sektoren → Präkarisierung), `MERC→E+` (protektionistischer Backlash → Renationalisierung). Dazu ein **Leck** wie `AUT→SEC`: `MERC→SEC+ (umstritten)` — billige subventionierte Güter heben den Konsumboden, *während* sie Jobs zerstören. Belegt: Yuan 8,5 % (IMF 7/2025) bis 18–25 % (IMF-Update/Goldman) unterbewertet; China 30 % der Weltproduktion bei 13 % Konsum; OECD — Stahl-Subvention 5× jeder andere; „China-Schock 2.0" bereits EU-Politik (Überkapazitäts-Instrument).
+**`MERC` — Subvention & Yuan-Unterbewertung (China-Schock 2.0).** Der externe Treiber von `LK` *und* `C`: `MERC→LK+` (gegen einen subventionierten Rivalen matcht kein Alleingang → der Riegel beißt härter), `MERC→C+` (Deindustrialisierung handelbarer Sektoren → Präkarisierung), `MERC→E+` (protektionistischer Backlash → Renationalisierung). Dazu ein **Leck** wie `AUT→SEC`: `MERC→SEC+ (umstritten)` — billige subventionierte Güter heben den Konsumboden, *während* sie Jobs zerstören. Die damalige Fassung führte Schätzungen zur Yuan-Unterbewertung an. Die Quellenprüfung der heutigen Karte trennt die beobachteten Handelswirkungen von der Frage, welchen Anteil Wechselkurspolitik daran hatte.
 
-**`CHOKE` — Ressourcen-/Lieferketten-Chokepoints (seltene Erden).** Das **geopolitische Analogon zu `FIN`**: eine Drossel am hellen Überschuss-Motor. `CHOKE→AUT−` (Automation/Energiewende hängen an Magneten/Chips, die ein Rivale lizenziert → bremst den Motor an der Wurzel), `CHOKE→T3−` (Hebel statt Regeln → Koordination unmöglich), `CHOKE→ORD+` (demonstrierter Zwang verfestigt die Machtordnung) und der Gegen-Fork `CHOKE→BLOC+ (umstritten)` (kann europäische strategische Autonomie zünden — CRMA). Belegt: April 2025 — MOFCOM-Lizenzen auf 7 SE + alle Magnete (plus Gallium/Germanium/Graphit); Chinas Hebel sitzt in der *Verarbeitung*; US-Magnete erst 2027–28 → maximales Hebelfenster.
+**`CHOKE` — Ressourcen-/Lieferketten-Chokepoints (seltene Erden).** Das **geopolitische Analogon zu `FIN`**: eine Drossel am hellen Überschuss-Motor. `CHOKE→AUT−` (Automation/Energiewende hängen an Magneten/Chips, die ein Rivale lizenziert → bremst den Motor an der Wurzel), `CHOKE→T3−` (Hebel statt Regeln → Koordination unmöglich), `CHOKE→ORD+` (demonstrierter Zwang verfestigt die Machtordnung) und der Gegen-Fork `CHOKE→BLOC+ (umstritten)` (kann europäische strategische Autonomie zünden — CRMA). Für den Einsatz der Exportkontrollen in den Handelsgesprächen 2025 verweist die aktuelle Kante auf die Erklärungen beider Regierungen. Die Folgen für einzelne Lieferungen hängen von den gelisteten Materialien und den erteilten Lizenzen ab.
 
 Beide hängen an `G` und schließen keinen neuen Zyklus — der Schleifen-Zensus bleibt **179 (148 verstärkend, 31 balancierend)**. Bewusst getrennt gehalten (Preis-/Handelswaffe vs. Liefer-Waffe), wie die Karte auch `S2`/`LK`/`MPWR` trennt.
 

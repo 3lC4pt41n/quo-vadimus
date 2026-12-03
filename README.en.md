@@ -4,7 +4,7 @@
 
 Quo Vadimus is an interactive map of possible social and economic developments. Each directed edge explains how a change in one quantity might affect another. Its sign gives the direction of the effect. Its color indicates the assessment of the evidence or a mathematical definition.
 
-The revised **V0.5** has 56 nodes and 129 signed edges. 34 edges include a source reference. The version menu still provides access to V0 through V0.4. The map also works as a local HTML file. [Open the map](https://3lc4pt41n.github.io/quo-vadimus/quo-vadimus.html) · [HTML file](./quo-vadimus.html)
+The revised **V0.5** has 56 nodes and 129 signed edges. 46 edges include a source reference. The version menu still provides access to V0 through V0.4. The map also works as a local HTML file. [Open the map](https://3lc4pt41n.github.io/quo-vadimus/quo-vadimus.html) · [HTML file](./quo-vadimus.html)
 
 ## What the system explores
 
@@ -40,6 +40,21 @@ The current map contains **179 simple directed cycles**. The product of edge sig
 
 - **Public debt and pressure for growth (`S4 → WZ`).** An effective interest rate above nominal GDP growth makes stabilizing the debt ratio harder. A sufficient primary surplus, with revenue exceeding spending before interest, can still stabilize the ratio. The political pressure to seek faster growth is rated plausible. [IMF guidance on debt dynamics, p. 53](https://www.imf.org/external/np/pp/eng/2013/050913.pdf#page=53)
 - **AI and early careers (`A → ENT`).** Dallas Fed researchers observe fewer young US workers entering highly AI-exposed occupations. How much of this pattern comes from the automation of junior tasks remains open. This mechanism is rated plausible. [Dallas Fed study](https://www.dallasfed.org/research/economics/2026/0106)
+
+## Review of the edges previously classified as evidenced
+
+The review covered all 19 edges classified as evidenced before this revision. Each now links to primary sources. For five, the sources support the direction of the effect in the case described. For 13, an essential step remains an assumption. For one edge, the direction itself is open. Each edge explains the finding, its scope and the remaining uncertainty.
+
+| Area | Evidenced in the stated case | Reclassified as plausible |
+| --- | --- | --- |
+| Employment, social conditions and politics | Housing insecurity → perceived security (`HOU→SEC`) | `Bs→C`, `C→D`, `D→E`, `C→SOZ` |
+| Taxation, public finances and demographics | Payroll charges → labor costs (`S2→L`), budget pressures → implemented social protection (`FS→Dp`) | `LK→Dp`, `S4→FS`, `DEM→S4`, `DEM→VAC` |
+| Resources and environment | Subsidized electricity for pumps → groundwater extraction (`S2→R`) | `R→ECO` |
+| Market power and international relations | Power politics → use of export controls in negotiations (`G→CHOKE`) | `MPWR→DIST`, `G→ORD`, `G→MERC`, `MERC→C` |
+
+For housing insecurity, a US experiment gave randomly selected families in shelters priority access to a long-term rent subsidy. These families subsequently reported less financial distress. For distribution, the evidence stops at a different point. Industry studies measure a fall in the labor share as concentration rises. The share of surplus accruing to particular households after taxes and transfers remains an open question. [Family Options Study, Exhibit 3-12](https://www.abtglobal.com/sites/default/files/2024-09/Family-Options-Study-Full-Report.pdf#page=77) · [Autor et al. on the labor share](https://www.ddorn.net/papers/ADKPV-SuperstarFirms.pdf)
+
+**Contested** is the link from a power-based international order to domestic autocratic concentration (`ORD→SYS`). Historical power shifts preceded both democratic transitions and authoritarian waves. The plus sign describes one possible scenario. [Gunitsky, From Shocks to Waves](https://doi.org/10.1017/S0020818314000113)
 
 ## Empirical mediators (evidence layer)
 
@@ -81,9 +96,9 @@ The current map rates the automation mechanism `A→ENT` as plausible. The evide
 
 The map named the stage of power politics (`G` = "China/Taiwan…", `ORD` = power-based order, `SYS` = autocracy, `RES` = arms/prestige) but not the *economic weapons*. The lock `LK` was driven only *internally* (`S2`); an external subsidized rival was missing entirely, and the original **Autor China shock** (import competition → local job collapse) was wired nowhere — `MPWR` cites Autor only for *markups*, not the trade shock. New in V0.4: two nodes.
 
-**`MERC` — subsidy & yuan undervaluation (China shock 2.0).** The external driver of `LK` *and* `C`: `MERC→LK+` (against a subsidized rival no go-it-alone matches → the lock bites harder), `MERC→C+` (deindustrialization of tradable sectors → precarization), `MERC→E+` (protectionist backlash → renationalization). Plus a **leak** like `AUT→SEC`: `MERC→SEC+ (contested)` — cheap subsidized goods raise the consumption floor *while* they destroy jobs. Evidenced: yuan 8.5% (IMF 7/2025) to 18–25% (IMF update/Goldman) undervalued; China 30% of world manufacturing at 13% of consumption; OECD — steel subsidization 5× any other; "China shock 2.0" already EU policy (overcapacity instrument).
+**`MERC` — subsidy & yuan undervaluation (China shock 2.0).** The external driver of `LK` *and* `C`: `MERC→LK+` (against a subsidized rival no go-it-alone matches → the lock bites harder), `MERC→C+` (deindustrialization of tradable sectors → precarization), `MERC→E+` (protectionist backlash → renationalization). Plus a **leak** like `AUT→SEC`: `MERC→SEC+ (contested)` — cheap subsidized goods raise the consumption floor *while* they destroy jobs. This version cited estimates of yuan undervaluation. The current review distinguishes observed trade effects from the contribution of exchange-rate policy.
 
-**`CHOKE` — resource/supply-chain chokepoints (rare earths).** The **geopolitical analogue of `FIN`**: a throttle on the bright surplus engine. `CHOKE→AUT−` (automation/energy transition hang on magnets/chips a rival licenses → brakes the engine at the root), `CHOKE→T3−` (leverage over rules → coordination impossible), `CHOKE→ORD+` (demonstrated coercion entrenches the power order) and the counter-fork `CHOKE→BLOC+ (contested)` (can ignite European strategic autonomy — CRMA). Evidenced: April 2025 — MOFCOM licensing on 7 rare earths + all magnets (plus gallium/germanium/graphite); China's leverage sits in *processing*; US magnets not until 2027–28 → maximum leverage window.
+**`CHOKE` — resource/supply-chain chokepoints (rare earths).** The **geopolitical analogue of `FIN`**: a throttle on the bright surplus engine. `CHOKE→AUT−` (automation/energy transition hang on magnets/chips a rival licenses → brakes the engine at the root), `CHOKE→T3−` (leverage over rules → coordination impossible), `CHOKE→ORD+` (demonstrated coercion entrenches the power order) and the counter-fork `CHOKE→BLOC+ (contested)` (can ignite European strategic autonomy — CRMA). The current edge links to both governments’ accounts of the role export controls played in the 2025 trade talks. The impact on individual shipments depends on the listed materials and on licensing decisions.
 
 Both hang on `G` and close no new cycle — the loop census stays **179 (148 reinforcing, 31 balancing)**. Deliberately kept separate (price/trade weapon vs. supply weapon), as the map also separates `S2`/`LK`/`MPWR`.
 
