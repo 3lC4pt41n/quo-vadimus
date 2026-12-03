@@ -7,7 +7,7 @@
 <style>
   :root{
     --bg:#0f1115; --panel:#171a21; --ink:#e8eaed; --muted:#9aa0aa; --line:#2a2f3a;
-    --belegt:#3ea66b; --plausibel:#d49a2a; --umstritten:#9b6bd6; --spekulativ:#c0564f;
+    --belegt:#3ea66b; --plausibel:#d49a2a; --umstritten:#9b6bd6; --spekulativ:#c0564f; --definition:#80c8e8;
 	    --focus-glow:rgba(255,255,255,.38); --loop-tint:#e05a5a;
   }
   *{box-sizing:border-box}
@@ -22,9 +22,11 @@
   .vselect{align-self:center;background:#222732;color:var(--ink);border:1px solid var(--line);
     border-radius:7px;padding:4px 28px 4px 10px;font-size:12px;font-weight:650;cursor:pointer}
   .vselect:hover,.vselect:focus{background:#2a3140;outline:none}
-  #wrap{display:flex;height:calc(100% - 53px)}
+  body{display:flex;flex-direction:column}
+  #wrap{display:flex;flex:1;min-height:0}
   #stage{flex:1;position:relative;overflow:hidden;cursor:grab}
   #stage.drag{cursor:grabbing}
+  #svg{touch-action:none}
   svg{width:100%;height:100%;display:block;user-select:none}
   .nodeBox,.edge,.ehit,.polg{transition:opacity .18s, filter .18s}
   .nodeBox{cursor:pointer}
@@ -64,6 +66,13 @@
   .row{padding:10px 0;border-top:1px solid var(--line)}
   .row .k{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
   .mech{font-style:italic}
+  .edgeEntry{margin:6px 0}
+  .edgeDetail{display:block;width:100%;padding:3px 0;background:none;color:inherit;border:0;
+    font:inherit;text-align:left;cursor:pointer}
+  .edgeDetail:hover,.edgeDetail:focus-visible{color:#a7cdff}
+  .edgeDetail .mech,.edgeSource{display:block;margin:2px 0 0 14px;font-size:11.5px;color:var(--muted)}
+  .edgeSource{font-size:10.5px;color:#6f9a6f}
+  .panelTray{display:contents}
   .panelShell{position:absolute;background:rgba(23,26,33,.94);border:1px solid var(--line);
     border-radius:10px;color:var(--muted);font-size:11px;z-index:2;overflow:hidden;
     box-shadow:0 10px 30px rgba(0,0,0,.22)}
@@ -104,12 +113,21 @@
 	  .simHint{font-size:10.5px;line-height:1.35;color:var(--muted);margin-top:6px}
 	  .simCounts{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
 	  .simPill{border:1px solid var(--line);border-radius:999px;padding:2px 7px;background:#1d222c}
-	  .simPill.good{border-color:#78c86f;color:#b9e6b2}
-	  .simPill.bad{border-color:#e05a5a;color:#f1b2b2}
+	  .simPill.up{border-color:#77b7eb;color:#aed7f7}
+	  .simPill.down{border-color:#cd9ad7;color:#e4b7ed}
 	  .simPill.conflict{border-color:#c9b458;color:#eadf9b}
-	  .nodeBox.simGood rect{fill:#173024;stroke:#78c86f}
-	  .nodeBox.simBad rect{fill:#321b1b;stroke:#e05a5a}
+	  .nodeBox.simUp rect{fill:#172e40;stroke:#77b7eb}
+	  .nodeBox.simDown rect{fill:#332139;stroke:#cd9ad7}
 	  .nodeBox.simConflict rect{fill:url(#simConflictPattern);stroke:#c9b458}
+	  .simTarget{display:block;width:100%;margin:5px 0 8px;padding:6px;border:1px solid var(--line);
+	    border-radius:6px;background:#1d222c;color:var(--ink);font:inherit}
+	  .simPath{border-left:3px solid var(--path-color);padding:0 0 0 9px;margin:12px 0 16px}
+	  .simPath.up{--path-color:#77b7eb}.simPath.down{--path-color:#cd9ad7}
+	  .simPath strong{color:var(--path-color)}
+	  .simTrail{font-size:12px;line-height:1.55;margin:5px 0}
+	  .simPath details{margin:8px 0}.simPath summary{cursor:pointer;color:var(--muted)}
+	  .simPath ol{padding-left:19px}.simPath li{margin:0 0 8px}
+	  .simPath button[aria-pressed=true]{border-color:var(--path-color);color:var(--path-color)}
 	  .edge.routeStep{stroke-width:4.6}
 	  .nodeBox.routeStep rect{stroke-width:4.4}
 	  .polg.routeStep circle{stroke-width:2.6}
@@ -145,11 +163,33 @@
   .miniNode{fill:#3a414e;opacity:.75}
   .miniNode.hot{fill:#e8eaed;opacity:1}
   .miniView{fill:rgba(127,179,255,.12);stroke:#7fb3ff;stroke-width:2}
-  @media (max-width:1000px){.legend,.analysisPanel,.filterPanel{left:14px;right:14px;width:auto;max-width:none;bottom:auto}
-    .legend{top:14px}.analysisPanel{top:62px}.filterPanel{top:110px}
-    .panelShell:not(.collapsed){z-index:4}.panelShell.collapsed{z-index:5}.panelBody{max-height:38vh}}
-  @media (max-width:1000px){.mapTools{right:14px;bottom:14px;top:auto;max-width:calc(100% - 28px)}
-    .mapTools input{width:150px}.minimap{right:14px;bottom:64px;top:auto;width:150px;height:98px}}
+  @media (max-width:1200px){
+    .panelTray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;
+      position:absolute;z-index:3;top:8px;left:8px;right:8px}
+    .panelTray .panelShell{position:static;width:auto;max-width:none;background:none;border:0;
+      border-radius:0;box-shadow:none;overflow:visible}
+    .panelHead,.panelBody{border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+    .panelHead{min-height:36px;gap:4px;padding:6px 8px;flex-wrap:wrap}
+    .panelBody{position:absolute;top:calc(100% + 4px);left:0;right:0;max-height:min(55vh,480px);
+      overscroll-behavior:contain}
+    .mapTools{left:8px;right:8px;bottom:8px;top:auto;max-width:440px;margin-left:auto}
+    .mapTools input{flex:1}
+    .minimap{right:8px;bottom:64px;top:auto;width:120px;height:78px}
+  }
+  @media (max-width:760px){
+    body{height:auto;min-height:100%}
+    header{padding:9px 12px;gap:6px 10px;align-items:center}
+    header .sub{order:1;flex:1 0 100%;font-size:12px}
+    #wrap{flex-direction:column}
+    #stage{flex:none;width:100%;height:clamp(320px,55vh,610px);height:clamp(320px,55svh,610px)}
+    #side{width:100%;border:0;border-top:1px solid var(--line);overflow:visible;overflow-wrap:anywhere}
+    .panelBody{max-height:min(35vh,410px);max-height:min(35svh,410px)}
+    .panelBody input,.panelBody select{max-width:100%}
+    .panelBadge{font-size:10px}
+    .mapTools{max-width:none;gap:4px;padding:6px}
+    .mapTools input,.mapTools button{min-height:34px}
+    .searchStatus:empty,.minimap{display:none}
+  }
   .sw{width:22px;height:0;border-top-width:3px;border-top-style:solid;display:inline-block}
   .empty{color:var(--muted);font-style:italic;margin-top:8px}
   .hint{color:var(--muted);font-size:11px;margin-top:14px;line-height:1.5}
@@ -176,9 +216,11 @@
     <svg id="svg"></svg>
     <div class="mapTools" id="mapTools"></div>
     <div class="minimap"><svg id="minimapSvg"></svg></div>
-    <div class="legend panelShell" id="legend"></div>
-    <div class="analysisPanel panelShell" id="analysis"></div>
-    <div class="filterPanel panelShell" id="filters"></div>
+    <div class="panelTray">
+      <div class="legend panelShell" id="legend"></div>
+      <div class="analysisPanel panelShell" id="analysis"></div>
+      <div class="filterPanel panelShell" id="filters"></div>
+    </div>
   </div>
   <div id="side">
     <h2 id="detailHead">Detail</h2>
@@ -190,7 +232,7 @@
 // ====================================================================
 //  WIRKSYSTEM-DATEN — bilingual (de = Felder label/note/mech, en = le/ne/me)
 //  type: start|branch|convergence|outcome|tipping|locked|bright|premise
-//  conf: belegt|plausibel|umstritten|spekulativ   pol: "+"|"-"   loop: true
+//  conf: belegt|plausibel|umstritten|spekulativ|definition   pol: "+"|"-"   loop: true
 //  Achsen: C=Präkarisierung↑ SEC=Sicherheit↑ P=Enge↑ DIST=Verteilung↑ LK=Riegel↑ GROW=Wachstum↑ ECO=Degeneration↑ FS=Budget-Enge↑
 // ====================================================================
 const NODES = {
@@ -200,35 +242,36 @@ const NODES = {
   Bm: {x:470,y:280, type:"outcome",     label:"Verschiebung ins Monitoring der KI-Systeme", le:"Shift into monitoring the AI systems", chain:1},
   Bw: {x:730,y:280, type:"outcome",     label:"Netto-Wegfall von Stellen", le:"Net loss of positions", chain:1},
   Au: {x:840,y:410, type:"bright",      label:"Aufwertung: knappe, gut bezahlte Aufsichtsrollen", le:"Upgrading: scarce, well-paid oversight roles", chain:1, note:"Ambivalent: knapp → konzentriert Gewinne (→DIST−); breit qualifiziert (via EDU) → Verteilung. Kein Endknoten mehr.", ne:"Ambivalent: scarce → concentrates gains (→DIST−); broadly trained (via EDU) → distribution. No longer a dead end."},
-  C:  {x:470,y:410, type:"convergence", label:"Präkarisierung vieler Angestellter und Arbeiter", le:"Precarization of many salaried employees and workers", chain:1, note:"Konvergenzknoten: Service, Wegfall, Steuer-Kette, Fiskal-Kette und das Verteilungstor laufen hier zusammen; zugleich Verzweigung (D vs. Dp). Pointe: das historisch NEUE ist, dass die Welle die ANGESTELLTE Mitte (Sachbearbeitung/Office) erfasst — der Einstieg. Über den Service-Pfad (Bs→C) landen hier aber auch Menschen in Arbeiter-typischer Prekarität.", ne:"Convergence node: service, redundancy, the tax chain, the fiscal chain and the distribution gate all meet here; also a branch (D vs. Dp). Point: the historically NEW thing is that the wave hits the SALARIED middle (clerical/office) — the entry. Via the service path (Bs→C) people also land in worker-type precarity."},
-  Dp: {x:730,y:540, type:"locked",      label:"Umverteilung/Absicherung → Stabilisierung", le:"Redistribution/protection → stabilization", chain:1, note:"Der helle Pfad. Aus DREI Richtungen verriegelt: Wettbewerb (LK), Steuerwettbewerb, fehlendes Geld (FS). Würde, wenn er zündete, C dämpfen. V0.1: Die nordische Variante überlebt LK, weil sie die unbewegliche Basis besteuert (breite Löhne + MwSt statt Kapital — Schweden strich Erbschaft- und Vermögensteuer). Ihr Treibstoff ist aber die breite Lohnbasis → neuer vierter Riegel C→FS. Und neu: der Bismarck-Thermostat D→Dp.", ne:"The bright path. Locked from THREE directions: competition (LK), tax competition, lack of money (FS). Would, if it fired, dampen C. V0.1: The Nordic variant survives LK by taxing the immobile base (broad wages + VAT instead of capital — Sweden scrapped inheritance and wealth taxes). But its fuel is the broad wage base → new fourth lock C→FS. Also new: the Bismarck thermostat D→Dp."},
+  C: {x:470, y:410, type:"convergence", chain:1, label:"Präkarisierung vieler Angestellter und Arbeiter", le:"Precarization of many salaried employees and workers", note:"Unsichere Beschäftigung und Einkommen treffen Angestellte und Arbeiter. Wächst diese Unsicherheit, können sowohl politische Radikalisierung als auch Forderungen nach Absicherung zunehmen.", ne:"Insecure employment and income affect salaried employees and workers. Greater insecurity can fuel both political radicalization and demands for social protection."},
+  Dp: {x:730, y:540, type:"locked", chain:1, label:"Tatsächlich umgesetzte Umverteilung und Absicherung", le:"Redistribution and social protection implemented", note:"Steigt, wenn beschlossene Reformen tatsächlich mehr Haushalte erreichen oder deren Leistungen erhöhen. Finanzierungsbedingungen und Standortwettbewerb können die Umsetzung begrenzen. Der politische Druck für solche Reformen steht in PRESS.", ne:"Rises when enacted reforms actually reach more households or increase their benefits. Funding constraints and competition between jurisdictions can limit implementation. PRESS tracks political pressure for reform."},
+  PRESS: {x:710, y:710, type:"outcome", chain:1, label:"Politischer Druck für soziale Absicherung", le:"Political pressure for social protection", note:"Erfasst Forderungen von Betroffenen und den Anreiz politischer Akteure, auf Unzufriedenheit zu reagieren. Zusätzliche Leistungen entstehen erst, wenn Reformen verabschiedet, finanziert und umgesetzt werden.", ne:"Captures demands from affected households and incentives for policymakers to respond to discontent. Additional benefits reach households only once reforms are adopted, funded and implemented."},
   D:  {x:470,y:540, type:"outcome",     label:"Radikalisierung der Ränder (links & rechts)", le:"Radicalization of the fringes (left & right)", chain:1, note:"Dieselbe Präkarisierung, zwei Deutungen: „die da oben/das Kapital“ (links) vs. „Migranten/Eliten/Brüssel“ (rechts).", ne:"The same precarization, two readings: 'those at the top/capital' (left) vs. 'migrants/elites/Brussels' (right)."},
   E:  {x:470,y:680, type:"outcome",     label:"Renationalisierung — Abkehr von Europa", le:"Renationalization — turning away from Europe", chain:1, note:"Anti-supranationale Stoßrichtung ist Programmkern der Rechtsparteien — Konvergenz über viele Akteure.", ne:"Anti-supranational thrust is the programmatic core of the right parties — convergence across many actors."},
   T1: {x:30, y:410, type:"tipping",     label:"★ Kipp: Anteil Aufwertung vs. Service/Wegfall", le:"★ Tipping: share of upgrading vs. service/redundancy", chain:1, note:"Hoher Aufwertungsanteil → weniger Präkarisierung.", ne:"A high upgrading share lowers precarization."},
-  T2: {x:30, y:560, type:"tipping",     label:"★ Kipp: Absicherung OHNE Wettbewerbsverlust möglich?", le:"★ Tipping: protection possible WITHOUT losing competitiveness?", chain:1, note:"Fällt mit T3/DIST zu EINER Frage zusammen: lässt sich Absicherung finanzieren, ohne den Standort zu fressen?", ne:"Collapses with T3/DIST into one question: can protection be financed without eating the location's competitiveness?"},
+  T2: {x:30, y:560, type:"tipping",     label:"★ Kipp: Absicherung OHNE Wettbewerbsverlust möglich?", le:"★ Tipping: protection possible WITHOUT losing competitiveness?", chain:1, note:"Die Finanzierung hängt unter anderem von der Mobilität der Steuerbasis und den Möglichkeiten internationaler Koordination ab.", ne:"Funding depends in part on the mobility of the tax base and opportunities for international coordination."},
 
-  S2:  {x:1180,y:30,  type:"start",       label:"Faktor-Fehlbepreisung: Arbeit hoch besteuert, Energie subventioniert, Ressourcen niedrig", le:"Factor mispricing: labor taxed high, energy subsidized, resources taxed low", chain:2, note:"Startbedingung Kette 2 — unabhängig.", ne:"Starting condition chain 2 — independent."},
+  S2:  {x:1180,y:30,  type:"start",       label:"Faktor-Fehlbepreisung: Arbeit hoch besteuert, Energie subventioniert, Ressourcen niedrig", le:"Factor mispricing: labor taxed high, energy subsidized, resources taxed low", chain:2, note:"Ausgangspunkt der Kette 2.", ne:"Starting point of chain 2."},
   L:   {x:1180,y:165, type:"outcome",     label:"Arbeit wird teuer (hoher Steuerkeil)", le:"Labor becomes expensive (high tax wedge)", chain:2},
   J:   {x:1040,y:300, type:"outcome",     label:"Weniger Arbeitsplätze entstehen", le:"Fewer jobs are created", chain:2, note:"Läuft in den Konvergenzknoten C.", ne:"Runs into the convergence node C."},
   R:   {x:1320,y:300, type:"outcome",     label:"Ressourcenverschwendung — externe Kosten unbepreist", le:"Resource waste — external costs unpriced", chain:2, note:"Sammelt aus drei Quellen: Steuer, Geopolitik, Wachstum.", ne:"Collects from three sources: tax, geopolitics, growth."},
-  LK:  {x:1180,y:445, type:"convergence", label:"Standortwettbewerb verriegelt nationale Alleingänge", le:"Locational competition bolts shut national go-it-alone moves", chain:2, note:"META-KONVERGENZ: derselbe Riegel blockiert Umverteilung (Dp) UND drückt die Verteilung (DIST−). Robustester Attraktor.", ne:"META-CONVERGENCE: the same lock blocks redistribution (Dp) AND pushes distribution down (DIST−). The most robust attractor."},
+  LK: {x:1180, y:445, type:"convergence", chain:2, label:"Beschränkung nationaler Politik durch Standortwettbewerb", le:"Constraints on national policy from competition between jurisdictions", note:"Mobile Unternehmen und Steuerbasen können die Finanzierung nationaler Reformen erschweren. Wie stark das wirkt, hängt von der Steuerbasis und der internationalen Koordination ab.", ne:"Mobile firms and tax bases can make national reforms harder to fund. The constraint depends on the tax base and on international coordination."},
   T3:  {x:1180,y:600, type:"tipping",     label:"★ Kipp: supranationale Koordination — ja/nein?", le:"★ Tipping: supranational coordination — yes/no?", chain:2, note:"Öffnet oder hält den Riegel. Kette 1s Renationalisierung (E) und die Machtordnung (ORD) drücken sie auf „Nein“. Stand 6/2026: globale Mindeststeuer in Kraft (erste GloBE-Filings), USA per Side-by-Side ausgenommen — die Koordination verbog sich, kollabierte aber nicht. CBAM seit 1.1.2026 scharf: Externalitäten-Bepreisung ohne Standortverlust ist demonstriert.", ne:"Opens or holds the lock. Chain 1's renationalization (E) and the power order (ORD) push it to 'no'. As of 6/2026: global minimum tax in force (first GloBE filings), US exempted via side-by-side — coordination bent but did not collapse. CBAM live since 1 Jan 2026: pricing externalities without losing the location is demonstrated."},
 
-  P:   {x:560, y:850, type:"premise",  label:"Mensch = Organismus, gedeiht zuerst selbst — moralischer Kreis in konzentrischen Ringen (Ich→Familie→Community→Land→Welt)", le:"Human = organism, thrives itself first — moral circle in concentric rings (self→family→community→country→world)", chain:0, note:"PRÄMISSE / Substrat. Begründet C→D, E, ORD und warum die Riegel halten. Gegenkraft = kantischer Universal, konditional auf Sicherheit (SEC).", ne:"PREMISE / substrate. Grounds C→D, E, ORD and why the locks hold. Counterforce = Kantian universal, conditional on security (SEC)."},
-  SEC: {x:150, y:720, type:"tipping",  label:"★ Wahrgenommene Sicherheit / Überfluss → Radius des moralischen Kreises", le:"★ Perceived security / abundance → radius of the moral circle", chain:0, note:"Regler UNTER der Politik. Hoch → Kreis weit (P sinkt). Gespeist (+) von Wachstum, Fortschritt, Verteilung; gesenkt (−) von Präkarisierung und Degeneration.", ne:"Regulator beneath the politics. High → wide circle (P falls). Fed (+) by growth, progress, distribution; lowered (−) by precarization and degeneration."},
+  P: {x:560, y:850, type:"premise", chain:0, label:"Enge des moralischen Kreises", le:"Narrowness of the moral circle", note:"Szenarioannahme: Je enger der Kreis, desto stärker beschränken Menschen ihre Solidarität auf die eigene Gruppe. Politische Folgen hängen davon ab, ob Parteien und Institutionen diese Präferenzen aufgreifen.", ne:"Scenario assumption: a narrower circle means people restrict solidarity more strongly to their own group. Political effects depend on whether parties and institutions act on those preferences."},
+  SEC: {x:150, y:720, type:"tipping", chain:0, label:"★ Wahrgenommene Sicherheit", le:"★ Perceived security", note:"Subjektive Einschätzung, ob der eigene Haushalt seine Lebensverhältnisse sichern und Schocks bewältigen kann. Messbar etwa über Befragungen zur finanziellen Sicherheit. Materielle Zugewinne, soziale Sicherung und Wohnkosten können unterschiedlich wirken.", ne:"Households’ assessment of their ability to sustain their living conditions and absorb shocks. Surveys of financial security offer one measure. Material gains, social protection and housing costs can pull in different directions."},
 
-  G:    {x:760, y:990,  type:"start",       label:"Rückkehr der Machtpolitik: Russland/Ukraine, „America first“, China/Taiwan, Aufrüstung, Musk/Mars", le:"Return of power politics: Russia/Ukraine, 'America first', China/Taiwan, rearmament, Musk/Mars", chain:3, note:"Startbedingung Kette 3 — unabhängig.", ne:"Starting condition chain 3 — independent."},
+  G:    {x:760, y:990,  type:"start",       label:"Rückkehr der Machtpolitik: Russland/Ukraine, „America first“, China/Taiwan, Aufrüstung, Musk/Mars", le:"Return of power politics: Russia/Ukraine, 'America first', China/Taiwan, rearmament, Musk/Mars", chain:3, note:"Ausgangspunkt der Kette 3.", ne:"Starting point of chain 3."},
   BLOC: {x:340, y:1110, type:"bright",       label:"Äußere Bedrohung weitet den Kreis: „Europa als Block“ → Verteidigungsunion/Integration", le:"External threat widens the circle: 'Europe as a bloc' → defense union/integration", chain:3, note:"Heller Gegen-Fork — kann ebenso national zersplittern. Umstritten. Stand 6/2026: SAFE (€150 Mrd, 18 Staaten gezeichnet) und Readiness 2030 laufen — der Fork feuert real.", ne:"Bright counter-fork — could equally splinter nationally. Contested. As of 6/2026: SAFE (€150bn, 18 member states signed up) and Readiness 2030 are under way — the fork is firing for real."},
   ORD:  {x:640, y:1110, type:"convergence",  label:"Ordnung verschiebt sich: regelbasiert → machtbasiert", le:"Order shifts: rule-based → power-based", chain:3, note:"Dreifach: senkt T3 (Koordination unmöglich), drückt DIST (Stärke statt Regeln → Kaperung), = Prämisse P auf Staatsebene, öffnet die Systemfrage.", ne:"Threefold: lowers T3 (coordination impossible), pushes DIST (strength over rules → capture), = premise P at state scale, opens the system question."},
   RES:  {x:980, y:1110, type:"outcome",      label:"Ressourcen-Fehlallokation: Rüstung & Prestige statt nachhaltiger Entwicklung", le:"Resource misallocation: arms & prestige instead of sustainable development", chain:3, note:"Konvergiert mit der ökologischen Fehlbepreisung R.", ne:"Converges with the ecological mispricing R."},
-  SYS:  {x:640, y:1245, type:"branch",       label:"Systemfrage: Demokratie vs. Autokratie (Partei / König / Geld)", le:"System question: democracy vs. autocracy (party / king / money)", chain:3, note:"Verzweigung des Regimetyps. Autokratie → Macht-/Vermögenskonzentration → Kaperung (→DIST−); Demokratie hält Verteilung offen. Wirkt direkt auf den Master-Schalter.", ne:"Branch of regime type. Autocracy → power/wealth concentration → capture (→DIST−); democracy keeps distribution open. Acts directly on the master switch."},
+  SYS:  {x:640, y:1245, type:"branch",       label:"Systemfrage: Demokratie vs. Autokratie (Partei / König / Geld)", le:"System question: democracy vs. autocracy (party / king / money)", chain:3, note:"Verzweigung des Regimetyps. Autokratie → Macht-/Vermögenskonzentration → Kaperung (→DIST−); Demokratie hält Verteilung offen. Wie sich dies auf den Verteilungsgrad auswirkt, ist umstritten.", ne:"Branch of regime type. Autocracy → power/wealth concentration → capture (→DIST−); democracy keeps distribution open. The effect on the distribution of the surplus is contested."},
 
-  S4:  {x:-340, y:520, type:"start",   label:"Zunehmende Staatsverschuldung", le:"Rising public debt", chain:4, note:"Startbedingung Kette 4 — unabhängig.", ne:"Starting condition chain 4 — independent."},
-  WZ:  {x:-340, y:390, type:"outcome", label:"Wachstumszwang (Druck: g muss r schlagen)", le:"Growth imperative (pressure: g must beat r)", chain:4, note:"Der DRUCK aus den Schulden — nicht das Ergebnis. Begünstigt Kapital/Austerität → tendiert zur Kaperung (→DIST−).", ne:"The PRESSURE from debt — not the result. Favors capital/austerity → tends toward capture (→DIST−)."},
+  S4: {x:-340, y:520, type:"start", chain:4, label:"Zunehmende Staatsschuldenquote", le:"Rising public debt-to-GDP ratio", note:"Ausgangspunkt der Schuldenkette. Ausgaben und Einnahmen, die Zinslast und das nominale BIP beeinflussen die Quote. Die Demografiekette zeigt eine mögliche Änderung der Ausgaben.", ne:"Starting point of the public debt chain. Spending, revenue, interest costs and nominal GDP affect the ratio. The demographic chain illustrates one possible change in spending."},
+  WZ: {x:-340, y:390, type:"outcome", chain:4, label:"Politischer Druck, die Schuldenquote durch Wachstum zu stabilisieren", le:"Policy pressure to stabilize the debt ratio through growth", note:"Bei höherer Schuldenquote gewinnt der Abstand zwischen effektivem Zins und nominalem BIP-Wachstum an Gewicht. Ob daraus politischer Wachstumsdruck entsteht, hängt auch vom Primärsaldo und den Finanzierungskonditionen ab.", ne:"At higher debt ratios, the gap between the effective interest rate and nominal GDP growth matters more. Pressure to pursue growth also depends on the primary balance and borrowing conditions."},
   GROW:{x:-110, y:470, type:"outcome", label:"Tatsächliches Wachstum (Ergebnis)", le:"Actual growth (outcome)", chain:4, note:"Getrennt vom Zwang: hängt an produktiver Schuld (INV) und Produktivitätsüberschuss (AUT). Erfüllt → SEC↑, dämpft C; frisst aber Ressourcen (→R). Von Degeneration & Demografie gesenkt.", ne:"Separate from the imperative: depends on productive debt (INV) and the productivity surplus (AUT). If met → SEC↑, dampens C; but eats resources (→R). Lowered by degeneration & demographics."},
-  FS:  {x:-340, y:660, type:"outcome", label:"Weniger fiskalischer Spielraum (Zinslast bindet Budget)", le:"Less fiscal room (interest burden binds the budget)", chain:4, note:"Dritter, unabhängiger Riegel am hellen Pfad Dp — diesmal: kein Geld.", ne:"Third, independent lock on the bright path Dp — this time: no money."},
+  FS: {x:-340, y:660, type:"outcome", chain:4, label:"Finanzierungsdruck im Staatshaushalt", le:"Public budget constraints", note:"Zinsausgaben, Steuerbasis und politische Haushaltsregeln beeinflussen, welche Reformen ein Staat finanzieren kann. Eine engere Finanzierung erschwert den Ausbau von Leistungen.", ne:"Interest spending, the tax base and fiscal rules influence which reforms a government can finance. Tighter funding makes it harder to expand benefits."},
   INV: {x:-590, y:520, type:"branch",  label:"Produktive Schuld (investieren) vs. konsumtive Schuld (alimentieren)", le:"Productive debt (investing) vs. consumptive debt (subsidizing)", chain:4, note:"Konkretester heller Fork: produktiv → Wachstum → Positivsumme → Ausweg. Konsumtiv → Last ohne Gegenwert.", ne:"Most concrete bright fork: productive → growth → positive-sum → exit. Consumptive → burden without return."},
-  DEM: {x:-600, y:700, type:"start",   label:"Demografie: alternde, schrumpfende Erwerbsbevölkerung", le:"Demographics: aging, shrinking workforce", chain:7, note:"Unabhängige Kette UND Anti-Doom-Gegenkraft: treibt Schulden (S4↑) und senkt Wachstum (GROW−) — dämpft aber den Job-Wegfall (B−), weil Automation eine demografische Lücke füllt statt zu verdrängen.", ne:"Independent chain AND anti-doom counterforce: drives debt (S4↑) and lowers growth (GROW−) — but dampens job loss (B−), because automation fills a demographic gap instead of displacing."},
+  DEM: {x:-600, y:700, type:"start",   label:"Demografie: alternde, schrumpfende Erwerbsbevölkerung", le:"Demographics: aging, shrinking workforce", chain:7, note:"Der demografische Wandel erhöht im Szenario die Schulden (S4↑) und senkt Wachstum (GROW−) — dämpft aber den Job-Wegfall (B−), weil Automation eine demografische Lücke füllt statt zu verdrängen.", ne:"In this scenario, demographic change increases debt (S4↑) and lowers growth (GROW−) — but dampens job loss (B−), because automation fills a demographic gap instead of displacing."},
 
   ECO:  {x:1330, y:470, type:"convergence", label:"Ökologische Degeneration (Klima, Biodiversität, Degradation)", le:"Ecological degeneration (climate, biodiversity, degradation)", chain:5, note:"Kein Endpunkt, sondern MOTOR: speist drei Rückkopplungen — SEC↓, D (Klimamigration), GROW↓ (Kapitalzerstörung). Zweiter Treiber des Attraktors.", ne:"Not an endpoint but an ENGINE: feeds three feedbacks — SEC↓, D (climate migration), GROW↓ (capital destruction). The second driver of the attractor."},
   ECOc: {x:1580, y:470, type:"bright",       label:"Klima als gemeinsamer Feind → planetare Kooperation (weiter Kreis)", le:"Climate as common enemy → planetary cooperation (wide circle)", chain:5, note:"Heller Fork — asymmetrisch gebremst: Klima ist langsam/diffus → liest sich als Knappheit, nicht als akuter Feind.", ne:"Bright fork — asymmetrically braked: climate is slow/diffuse → reads as scarcity, not as an acute enemy."},
@@ -238,8 +281,10 @@ const NODES = {
   AUT:  {x:190,  y:30,  type:"bright",       label:"Automation → Produktivitätsüberschuss", le:"Automation → productivity surplus", chain:6, note:"JANUS-Gesicht von A. Speist den potenziellen Wohlstand (SURP) UND das tatsächliche Wachstum (GROW).", ne:"Janus face of A. Feeds both potential prosperity (SURP) and actual growth (GROW)."},
   EDU:  {x:-60,  y:30,  type:"bright",       label:"KI-Bildung: personalisierte Qualifizierung in der Breite", le:"AI education: personalized upskilling at scale", chain:6, note:"Hebt die Verteilung direkt (→DIST+) und kippt den Aufwertungspfad (→Au).", ne:"Raises distribution directly (→DIST+) and tips the upgrading path (→Au)."},
   MED:  {x:-310, y:30,  type:"bright",       label:"Technischer & medizinischer Fortschritt: Lebensqualität↑, Kosten↓", le:"Technical & medical progress: quality of life↑, costs↓", chain:6, note:"Hebt die Basis-Sicherheit direkt → SEC.", ne:"Raises baseline security directly → SEC."},
-  SURP: {x:-310, y:165, type:"convergence",  label:"Potenzieller Überschuss: Produktivität + Wissen + Gesundheit", le:"Potential surplus: productivity + knowledge + health", chain:6, note:"Heller Konvergenzknoten — die Masse, die überhaupt verteilt werden kann. Erreicht SEC vor allem durch das Verteilungstor DIST — doch das Tor leckt (MED→SEC, AUT→SEC): Gebrauchswert diffundiert auch bei Kaperung der Geld-Einkommen (V0.1).", ne:"Bright convergence node — the mass that can be distributed at all. Reaches SEC mainly through the distribution gate DIST — but the gate leaks (MED→SEC, AUT→SEC): use-value diffuses even when money incomes are captured (V0.1)."},
-  DIST: {x:-310, y:300, type:"tipping",      label:"★ Verteilungsgrad: breit verteilter vs. gekaperter Überschuss", le:"★ Degree of distribution: broadly distributed vs. captured surplus", chain:6, note:"DIE Master-Kipp-Variable, sitzt VOR SEC — jetzt verkabelt. Gesenkt (−) durch Riegel (LK), Machtordnung (ORD), Steuer-Fehlbepreisung (S2), konzentrierte Aufwertung (Au), Autokratie (SYS), Wachstumszwang (WZ). Gehoben (+) durch breite KI-Bildung (EDU) und den Überschuss (SURP). Hoch → SEC↑ → Utopie; niedrig → Überfluss OHNE Sicherheit → Dystopie. V0.1: Schleifen-Zensus — fast alle Zyklen der Karte sind selbstverstärkend → Bistabilität: dieselben Schleifen, die abwärts ziehen, rasten aufwärts ein. Neue Heber: Bürgerfonds (FUND), Belegschaftseigentum (OWN), Arbeitskräfteknappheit (VAC), dazu G (umstritten).", ne:"THE master tipping variable, sits BEFORE SEC — now wired. Lowered (−) by the lock (LK), power order (ORD), tax mispricing (S2), concentrated upgrading (Au), autocracy (SYS), growth imperative (WZ). Raised (+) by broad AI education (EDU) and the surplus (SURP). High → SEC↑ → utopia; low → abundance WITHOUT security → dystopia. V0.1: loop census — nearly all cycles in the map are self-reinforcing → bistability: the same loops that pull downward lock in upward. New levers: citizen fund (FUND), worker ownership (OWN), labor scarcity (VAC), plus G (contested)."},
+  SURP: {x:-310, y:165, type:"convergence", chain:6, label:"Verteilbarer realer Überschuss", le:"Distributable real surplus", note:"Zusätzlich verfügbarer materieller Ertrag aus Produktivität, Wissen und Gesundheit in einer Region und Periode. Er umfasst nur den in reale Kaufkraft übersetzbaren Teil dieser Gewinne.", ne:"Additional material gains from productivity, knowledge and health in a given region and period. This measure covers the part of those gains that translates into real purchasing power."},
+  DIST: {x:-310, y:300, type:"tipping", chain:6, label:"★ Anteil des Überschusses für breite Bevölkerungsschichten", le:"★ Share of the surplus reaching the broader population", note:"Anteil am positiven realen Überschuss, der einer vorab festgelegten Bevölkerungsgruppe zufließt, etwa den unteren 90 % nach Einkommen. Vergleiche verwenden dieselbe Gruppe, Region und Periode. Marktmacht, Eigentum und Politik können diesen Anteil verändern.", ne:"Share of positive real surplus accruing to a specified population group, for example the bottom 90% by income. Comparisons use the same group, region and period. Market power, ownership and policy can change this share."},
+
+  GAIN: {x:-65, y:155, type:"convergence", chain:6, label:"Materieller Zugewinn breiter Bevölkerungsschichten", le:"Material gains reaching the broader population", note:"Realer Betrag, der bei derselben Bevölkerungsgruppe ankommt. Beispiel: 20 % von 100 Einheiten ergeben 20. Bei 150 Einheiten und unverändertem Anteil kommen 30 an. Bleibt der Betrag bei 20, sinkt der Anteil auf rund 13 %.", ne:"Real amount accruing to the same population group. For example, 20% of 100 units is 20. If the total rises to 150 at the same share, the group receives 30. If it receives 20 again, its share falls to about 13%."},
 
   // ---- Empirische Mediatoren (Deep-Research-Memo, Beleg-Tags K01-K18) ----
   HOU:  {x:-120,y:880, type:"outcome", label:"Wohnkosten- & Wohnungsunsicherheit", le:"Housing cost & housing insecurity", chain:9, note:"MEDIATOR (Eurofound): Wohnkostenlast senkt SEC auch bei Beschäftigung und verstärkt die soziale Erosion. Erklärt, warum SEC selbst bei Wachstum fällt. Messbar über Housing-cost overburden.", ne:"MEDIATOR (Eurofound): housing-cost burden lowers SEC even when employed and amplifies social erosion. Explains why SEC falls even amid growth. Measurable via housing-cost overburden."},
@@ -256,10 +301,10 @@ const NODES = {
   OWN:  {x:-870,y:440, type:"bright", chain:10, label:"Wirtschaftsdemokratie: Belegschaftseigentum & Mitbestimmung", le:"Economic democracy: worker ownership & codetermination", note:"V0.1 (Reddit-Fork): Eigentum statt Transfer — belegschaftseigenes Kapital kann nicht fliehen. Aber: Stimme ist nicht Eigentum (50 Jahre Mitbestimmung retteten die Lohnquote nicht); Co-ops überleben Krisen besser, werden aber selten gegründet (Kapitalzugang — Mondragon brauchte die eigene Bank); Illyria-Problem (zu wenig Einstellung/Reinvestition) real. Praktikabel: Option finanzieren statt Ergebnis erzwingen — Vorkaufsrecht der Belegschaft, Buyout-Fonds (Marcora), Genossenschaftsbank.", ne:"V0.1 (Reddit fork): Ownership instead of transfer — worker-owned capital cannot flee. But: voice isn't ownership (50 years of codetermination didn't save the labor share); co-ops survive crises better yet form rarely (capital access — Mondragon needed its own bank); the Illyria problem (under-hiring/under-investment) is real. Practicable: finance the option instead of mandating the outcome — worker right of first refusal, buyout fund (Marcora), co-op bank."},
 
   // ---- V0.2: Finanz-Externalitäts-Motor (FIN) ----
-  FIN: {x:-130,y:650, type:"convergence", chain:11, label:"Endogene Finanzfragilität: kreditfinanzierte Automations-/Asset-Blase → Boom-Bust", le:"Endogenous financial fragility: debt-financed automation/asset bubble → boom-bust", note:"FINANZ-EXTERNALITÄT — der dritte Motor neben ökologischer (ECO) und sozialer (SOZ) Erosion: privatisierte Gewinne, sozialisierte Verluste. Endogene Fragilität à la Minsky — Stabilität erzeugt Instabilität: niedrige Zinsen 2021/22 → Leverage → kreditfinanzierte Automations-/Asset-Blase → Maturity Wall ins Hochzins-Umfeld (Fed 6/2026: Dot-Plot auf Hike). Greift die optimistischste Annahme der Karte an: AUT→SURP→GROW unterstellt einen REALEN Überschuss — ein Teil davon ist eine Kreditblase, die platzen kann, statt verteilt zu werden. Die Mechanik (PIK, synthetische PIK via DDTL, Private-Credit-CLOs, mark-to-model/Level-3-Opazität, Liquiditäts-Mismatch) lebt HIER als Detail, nicht als eigene Knoten. Belege: IMF GFSR 2024 (fünf Vulnerabilitäten, „bad PIK“ = 57% des BDC-PIK, >40% negativer Cashflow); Gating real Q1 2026 (Blue Owl auf 5%, Blackstone +400 Mio. Eigenkapital, Cliffwater auf 7%). UMSTRITTEN bleibt die Schwere — „schlimmer als 2008 / ab 2027“ ist spekulativ, nicht verkabelt.", ne:"FINANCIAL EXTERNALITY — the third engine beside ecological (ECO) and social (SOZ) erosion: privatized gains, socialized losses. Endogenous Minsky fragility — stability breeds instability: low rates 2021/22 → leverage → debt-financed automation/asset bubble → maturity wall into a high-rate environment (Fed 6/2026: dot plot flips to a hike). Attacks the map's most optimistic assumption: AUT→SURP→GROW presumes a REAL surplus — part of it is a credit bubble that can burst rather than be distributed. The mechanics (PIK, synthetic PIK via DDTL, private-credit CLOs, mark-to-model/Level-3 opacity, liquidity mismatch) live HERE as detail, not as separate nodes. Evidence: IMF GFSR 2024 (five vulnerabilities, 'bad PIK' = 57% of BDC PIK, >40% negative cash flow); gating real in Q1 2026 (Blue Owl capped at 5%, Blackstone +$400m own capital, Cliffwater at 7%). CONTESTED is the severity — 'worse than 2008 / from 2027' is speculative, not wired."},
+  FIN: {x:-130,y:650, type:"convergence", chain:11, label:"Endogene Finanzfragilität: kreditfinanzierte Automations-/Asset-Blase → Boom-Bust", le:"Endogenous financial fragility: debt-financed automation/asset bubble → boom-bust", note:"FINANZ-EXTERNALITÄT — der dritte Motor neben ökologischer (ECO) und sozialer (SOZ) Erosion: privatisierte Gewinne, sozialisierte Verluste. Endogene Fragilität à la Minsky — Stabilität erzeugt Instabilität: niedrige Zinsen 2021/22 → Leverage → kreditfinanzierte Automations-/Asset-Blase → Maturity Wall ins Hochzins-Umfeld (Fed 6/2026: Dot-Plot auf Hike). Steigende Vermögenspreise können reale Produktivitätsgewinne vortäuschen. Brechen Kredit und Nachfrage ein, kann das reale Wachstum sinken. Die Mechanik (PIK, synthetische PIK via DDTL, Private-Credit-CLOs, mark-to-model/Level-3-Opazität, Liquiditäts-Mismatch) lebt HIER als Detail, nicht als eigene Knoten. Belege: IMF GFSR 2024 (fünf Vulnerabilitäten, „bad PIK“ = 57% des BDC-PIK, >40% negativer Cashflow); Gating real Q1 2026 (Blue Owl auf 5%, Blackstone +400 Mio. Eigenkapital, Cliffwater auf 7%). UMSTRITTEN bleibt die Schwere — „schlimmer als 2008 / ab 2027“ ist spekulativ, nicht verkabelt.", ne:"FINANCIAL EXTERNALITY — the third engine beside ecological (ECO) and social (SOZ) erosion: privatized gains, socialized losses. Endogenous Minsky fragility — stability breeds instability: low rates 2021/22 → leverage → debt-financed automation/asset bubble → maturity wall into a high-rate environment (Fed 6/2026: dot plot flips to a hike). Rising asset prices can mimic real productivity gains. A contraction in lending and demand can slow real growth. The mechanics (PIK, synthetic PIK via DDTL, private-credit CLOs, mark-to-model/Level-3 opacity, liquidity mismatch) live HERE as detail, not as separate nodes. Evidence: IMF GFSR 2024 (five vulnerabilities, 'bad PIK' = 57% of BDC PIK, >40% negative cash flow); gating real in Q1 2026 (Blue Owl capped at 5%, Blackstone +$400m own capital, Cliffwater at 7%). CONTESTED is the severity — 'worse than 2008 / from 2027' is speculative, not wired."},
 
   // ---- V0.3: Einstiegsjob-Erosion / Karriereleiter-Bruch (ENT) ----
-  ENT: {x:-40,y:280, type:"outcome", chain:1, label:"Einstiegsjob-Erosion: KI frisst die unterste Sprosse → junge Kohorte verpasst den Einstieg, Karriereleiter bricht", le:"Entry-level erosion: AI eats the bottom rung → the young cohort misses the on-ramp, the career ladder breaks", note:"STROM statt BESTAND — der Zwilling von B mit umgekehrter Inzidenz: B verdrängt die ETABLIERTE Mitte (wer drin ist, fliegt), ENT blockiert den ZUSTROM (wer rein will, kommt nicht rein). Nicht zu verwechseln mit dem „Einstieg“ in der C-Note (= Einstieg DER WELLE, welcher Tätigkeitstyp zuerst getroffen wird) — hier ist der BERUFS-Einstieg eines Menschen gemeint. Die Pointe ist der LEITER-BRUCH: die KI automatisiert genau die Junior-Sprosse, über die man früher zu den knappen Aufsichtsrollen (Au) aufstieg → sie greift zwei helle Pfade an (Au-Pipeline trocknet aus, Reskilling EDU/ADL verpufft ohne On-Ramp: „the learning curve is being automated“). Schärft zudem das VAC-Paradox: Knappheit an Erfahrenen neben Überschuss an Ausgesperrten — „need the job to get the job“. Dazu Scarring/Hysterese: eine Kohorte ohne Einstieg trägt eine dauerhafte Last (zeitliche Dimension, die der Querschnitt sonst nicht hat). Belege: Dallas Fed (22–25J in KI-exponierten Berufen −13% seit 2022); Einstiegs-Postings US −35% seit 1/2023 (Revelio); UK-Tech-Absolventenrollen −46% (2024); Absolventen-Arbeitslosenquote 9,7% (9/2025). UMSTRITTEN die Schwere (Klasse 2026 projiziert +5,6%); „30% Absolventen-Arbeitslosigkeit“ ist spekulativ, nicht verkabelt. Sektor-Detail lebt hier als Notiz, nicht als Knoten.", ne:"FLOW not STOCK — the twin of B with inverted incidence: B displaces the ESTABLISHED middle (those inside get pushed out), ENT blocks the INFLOW (those who want in can't get in). Not to be confused with the 'entry' in the C note (= entry OF THE WAVE, which task type is hit first) — here it's a person's CAREER entry. The point is the LADDER BREAK: AI automates exactly the junior rung by which one used to climb to the scarce oversight roles (Au) → it attacks two bright paths (the Au pipeline dries up; reskilling EDU/ADL fizzles without an on-ramp: 'the learning curve is being automated'). It also sharpens the VAC paradox: scarcity of the experienced alongside a surplus of the locked-out — 'need the job to get the job'. Plus scarring/hysteresis: a cohort without entry carries a lasting drag (the temporal dimension the cross-section otherwise lacks). Evidence: Dallas Fed (22–25yo in AI-exposed occupations −13% since 2022); US entry-level postings −35% since 1/2023 (Revelio); UK tech graduate roles −46% (2024); graduate unemployment 9.7% (9/2025). CONTESTED is the severity (class of 2026 projected +5.6%); '30% graduate unemployment' is speculative, not wired. Sector detail lives here as a note, not a node."},
+  ENT: {x:-40, y:280, type:"outcome", chain:1, label:"Erschwerter Berufseinstieg in KI-exponierten Tätigkeiten", le:"Barriers to entering AI-exposed occupations", note:"US-Daten zeigen, dass junge Menschen seltener in stark KI-exponierte Berufe eintreten. Eine mögliche Erklärung ist die Automatisierung von Junioraufgaben. Ausbildung, Konjunktur und andere Veränderungen der Nachfrage können ebenfalls beitragen. Bleiben Einstiege aus, sammeln weniger Beschäftigte die für Aufsichtsrollen nötige Erfahrung.", ne:"US evidence shows fewer young workers entering highly AI-exposed occupations. Automation of junior tasks is one possible explanation. Education, the business cycle and other shifts in demand may also contribute. Fewer entrants gain the experience needed for supervisory roles."},
 
   // ---- V0.4: Ökonomische Staatskunst eines Rivalen (MERC, CHOKE) ----
   MERC: {x:900,y:620, type:"convergence", chain:3, label:"Staatskapitalistische Subvention & Yuan-Unterbewertung → Überkapazität, Handels-Asymmetrie (China-Schock 2.0)", le:"State-capitalist subsidy & yuan undervaluation → overcapacity, trade asymmetry (China shock 2.0)", note:"ÖKONOMISCHE STAATSKUNST I — der externe Treiber, den LK bisher fehlte: LK wurde nur INTERN gespeist (S2). Ein subventionierter, unterbewerteter Rivale verriegelt nationale Alleingänge von außen UND deindustrialisiert handelbare Sektoren (der originale Autor-China-Schock — in MPWR ist Autor nur für Markups zitiert, NICHT für den Handelsschock; genau der fehlte als C-Treiber). Belege: Yuan 8,5% (IMF 7/2025) bis 18–25% (IMF-Update/Goldman 2026) unterbewertet; China 30% der Weltproduktion bei 13% Konsum; OECD — Stahl-Subvention 5× jeder andere Produzent; Exportvolumen 2025 doppeltes Welttempo, Q1 2026 +15%; „China-Schock 2.0“ in der EU bereits Politik (Überkapazitäts-Instrument). Das Leck (MERC→SEC): billige Güter heben den Konsumboden — wie AUT→SEC — selbst während sie Jobs zerstören. UMSTRITTEN bleibt, ob der Yuan heute aktiv gedrückt oder nur schwach gehalten wird; der Subventions-/Überkapazitäts-Kanal ist der robustere.", ne:"ECONOMIC STATECRAFT I — the external driver LK lacked: LK was fed only INTERNALLY (S2). A subsidized, undervalued rival bolts shut national go-it-alone moves from outside AND deindustrializes tradable sectors (the original Autor China shock — in MPWR Autor is cited only for markups, NOT for the trade shock; exactly that was missing as a C driver). Evidence: yuan 8.5% (IMF 7/2025) to 18–25% (IMF update/Goldman 2026) undervalued; China 30% of world manufacturing at 13% of consumption; OECD — steel subsidization 5× every other producer; 2025 export volume twice global pace, Q1 2026 +15%; 'China shock 2.0' already EU policy (overcapacity instrument). The leak (MERC→SEC): cheap goods raise the consumption floor — like AUT→SEC — even while they destroy jobs. CONTESTED is whether the yuan is actively pushed down today or merely held weak; the subsidy/overcapacity channel is the more robust one."},
@@ -277,8 +322,9 @@ const EDGES = [
   {f:"Bw",t:"C",  conf:"plausibel", pol:"+", mech:"Arbeitslosigkeit/Unterbeschäftigung senkt die Verhandlungsmacht der Arbeit.", me:"Unemployment/underemployment lowers labor's bargaining power."},
   {f:"Bm",t:"Au", conf:"plausibel", pol:"+", mech:"Aufsicht über KI ist knapp und gut bezahlt → für wenige eine Aufwertung statt Abstieg.", me:"Oversight of AI is scarce and well paid → for a few an upgrade instead of a descent."},
   {f:"C", t:"D",  conf:"belegt",    pol:"+", mech:"Ökonomische Unsicherheit + Gefühl, vom Mainstream nicht geschützt zu werden → Abwendung von der Mitte. Empirisch gut gestützt (Strukturbruch-Regionen kippen messbar zu Populisten).", me:"Economic insecurity + feeling unprotected by the mainstream → turning away from the center. Empirically well supported (structural-break regions measurably tip to populists)."},
-  {f:"C", t:"Dp", conf:"plausibel", pol:"+", mech:"Präkarisierung erzeugt den DRUCK nach Schutz/Umverteilung (Dp). Ob der Pfad zündet, entscheiden die Riegel LK und FS — nicht dieser Wunsch.", me:"Precarization creates the PRESSURE for protection/redistribution (Dp). Whether the path fires is decided by the locks LK and FS — not by this wish."},
-  {f:"Dp",t:"C",  conf:"plausibel", pol:"-", mech:"GEGENKRAFT (unterdrückt): gelänge Stabilisierung durch Umverteilung, dämpfte sie die Präkarisierung. Der helle Pfad — dreifach verriegelt.", me:"COUNTERFORCE (suppressed): if stabilization through redistribution succeeded, it would dampen precarization. The bright path — locked threefold."},
+  {f:"C", t:"PRESS", conf:"plausibel", pol:"+", mech:"Wer Einkommen oder Arbeitsplatz als unsicher erlebt, kann stärker auf sozialen Schutz drängen. Organisation und politische Vertretung beeinflussen, ob daraus eine Forderung wird.", me:"Households facing insecure income or employment may press for stronger social protection. Organization and political representation shape whether that concern becomes a demand."},
+  {f:"PRESS", t:"Dp", conf:"plausibel", pol:"+", mech:"Anhaltender öffentlicher Druck kann Mehrheiten für Reformen schaffen. Erreicht eine finanzierte Reform die Haushalte, steigt die tatsächlich umgesetzte Absicherung.", me:"Sustained public pressure can build support for reform. Implemented protection increases when a funded reform reaches households."},
+  {f:"Dp", t:"C", conf:"plausibel", pol:"-", mech:"Höhere oder breiter zugängliche Leistungen können Einkommensausfälle abfedern und die wirtschaftliche Unsicherheit der Begünstigten senken.", me:"Larger or more broadly available benefits can cushion income losses and reduce economic insecurity among recipients."},
   {f:"D", t:"E",  conf:"belegt",    pol:"+", mech:"Die Ränder sind souveränistisch; EU-Skepsis ist Programmkern → Renationalisierung. Dämpfer: Regierungsverantwortung zähmt die Anti-EU-Rhetorik (Meloni).", me:"The fringes are sovereigntist; EU skepticism is programmatic core → renationalization. Damper: governing responsibility tames the anti-EU rhetoric (Meloni)."},
   {f:"E", t:"C",  conf:"plausibel", pol:"+", loop:true, mech:"RÜCKKOPPLUNG: Renationalisierung → kleinere Märkte, Handelsreibung → geringere Wettbewerbsfähigkeit → mehr Druck → mehr Präkarisierung. Selbsttragender Kreis.", me:"FEEDBACK: renationalization → smaller markets, trade friction → lower competitiveness → more pressure → more precarization. Self-sustaining cycle."},
   {f:"T1",t:"C",  conf:"plausibel", pol:"-", mech:"Kipp-Variable: ein hoher Aufwertungsanteil senkt die Präkarisierung.", me:"Tipping variable: a high upgrading share lowers precarization."},
@@ -286,19 +332,19 @@ const EDGES = [
 
   {f:"S2",t:"L",  conf:"belegt",    pol:"+", mech:"Steuerkeil auf Lohn gehört zu den höchsten der OECD → Arbeit ist im internationalen Vergleich teuer.", me:"The tax wedge on labor is among the highest in the OECD → labor is expensive by international comparison."},
   {f:"L", t:"J",  conf:"umstritten",pol:"+", mech:"Hoher Lohnkostenkeil → weniger Einstellungen / mehr Automation. Gegenbefund: Deutschland hat trotz hohem Keil niedrige Arbeitslosigkeit — Elastizität umkämpft.", me:"High labor-cost wedge → fewer hires / more automation. Counter-finding: Germany has low unemployment despite a high wedge — elasticity contested."},
-  {f:"J", t:"C",  conf:"plausibel", pol:"+", mech:"KONVERGENZ: weniger Arbeitsplätze → mehr Unterbeschäftigung → Präkarisierung. Zweite unabhängige Kette, selber Knoten.", me:"CONVERGENCE: fewer jobs → more underemployment → precarization. A second independent chain, same node."},
+  {f:"J", t:"C",  conf:"plausibel", pol:"+", mech:"KONVERGENZ: weniger Arbeitsplätze → mehr Unterbeschäftigung → Präkarisierung. So trifft die Steuerkette auf den Arbeitsmarktkanal.", me:"CONVERGENCE: fewer jobs → more underemployment → precarization. This links the tax chain to the labor market channel."},
   {f:"L", t:"B",  conf:"plausibel", pol:"+", mech:"VERSTÄRKER zwischen den Ketten: teure Arbeit erhöht den Anreiz, durch KI zu substituieren → hebelt A→B hoch.", me:"AMPLIFIER between chains: expensive labor raises the incentive to substitute via AI → levers up A→B."},
   {f:"S2",t:"R",  conf:"belegt",    pol:"+", mech:"Subventionierte Energie + niedrig besteuerter Ressourcenverbrauch = unterbepreiste Externalität → Überkonsum/Verschwendung.", me:"Subsidized energy + lightly taxed resource use = underpriced externality → overconsumption/waste."},
   {f:"S2",t:"LK", conf:"plausibel", pol:"+", mech:"Unilaterale Korrektur der Fehlbepreisung verteuert den Standort → Reform unterbleibt → Riegel hält.", me:"Unilateral correction of the mispricing raises location costs → reform is foregone → the lock holds."},
-  {f:"S2",t:"DIST",conf:"plausibel",pol:"-", mech:"MASTER-SCHALTER: Arbeit hoch, Kapital/Ressourcen niedrig besteuert → begünstigt Kapitaleigner → drückt die Verteilung Richtung Kaperung.", me:"MASTER SWITCH: labor taxed high, capital/resources low → favors capital owners → pushes distribution toward capture."},
+  {f:"S2",t:"DIST",conf:"plausibel",pol:"-", mech:"Arbeit hoch, Kapital/Ressourcen niedrig besteuert → begünstigt Kapitaleigner → drückt die Verteilung Richtung Kaperung.", me:"labor taxed high, capital/resources low → favors capital owners → pushes distribution toward capture."},
   {f:"LK",t:"Dp", conf:"belegt",    pol:"-", src:"Mitterrand 1981–83 (H04)", mech:"QUERVERBINDUNG: der Standortwettbewerbs-Riegel blockiert den Umverteilungspfad Dp. Beide Ketten scheitern an derselben Stelle. Kanonischer Fall: Mitterrand 1981 — Wahlsieg mit Radikalprogramm, nach zwei Jahren Kapitalflucht und drei Abwertungen die Kehrtwende (tournant de la rigueur).", me:"CROSS-LINK: the locational-competition lock also blocks the redistribution path Dp. Both chains fail at the same spot. Canonical case: Mitterrand 1981 — election won on a radical program; two years of capital flight and three devaluations later, the U-turn (tournant de la rigueur)."},
-  {f:"LK",t:"DIST",conf:"plausibel",pol:"-", loop:true, mech:"MASTER-SCHALTER: hält der Riegel (keine Koordination), bleibt Verteilung Stückwerk → Kaperung. Hier wird die Kernthese im Graph GESCHLOSSEN, nicht behauptet. V0.1: Diese Kante schließt die Master-Schleife LK→DIST→SEC→P→LK (Vorzeichenprodukt +). Verstärkende Schleifen sind richtungslos — dieselbe Verkabelung, die die Dystopie hält, rastet als Utopie ein, sobald DIST einmal steigt. Bistabilität, kein Verhängnis.", me:"MASTER SWITCH: if the lock holds (no coordination), distribution stays piecemeal → capture. Here the core thesis is CLOSED in the graph, not asserted. V0.1: This edge closes the master loop LK→DIST→SEC→P→LK (sign product +). Reinforcing loops are directionless — the same wiring that holds the dystopia locks in as utopia once DIST rises. Bistability, not doom."},
+  {f:"LK", t:"DIST", conf:"plausibel", pol:"-", loop:true, mech:"Können Unternehmen und Vermögenseigner steuerlichen Maßnahmen ausweichen, kann der Anteil am Überschuss für breite Bevölkerungsschichten sinken. Dieser Mechanismus schließt eine verstärkende Schleife über materielle Teilhabe und Sicherheit.", me:"If companies and asset owners can avoid tax measures, a smaller share of the surplus may reach the broader population. This mechanism closes a reinforcing loop through material gains and perceived security."},
   {f:"E", t:"LK", conf:"plausibel", pol:"+", mech:"QUERVERBINDUNG: Renationalisierung zerstört die supranationale Ebene → der Riegel verfestigt sich.", me:"CROSS-LINK: renationalization destroys the supranational level → the lock entrenches."},
   {f:"T3",t:"LK", conf:"plausibel", pol:"-", mech:"Kipp-Variable: gelingt Koordination oberhalb der Nation (OECD-Mindeststeuer als Präzedenz), öffnet sich der Riegel.", me:"Tipping variable: if coordination above the nation succeeds (OECD minimum tax as precedent), the lock opens."},
 
   {f:"P", t:"D",  conf:"plausibel", pol:"+", mech:"SUBSTRAT: Unter Druck zieht der Mensch den moralischen Kreis nach innen — „erst wir“. Erklärt, warum Präkarisierung zu Abschottung wird statt zu Solidarität.", me:"SUBSTRATE: under pressure the human pulls the moral circle inward — 'us first'. Explains why precarization becomes closure rather than solidarity."},
   {f:"P", t:"E",  conf:"plausibel", pol:"+", mech:"SUBSTRAT: Renationalisierung IST die konzentrische Kontraktion — der Kreis schrumpft von Welt/Europa auf Land.", me:"SUBSTRATE: renationalization IS the concentric contraction — the circle shrinks from world/Europe to country."},
-  {f:"P", t:"LK", conf:"plausibel", pol:"+", mech:"SUBSTRAT: In-group-Präferenz macht supranationale Koordination unnatürlich → der Riegel hält.", me:"SUBSTRATE: in-group preference makes supranational coordination unnatural → the lock holds."},
+  {f:"P", t:"LK", conf:"plausibel", pol:"+", mech:"Stärkere Bevorzugung der eigenen Gruppe kann die politische Unterstützung für Abkommen mit anderen Ländern verringern. Fehlt diese Unterstützung, bleiben nationale Regeln stärker dem Standortwettbewerb ausgesetzt.", me:"Stronger in-group preferences can reduce political support for agreements with other countries. Without that support, national rules remain more exposed to competition between jurisdictions."},
   {f:"SEC",t:"P", conf:"plausibel", pol:"-", mech:"REGLER: hohe Sicherheit/Überfluss WEITET den Kreis (senkt die Enge P); Knappheit verengt ihn. Der kantische Universal als Gegenkraft — konditional auf Sicherheit.", me:"REGULATOR: high security/abundance WIDENS the circle (lowers narrowness P); scarcity narrows it. The Kantian universal as counterforce — conditional on security."},
   {f:"C", t:"SEC",conf:"plausibel", pol:"-", loop:true, mech:"TIEFSTE SCHLEIFE: Präkarisierung SENKT die wahrgenommene Sicherheit → verengt den Kreis (P↑) → Abschottung → mehr Knappheit → mehr Präkarisierung.", me:"DEEPEST LOOP: precarization LOWERS perceived security → narrows the circle (P↑) → closure → more scarcity → more precarization."},
 
@@ -306,23 +352,23 @@ const EDGES = [
   {f:"G",  t:"RES", conf:"plausibel", pol:"+", mech:"Rüstungswettlauf + Prestigeprojekte binden Kapital und Talent → fehlen für nachhaltige Entwicklung.", me:"Arms race + prestige projects bind capital and talent → missing for sustainable development."},
   {f:"G",  t:"BLOC",conf:"umstritten",pol:"+", mech:"Äußere Bedrohung KANN Kohäsion erzeugen: gemeinsamer Feind → „Europa als Block“. Hoffnungsvoll und umstritten — kann ebenso fragmentieren.", me:"External threat CAN create cohesion: common enemy → 'Europe as a bloc'. Hopeful and contested — can equally fragment."},
   {f:"RES",t:"R",   conf:"plausibel", pol:"+", mech:"KONVERGENZ: geopolitische Fehlallokation trifft die ökologische Fehlbepreisung — dieselbe Verschwendung aus zwei Quellen.", me:"CONVERGENCE: geopolitical misallocation meets the ecological mispricing — the same waste from two sources."},
-  {f:"ORD",t:"T3",  conf:"belegt",    pol:"-", mech:"KONVERGENZ (3. Kette): machtbasierte Ordnung macht regelbasierte Koordination unmöglich → T3 sinkt → Master-Schalter überdeterminiert.", me:"CONVERGENCE (3rd chain): power-based order makes rule-based coordination impossible → T3 falls → master switch overdetermined."},
-  {f:"ORD",t:"DIST",conf:"plausibel", pol:"-", mech:"MASTER-SCHALTER: in einer Machtordnung setzt sich Stärke durch, nicht geteilte Regeln → Verteilung kippt zur Kaperung.", me:"MASTER SWITCH: in a power order strength prevails, not shared rules → distribution tips to capture."},
+  {f:"ORD",t:"T3",  conf:"plausibel",    pol:"-", mech:"Einseitige Machtausübung kann die Verlässlichkeit gemeinsamer Regeln und die Bereitschaft zu weiteren Abkommen verringern.", me:"Unilateral exercises of power can erode confidence in shared rules and willingness to enter into further agreements."},
+  {f:"ORD",t:"DIST",conf:"plausibel", pol:"-", mech:"in einer Machtordnung setzt sich Stärke durch, nicht geteilte Regeln → Verteilung kippt zur Kaperung.", me:"in a power order strength prevails, not shared rules → distribution tips to capture."},
   {f:"P",  t:"ORD", conf:"plausibel", pol:"+", mech:"SUBSTRAT auf Makroebene: „first“-Politik der Staaten = konzentrischer Kreis auf Staatsebene. P wiederholt sich im großen Maßstab.", me:"SUBSTRATE at the macro scale: 'first' politics of states = concentric circle at state level. P repeats on the large scale."},
   {f:"ORD",t:"SYS", conf:"belegt",    pol:"+", mech:"Machtbasierte Ordnung begünstigt Zentralisierung & Stärke → die Systemfrage wird offen gestellt.", me:"Power-based order favors centralization & strength → the system question is opened."},
-  {f:"SYS",t:"DIST",conf:"umstritten",pol:"-", mech:"MASTER-SCHALTER (Sackgasse geschlossen): Autokratie konzentriert Macht/Vermögen → Kaperung; Demokratie hält Verteilung offen. Vorzeichen umstritten — auch Autokratien können umverteilen.", me:"MASTER SWITCH (dead end closed): autocracy concentrates power/wealth → capture; democracy keeps distribution open. Sign contested — autocracies can redistribute too."},
+  {f:"SYS",t:"DIST",conf:"umstritten",pol:"-", mech:"Autokratie konzentriert Macht/Vermögen → Kaperung; Demokratie hält Verteilung offen. Vorzeichen umstritten — auch Autokratien können umverteilen.", me:"autocracy concentrates power/wealth → capture; democracy keeps distribution open. Sign contested — autocracies can redistribute too."},
   {f:"BLOC",t:"LK", conf:"umstritten",pol:"-", mech:"GEGEN-FORK: europäische Integration unter Druck wäre ein Stück Koordination → könnte den Riegel öffnen. Umstritten — Aufrüstung kann ebenso national zersplittern.", me:"COUNTER-FORK: European integration under pressure would be a piece of coordination → could open the lock. Contested — rearmament can equally splinter nationally."},
 
-  {f:"S4", t:"WZ", conf:"belegt",    pol:"+", mech:"Schulden bleiben nur tragbar, wenn die Wirtschaft schneller wächst als die Zinslast (g > r) → Wachstumszwang.", me:"Debt stays sustainable only if the economy grows faster than the interest burden (g > r) → growth imperative."},
+  {f:"S4", t:"WZ", conf:"plausibel", pol:"+", src:"IMF, Staff Guidance Note for Public Debt Sustainability Analysis (2013), p. 53 (K20)", mech:"Bei unverändertem Primärsaldo und effektivem Zins über dem nominalen Wachstum steigt der zur Stabilisierung nötige Primärüberschuss mit der Schuldenquote. Das kann politischen Wachstumsdruck erzeugen. Ein hinreichender Primärüberschuss kann die Quote auch bei höherem Zins stabilisieren.", me:"With the primary balance unchanged and the effective interest rate above nominal growth, a higher debt ratio requires a larger stabilizing primary surplus. This may raise political pressure for growth. A sufficient primary surplus can stabilize the ratio even when interest exceeds growth."},
   {f:"S4", t:"FS", conf:"belegt",    pol:"+", mech:"Zinslast und Tilgung binden das Budget → weniger Spielraum für Investition/Alimentierung.", me:"Interest and amortization bind the budget → less room for investment/subsidy."},
   {f:"S4", t:"INV",conf:"plausibel", pol:"+", mech:"Die Schuld kann produktiv (investiv) oder konsumtiv verwendet werden — Verzweigung, die über Wachstum entscheidet.", me:"The debt can be used productively (investment) or consumptively — a branch that decides about growth."},
   {f:"INV",t:"GROW",conf:"umstritten",pol:"+", mech:"HELLER FORK: produktive Schuld (Investition in Produktivität/Energie/Bildung) ERZEUGT Wachstum → Positivsumme. Konsumtive nicht. Multiplikator produktiver Schulden ist umstritten.", me:"BRIGHT FORK: productive debt (investment in productivity/energy/education) GENERATES growth → positive-sum. Consumptive does not. The multiplier of productive debt is contested."},
   {f:"AUT",t:"GROW",conf:"plausibel", pol:"+", mech:"BRÜCKE hell↔Motor: der Produktivitätsüberschuss aus Automation IST eine Quelle tatsächlichen Wachstums.", me:"BRIDGE bright↔engine: the productivity surplus from automation IS a source of actual growth."},
-  {f:"WZ", t:"DIST",conf:"plausibel", pol:"-", mech:"MASTER-SCHALTER: der Wachstumszwang unter Schulden begünstigt Kapital/Austerität (Lohnzurückhaltung, Standortpflege) → drückt die Verteilung zur Kaperung.", me:"MASTER SWITCH: the growth imperative under debt favors capital/austerity (wage restraint, location care) → pushes distribution toward capture."},
+  {f:"WZ", t:"DIST",conf:"plausibel", pol:"-", mech:"Reagiert die Politik auf Wachstumsdruck mit Lohnzurückhaltung oder Einschnitten bei Transfers, kann der Anteil des Überschusses für breite Bevölkerungsschichten fallen.", me:"If policymakers respond to growth pressure by restraining wages or cutting transfers, the share of the surplus reaching the broader population can fall."},
   {f:"GROW",t:"SEC",conf:"plausibel", pol:"+", mech:"Erfülltes Wachstum = Positivsummen-Überfluss → hebt die wahrgenommene Sicherheit → weiter Kreis. Der ökonomische Motor unter SEC.", me:"Met growth = positive-sum abundance → raises perceived security → wider circle. The economic engine beneath SEC."},
   {f:"GROW",t:"R", conf:"plausibel", pol:"+", mech:"Wachstum frisst Ressourcen → kollidiert mit Nachhaltigkeit (die Kehrseite des Motors).", me:"Growth eats resources → collides with sustainability (the flip side of the engine)."},
   {f:"GROW",t:"C", conf:"plausibel", pol:"-", mech:"Wachstum macht Verteilung zum Positivsummenspiel → entschärft den Verteilungskonflikt → dämpft Präkarisierung.", me:"Growth makes distribution a positive-sum game → defuses the distributional conflict → dampens precarization."},
-  {f:"ECO",t:"GROW",conf:"plausibel",pol:"-", mech:"Klimaschäden zerstören Kapital und Produktivität → untergraben das Wachstum, das die Schuldenfalle entschärfen müsste.", me:"Climate damage destroys capital and productivity → undermines the growth that should defuse the debt trap."},
+  {f:"ECO",t:"GROW",conf:"plausibel",pol:"-", mech:"Klimaschäden können Infrastruktur zerstören, die Produktivität senken und so das reale Wachstum bremsen.", me:"Climate damage can destroy infrastructure, lower productivity and slow real growth."},
   {f:"FS", t:"Dp", conf:"belegt",    pol:"-", mech:"DRITTER RIEGEL: selbst bei politischem Willen kein Geld → Umverteilung scheitert fiskalisch. Dp aus drei Richtungen verriegelt.", me:"THIRD LOCK: even with political will, no money → redistribution fails fiscally. Dp locked from three directions."},
   {f:"FS", t:"C",  conf:"plausibel", pol:"+", mech:"Der Staat kann Präkarisierte nicht abfedern → verschärft die Präkarisierung direkt.", me:"The state cannot cushion the precarized → worsens precarization directly."},
 
@@ -346,11 +392,12 @@ const EDGES = [
   {f:"EDU", t:"SURP",conf:"plausibel", pol:"+", mech:"Breite Qualifizierung speist den potenziellen Wohlstand (Humankapital).", me:"Broad upskilling feeds potential prosperity (human capital)."},
   {f:"MED", t:"SURP",conf:"plausibel", pol:"+", mech:"Gesundheits-/Technikgewinne speisen den potenziellen Wohlstand.", me:"Health/technical gains feed potential prosperity."},
   {f:"EDU", t:"Au",  conf:"plausibel", pol:"+", mech:"KI-Bildung qualifiziert in der Breite → mehr Menschen in den Aufwertungspfad statt Service/Wegfall.", me:"AI education upskills at scale → more people into the upgrading path instead of service/redundancy."},
-  {f:"EDU", t:"DIST",conf:"plausibel", pol:"+", mech:"MASTER-SCHALTER (hell): breit zugängliche Qualifizierung verteilt die Gewinne breiter → hebt den Verteilungsgrad.", me:"MASTER SWITCH (bright): broadly accessible upskilling distributes the gains more widely → raises the degree of distribution."},
+  {f:"EDU", t:"DIST",conf:"plausibel", pol:"+", mech:"breit zugängliche Qualifizierung verteilt die Gewinne breiter → hebt den Verteilungsgrad.", me:"broadly accessible upskilling distributes the gains more widely → raises the degree of distribution."},
   {f:"MED", t:"SEC", conf:"plausibel", pol:"+", mech:"Fortschritt hebt Lebensqualität und senkt Kosten → hebt die Basis-Sicherheit direkt → weiter Kreis.", me:"Progress raises quality of life and lowers costs → raises baseline security directly → wider circle."},
   {f:"Au",  t:"DIST",conf:"plausibel", pol:"-", mech:"AMBIVALENZ (Sackgasse geschlossen): Aufwertungsrollen sind ihrer Natur nach KNAPP → konzentrieren die Gewinne bei wenigen → drücken die Verteilung zur Kaperung. Nur breite Bildung (EDU) mildert das.", me:"AMBIVALENCE (dead end closed): upgrading roles are by nature SCARCE → concentrate the gains in a few → push distribution toward capture. Only broad education (EDU) softens this."},
-  {f:"SURP",t:"DIST",conf:"belegt",    pol:"+", mech:"Der Überschuss existiert — er ist die Masse, die überhaupt verteilt werden kann.", me:"The surplus exists — it is the mass that can be distributed at all."},
-  {f:"DIST",t:"SEC", conf:"plausibel", pol:"+", mech:"UTOPIE-ROUTE: breit verteilter Überschuss → breit gefühlter Wohlstand → SEC↑ → weiter Kreis → Riegel öffnen.", me:"UTOPIA ROUTE: broadly distributed surplus → broadly felt prosperity → SEC↑ → wider circle → locks open."},
+  {f:"SURP", t:"GAIN", conf:"definition", pol:"+", mech:"Definitionsbeziehung. Bei konstantem positivem Anteil steigt der reale Zugewinn der betrachteten Gruppe proportional zum insgesamt verteilbaren Überschuss.", me:"By definition, at a constant positive share the group’s real gain rises in proportion to the total distributable surplus."},
+  {f:"DIST", t:"GAIN", conf:"definition", pol:"+", mech:"Definitionsbeziehung. Bei konstantem positivem Überschuss erhält die betrachtete Gruppe mit einem höheren Anteil einen größeren realen Betrag.", me:"By definition, at a constant positive surplus a larger share gives the group a larger real amount."},
+  {f:"GAIN", t:"SEC", conf:"plausibel", pol:"+", mech:"Erreichen reale Zugewinne Haushalte mit kleinen finanziellen Reserven, können diese laufende Ausgaben und unerwartete Belastungen leichter decken. Wie stark die gefühlte Sicherheit steigt, hängt auch von der Verteilung innerhalb der Gruppe ab.", me:"When real gains reach households with few financial reserves, they can better cover ordinary expenses and unexpected costs. The effect on perceived security also depends on distribution within the group."},
   {f:"DIST",t:"C",   conf:"plausibel", pol:"-", mech:"Hoher Verteilungsgrad dämpft die Präkarisierung an der Wurzel. Niedriger (Kaperung) → Überfluss OHNE Sicherheit → Dystopie.", me:"A high degree of distribution dampens precarization at the root. Low (capture) → abundance WITHOUT security → dystopia."},
 
   // ---- Empirische Mediatoren (Deep-Research-Memo) ----
@@ -362,7 +409,7 @@ const EDGES = [
   {f:"SEC", t:"TRUST",conf:"plausibel",pol:"+", src:"Eurofound Trust (K04), OECD Trust 2024 (K05)", mech:"Wo die finanzielle Lage weniger prekär erlebt wird, fällt institutionelles Vertrauen systematisch höher aus.", me:"Where the financial situation is experienced as less precarious, institutional trust is systematically higher."},
   {f:"TRUST",t:"D",  conf:"plausibel", pol:"-", src:"OECD Trust (K05), Guiso/Herrera/Morelli/Sonno (K06)", mech:"Höheres Vertrauen dämpft die Nachfrage nach anti-institutionellen/protektionistischen Antworten — messbarer Proxy für das Substrat P.", me:"Higher trust dampens demand for anti-institutional/protectionist answers — a measurable proxy for the substrate P."},
   {f:"PLAT",t:"MPWR",conf:"plausibel", pol:"+", src:"OECD digital markets (K10), Eurofound platform work (K18)", mech:"Netzwerkeffekte, Datenakkumulation, Lock-in und Tipping stärken Gatekeeper-Macht und erschweren Wettbewerb.", me:"Network effects, data accumulation, lock-in and tipping strengthen gatekeeper power and impede competition."},
-  {f:"MPWR",t:"DIST",conf:"belegt",    pol:"-", src:"De Loecker/Eeckhout/Unger (K07), Autor et al. (K08)", mech:"MASTER-SCHALTER (ökonomisch): höhere Markups und sinkende Lohnquote verschieben Überschüsse zu Kapital- und Gatekeeper-Renten → Kaperung.", me:"MASTER SWITCH (economic): higher markups and a falling labor share shift surpluses to capital and gatekeeper rents → capture."},
+  {f:"MPWR",t:"DIST",conf:"belegt",    pol:"-", src:"De Loecker/Eeckhout/Unger (K07), Autor et al. (K08)", mech:"höhere Markups und sinkende Lohnquote verschieben Überschüsse zu Kapital- und Gatekeeper-Renten → Kaperung.", me:"higher markups and a falling labor share shift surpluses to capital and gatekeeper rents → capture."},
   {f:"EDU", t:"ADL", conf:"plausibel", pol:"+", src:"OECD Adult skills/learning (K14, K15)", mech:"KI-Bildung speist den Erwachsenen-Reskilling-Kanal — den im KI-/Demografie-Kontext eigentlich entscheidenden.", me:"AI education feeds the adult reskilling channel — the one that actually matters under AI/demographics."},
   {f:"ADL", t:"DIST",conf:"plausibel", pol:"+", src:"OECD RTM (K02), Adult skills (K14), Adult learning (K15)", mech:"Breiter Zugang zu Erwachsenenlernen erhöht die Chance, dass KI-/Digitalgewinne breit statt eng diffundieren. Aber: Zugang ist ungleich verteilt.", me:"Broad access to adult learning raises the chance that AI/digital gains diffuse broadly rather than narrowly. But: access is unequally distributed."},
   {f:"ADL", t:"C",   conf:"plausibel", pol:"-", src:"OECD Adult skills/learning (K14, K15)", mech:"Reskilling senkt Verdrängungsrisiken in exponierten Tätigkeiten und verbessert Übergänge.", me:"Reskilling lowers displacement risk in exposed tasks and improves transitions."},
@@ -379,21 +426,21 @@ const EDGES = [
   {f:"OWN", t:"DIST",conf:"plausibel", pol:"+", mech:"V0.1: Eigentum verteilt den Überschuss an der Quelle: Kapitaleinkommen fließt an Belegschaften statt nur an externe Eigner — und belegschaftseigenes Kapital kann nicht fliehen, es umgeht den Standortriegel, statt ihn zu brechen.", me:"V0.1: Ownership distributes the surplus at the source: capital income flows to workforces, not only outside owners — and worker-owned capital cannot flee; it sidesteps the location lock rather than breaking it."},
   {f:"LK",  t:"OWN", conf:"umstritten", pol:"-", src:"SE-Umwandlungen: SAP, Allianz, Porsche SE (R03)", mech:"JURISTISCHER EXIT: Wo Mitbestimmungs-/Eigentums-Mandate binden, weichen Konzerne per Rechtsformwechsel aus (SE-Flucht) — der Riegel beißt, ohne dass eine Fabrik umzieht. Freiwillige, finanzierte Modelle (Vorkaufsrecht + Buyout-Fonds) entziehen sich dem.", me:"LEGAL EXIT: where codetermination/ownership mandates bind, firms dodge via legal-form change (SE flight) — the lock bites without a single factory moving. Voluntary, financed models (right of first refusal + buyout fund) escape it."},
   {f:"C",   t:"FS",  conf:"plausibel", pol:"+", mech:"VIERTER RIEGEL (V0.1, aus dem Nordics-Einwand): Lohnfinanzierte Umverteilung hängt an einer breiten Lohnbasis — genau die erodiert die KI-Kette. Präkarisierung schrumpft die Einnahmen und erhöht die Ausgaben → Budget-Enge. Schließt Kette 1 an Kette 4 an.", me:"FOURTH LOCK (V0.1, from the Nordics objection): wage-financed redistribution depends on a broad wage base — exactly what the AI chain erodes. Precarization shrinks revenue and raises spending → budget squeeze. Connects chain 1 to chain 4."},
-  {f:"D",   t:"Dp",  conf:"plausibel", pol:"+", src:"Bismarck 1880er; New Deal; NHS 1948 (H01)", mech:"BISMARCK-THERMOSTAT (V0.1): Radikalisierung erzeugt Umverteilung über Elitenangst — Sozialversicherung neben Sozialistengesetzen, New Deal, NHS bei ~250% Schuldenquote (der FS-Riegel ist historisch weich). Schließt die balancierende Schleife D→Dp→C→D.", me:"BISMARCK THERMOSTAT (V0.1): radicalization produces redistribution via elite fear — social insurance alongside the Anti-Socialist Laws, the New Deal, the NHS at ~250% debt-to-GDP (the FS lock is historically soft). Closes the balancing loop D→Dp→C→D."},
+  {f:"D", t:"PRESS", conf:"plausibel", pol:"+", src:"Bismarck 1880er / 1880s (H01)", mech:"Die Furcht vor politischem Machtverlust kann Regierungen und etablierte Parteien dazu bewegen, Forderungen nach sozialer Absicherung aufzugreifen. Dies ist eine historisch motivierte Reaktionsmöglichkeit.", me:"Governments and established parties facing a political challenge may take up demands for social protection. Historical cases motivate this possible response."},
   {f:"G",   t:"DIST",conf:"umstritten", pol:"+", src:"Scheve/Stasavage, Taxing the Rich (H02)", mech:"GEGENKANTE (V0.1): Massenbedrohung war historisch der stärkste Heber progressiver Verteilung — Kriege trieben Spitzensteuern und Wohlfahrtsstaaten (Konskriptions-Fairness). Umstritten, weil High-Tech-Konflikte nicht mehr massenmobilisieren.", me:"COUNTER-EDGE (V0.1): mass threat was historically the strongest lever of progressive distribution — wars drove top tax rates and welfare states (conscription fairness). Contested because high-tech conflict no longer mass-mobilizes."},
   {f:"AUT", t:"SEC", conf:"plausibel", pol:"+", src:"Konsum- vs. Einkommens-Ungleichheit (H03)", mech:"DAS TOR LECKT (V0.1): Technik verteilt Gebrauchswert ohne Verteilungspolitik — Generika, Solarstrom, Smartphones. Konsum-Ungleichheit ist überall kleiner als Einkommens-Ungleichheit: Der SEC-Boden steigt selbst bei Kaperung der Geld-Einkommen.", me:"THE GATE LEAKS (V0.1): technology distributes use-value without distribution policy — generics, solar power, smartphones. Consumption inequality is everywhere smaller than income inequality: the SEC floor rises even when money incomes are captured."},
   {f:"VAC", t:"DIST",conf:"plausibel", pol:"+", src:"OECD EO 2025 (K16)", mech:"V0.1: Arbeitskräfteknappheit hebt die Verhandlungsmacht der Arbeit → Lohnquote stabilisiert sich → der Überschuss diffundiert breiter. Die sicherste Kraft der Karte (Demografie) drückt DIST nach oben.", me:"V0.1: labor scarcity raises labor's bargaining power → the wage share stabilizes → the surplus diffuses more broadly. The map's most certain force (demographics) pushes DIST upward."},
 
-  // ---- V0.2: Finanz-Externalitäts-Motor (Minsky-Oszillator) ----
+  // ---- V0.2: Finanz-Externalitäts-Motor (Minsky-Rückkopplung) ----
   {f:"AUT", t:"FIN", conf:"plausibel", pol:"+", src:"IMF GFSR 2024; Fed 6/2026 (Dot-Plot→Hike)", mech:"Die schuldenfinanzierte Automationswelle baut die Blase, die platzt: KI-Capex und Buyouts laufen über privaten Kredit, ein wachsender Teil gegen „dead software & depreciating GPUs“ statt Realwerte. Der Boom finanziert den Bust.", me:"The debt-financed automation wave builds the bubble that bursts: AI capex and buyouts run on private credit, a growing share against 'dead software & depreciating GPUs' rather than real assets. The boom finances the bust."},
-  {f:"GROW", t:"FIN", conf:"plausibel", pol:"+", loop:true, mech:"MINSKY-SCHLEIFE: realisiertes Wachstum und Asset-Gewinne nähren Euphorie und Leverage → Fragilität steigt („stability breeds instability“). Schließt mit FIN→GROW den Boom-Bust-Oszillator — eine BALANCIERENDE Schleife (Vorzeichenprodukt −), die schwingt statt davonzulaufen: Crash → Deleveraging → weniger Fragilität → nächster Boom.", me:"MINSKY LOOP: realized growth and asset gains feed euphoria and leverage → fragility rises ('stability breeds instability'). With FIN→GROW it closes the boom-bust oscillator — a BALANCING loop (sign product −) that oscillates rather than running away: crash → deleveraging → less fragility → next boom."},
-  {f:"FIN", t:"GROW", conf:"plausibel", pol:"-", mech:"Der Crash zerstört Kapital und Kredit → Rezession (analog ECO→GROW). Die dritte Kraft, die genau das Wachstum untergräbt, das die Schuldenfalle entschärfen müsste.", me:"The crash destroys capital and credit → recession (analogous to ECO→GROW). The third force undermining exactly the growth that should defuse the debt trap."},
+  {f:"GROW", t:"FIN", conf:"plausibel", pol:"+", loop:true, mech:"Anhaltendes Wachstum und steigende Vermögenspreise können zusätzliche Kreditaufnahme begünstigen. Zusammen mit FIN→GROW ergibt sich eine balancierende Rückkopplung. Ob und wann die Wirtschaft schwingt, hängt unter anderem von Kreditlaufzeiten und Reaktionsstärken ab.", me:"Sustained growth and rising asset prices can encourage additional borrowing. Together with FIN→GROW this creates a balancing feedback. Whether and when oscillations occur depends in part on loan maturities and the strength of the responses."},
+  {f:"FIN", t:"GROW", conf:"plausibel", pol:"-", mech:"Verluste im Finanzsystem und weniger verfügbare Kredite können Investitionen und Produktion bremsen.", me:"Losses in the financial system and reduced access to credit can depress investment and output."},
   {f:"FIN", t:"SEC", conf:"plausibel", pol:"-", mech:"MOTOR-SIGNATUR: ein Crash vernichtet Ersparnisse und Renten — Pensionsfonds und Retail halten die CLO-/BDC-Bags → die wahrgenommene Sicherheit bricht für ALLE, unbepreist wie ökologische (ECO) und soziale (SOZ) Erosion. Das macht FIN zum dritten Externalitäts-Motor des Attraktors.", me:"ENGINE SIGNATURE: a crash wipes out savings and pensions — pension funds and retail hold the CLO/BDC bags → perceived security collapses for EVERYONE, unpriced like ecological (ECO) and social (SOZ) erosion. This makes FIN the attractor's third externality engine."},
   {f:"FIN", t:"C", conf:"plausibel", pol:"+", mech:"Finanzkrise → Kreditklemme → Entlassungen → Präkarisierung. Der direkte, schnelle Kanal (Lehman-Signatur), zusätzlich zum langsameren über GROW.", me:"Financial crisis → credit crunch → layoffs → precarization. The direct, fast channel (Lehman signature), on top of the slower one via GROW."},
   {f:"FIN", t:"DIST", conf:"umstritten", pol:"-", src:"Blue Owl/Blackstone/Cliffwater Gating Q1 2026; IMF GFSR 2024", mech:"KAPERUNGS-INSTANZ (kein neuer Kanal): sozialisierte Verluste, privatisierte Gewinne — Verluste landen bei Retail/Pensionen (Liquiditäts-Mismatch, Gating), Manager-Gewinne sind längst realisiert, Bailouts retten Kapital. UMSTRITTEN: ein Crash kann konzentrierte Vermögen auch DEKONZENTRIEREN (Asset-Deflation trifft die Reichsten absolut am härtesten) → könnte DIST heben, wie die Kriegs-Gegenkante G→DIST.", me:"CAPTURE INSTANCE (not a new channel): socialized losses, privatized gains — losses land on retail/pensions (liquidity mismatch, gating), manager gains are long realized, bailouts rescue capital. CONTESTED: a crash can also DECONCENTRATE wealth (asset deflation hits the richest hardest in absolute terms) → could raise DIST, like the war counter-edge G→DIST."},
 
   // ---- V0.3: Einstiegsjob-Erosion / Karriereleiter-Bruch ----
-  {f:"A", t:"ENT", conf:"belegt", pol:"+", src:"Dallas Fed 2026 (22–25J −13% in KI-exponiert); Revelio Labs (Einstiegs-Postings −35% seit 1/2023)", mech:"Junior-/Einstiegstätigkeiten sind kognitive Routine in Reinform → am codierbarsten → werden ZUERST automatisiert. Parallel zu A→B, aber Strom statt Bestand: nicht Verdrängung Etablierter, sondern blockierter Zustrom der jungen Kohorte.", me:"Junior/entry tasks are cognitive routine in its purest form → the most codifiable → automated FIRST. Parallel to A→B, but flow not stock: not displacement of incumbents but a blocked inflow of the young cohort."},
+  {f:"A", t:"ENT", conf:"plausibel", pol:"+", src:"Atkinson & Yamco, Federal Reserve Bank of Dallas (2026) (K21)", mech:"Wenn Unternehmen Junioraufgaben automatisieren, können weniger Einstiegsstellen entstehen. Die Dallas Fed beobachtet bei jungen Menschen in den USA geringere Zugänge in stark KI-exponierten Berufen. Die Autoren lassen offen, wie viel davon KI verursacht.", me:"When firms automate junior tasks, they may offer fewer entry-level positions. Dallas Fed researchers observe fewer young US workers entering highly AI-exposed occupations. The authors leave open how much of this pattern AI caused."},
   {f:"ENT", t:"C", conf:"plausibel", pol:"+", mech:"Blockierter Berufseinstieg → Jugend-Arbeitslosigkeit/Unterbeschäftigung → Präkarisierung. Eigener Strom-Kanal in den Konvergenzknoten C, NICHT über B oder den Service-Pfad (Bs).", me:"Blocked career entry → youth unemployment/underemployment → precarization. A distinct flow channel into the convergence node C, NOT via B or the service path (Bs)."},
   {f:"ENT", t:"SOZ", conf:"plausibel", pol:"+", mech:"Füllt die „Perspektivlosigkeit“, die SOZ bereits listet, mit Ursache UND Kohorte: eine Generation ohne Eintritt ist der subjektive Kern der Perspektivlosigkeit — und speist über SOZ→D die Radikalisierung (Jugendarbeitslosigkeit als historischer Unruhe-Treiber).", me:"Fills the 'hopelessness' SOZ already lists with a cause AND a cohort: a generation without entry is the subjective core of hopelessness — and feeds radicalization via SOZ→D (youth unemployment as a historical driver of unrest)."},
   {f:"ENT", t:"Au", conf:"plausibel", pol:"-", mech:"LEITER-BRUCH: die knappen Aufsichtsrollen (Au) speisen sich aus Erfahrenen, und Erfahrung beginnt an der Einstiegssprosse. Keine Sprosse → dünnere Pipeline nach oben. Entwertet zugleich EDU/ADL — Reskilling ohne On-Ramp verpufft. ENT greift damit ZWEI helle Pfade an.", me:"LADDER BREAK: the scarce oversight roles (Au) draw on the experienced, and experience starts at the entry rung. No rung → a thinner pipeline upward. It also devalues EDU/ADL — reskilling without an on-ramp fizzles. ENT thus attacks TWO bright paths."},
@@ -407,7 +454,7 @@ const EDGES = [
   {f:"MERC", t:"SEC", conf:"umstritten", pol:"+", src:"Konsum- vs. Einkommens-Ungleichheit (H03)", mech:"DAS LECK (wie AUT→SEC): billige subventionierte Güter (Solar, EVs, Elektronik) heben den Konsum-/Gebrauchswert-Boden — der SEC-Boden steigt, selbst während dieselben Importe Jobs zerstören. Beidseitig, daher umstritten.", me:"THE LEAK (like AUT→SEC): cheap subsidized goods (solar, EVs, electronics) raise the consumption/use-value floor — the SEC floor rises even while the same imports destroy jobs. Two-sided, hence contested."},
   {f:"G", t:"CHOKE", conf:"belegt", pol:"+", src:"MOFCOM April 2025 (7 SE + Magnete, Ga/Ge/Graphit); CSIS 2026", mech:"Rückkehr der Machtpolitik → Weaponisierung der Lieferkette: Exportlizenzen auf seltene Erden und Magnete als Druckmittel.", me:"Return of power politics → weaponization of the supply chain: export licensing on rare earths and magnets as a coercive lever."},
   {f:"CHOKE", t:"AUT", conf:"plausibel", pol:"-", src:"CSIS K19 (US-Magnete erst 2027–28; China ~90% der SE-Verarbeitung, bei 19/20 strateg. Mineralien führender Raffineur)", mech:"DROSSEL (geopolitisches FIN): Automation, Robotik und Energiewende hängen an Magneten/Chips/Verarbeitung, die ein Rivale lizenziert → bremst den Überschuss-Motor an der Wurzel, bevor er verteilt werden kann. KONKRETES CLIFF: Am 10.11.2026 läuft die Aussetzung der Oktober-2025-Kontrollen aus — kehrt sie nicht zurück, schnappen die extraterritorialen 0,1%-Lizenzklauseln zurück: jedes weltweit gefertigte Produkt mit chinesischem SE-Anteil bräuchte dann eine MOFCOM-Lizenz. Das April-2025-Regime (7 SE + Magnete) blieb ohnehin durchgehend scharf.", me:"THROTTLE (geopolitical FIN): automation, robotics and the energy transition hang on magnets/chips/processing a rival licenses → it brakes the surplus engine at the root, before it can be distributed. CONCRETE CLIFF: on 10 Nov 2026 the suspension of the Oct-2025 controls expires — if it is not renewed, the extraterritorial 0.1% licensing clauses snap back: any product made anywhere with Chinese rare-earth content would then need a MOFCOM license. The April-2025 regime (7 rare earths + magnets) stayed in force throughout."},
-  {f:"CHOKE", t:"T3", conf:"plausibel", pol:"-", mech:"Weaponisierte Interdependenz macht regelbasierte Koordination unmöglich — Hebel statt Regeln → senkt T3, wie ORD→T3. Überdeterminiert den Master-Schalter zusätzlich.", me:"Weaponized interdependence makes rule-based coordination impossible — leverage over rules → lowers T3, like ORD→T3. Further overdetermines the master switch."},
+  {f:"CHOKE", t:"T3", conf:"plausibel", pol:"-", mech:"Nutzen Staaten ihre Kontrolle über kritische Lieferketten als Druckmittel, kann das Vertrauen in internationale Abkommen sinken.", me:"When governments use control over critical supply chains to exert pressure, confidence in international agreements may decline."},
   {f:"CHOKE", t:"ORD", conf:"plausibel", pol:"+", mech:"Demonstrierter ökonomischer Zwang (Lizenz als Waffe) verfestigt die machtbasierte Ordnung — Stärke setzt sich durch, nicht Institutionen.", me:"Demonstrated economic coercion (the license as a weapon) entrenches the power-based order — strength prevails, not institutions."},
   {f:"CHOKE", t:"BLOC", conf:"umstritten", pol:"+", mech:"GEGEN-FORK: die Lieferdrohung kann europäische strategische Autonomie zünden (Critical Raw Materials Act, Friend-Shoring, Diversifizierung) — wie G→BLOC. Umstritten: kann ebenso national zersplittern.", me:"COUNTER-FORK: the supply threat can ignite European strategic autonomy (Critical Raw Materials Act, friend-shoring, diversification) — like G→BLOC. Contested: can equally splinter nationally."},
 
@@ -422,23 +469,23 @@ const EDGES = [
 const UI={
   de:{sub:"Wirksystem-Karte · „Wohin gehen wir.“ — klick auf Knoten oder Kante für den Mechanismus",
       detail:"Detail", empty:"Nichts ausgewählt. Klick einen Knoten oder eine Kante.",
-      hint:"Klick fokussiert direkte Nachbarn. <kbd>Tab</kbd> = Knoten wechseln · <kbd>Enter</kbd> = Detail. Ziehen = verschieben · <kbd>Scroll</kbd> = zoomen.<br>Jede Kante trägt ein Vorzeichen (+/−).",
-      affects:"Wirkt auf →", caused:"← Bewirkt durch", conf:"Konfidenz", mechh:"Mechanismus (das „weil“)", comment:"Kommentar", beleg:"Beleg"},
+      hint:"Klick fokussiert direkte Nachbarn. <kbd>Tab</kbd> = Knoten wechseln · <kbd>Enter</kbd> = Detail. Ziehen verschiebt die Karte. Zum Zoomen scrollen oder zwei Finger spreizen.<br>Jede Kante trägt ein Vorzeichen (+/−).",
+      affects:"Wirkt auf →", caused:"← Bewirkt durch", conf:"Einordnung", mechh:"Mechanismus (das „weil“)", comment:"Kommentar", beleg:"Beleg"},
   en:{sub:"System-of-effects map · „Where are we going.“ — click a node or edge for the mechanism",
       detail:"Detail", empty:"Nothing selected. Click a node or an edge.",
-      hint:"Click focuses direct neighbors. <kbd>Tab</kbd> = move through nodes · <kbd>Enter</kbd> = detail. Drag = pan · <kbd>Scroll</kbd> = zoom.<br>Every edge carries a sign (+/−).",
-      affects:"Affects →", caused:"← Caused by", conf:"Confidence", mechh:"Mechanism (the „because“)", comment:"Comment", beleg:"Evidence"}
+      hint:"Click focuses direct neighbors. <kbd>Tab</kbd> = move through nodes · <kbd>Enter</kbd> = detail. Drag to pan. Scroll or pinch with two fingers to zoom.<br>Every edge carries a sign (+/−).",
+      affects:"Affects →", caused:"← Caused by", conf:"Classification", mechh:"Mechanism (the „because“)", comment:"Comment", beleg:"Evidence"}
 };
-const CONFLABEL={de:{belegt:"belegt",plausibel:"plausibel",umstritten:"umstritten",spekulativ:"spekulativ"},
-                 en:{belegt:"evidenced",plausibel:"plausible",umstritten:"contested",spekulativ:"speculative"}};
+const CONFLABEL={de:{belegt:"belegt",plausibel:"plausibel",umstritten:"umstritten",spekulativ:"spekulativ",definition:"Definition"},
+                 en:{belegt:"evidenced",plausibel:"plausible",umstritten:"contested",spekulativ:"speculative",definition:"By definition"}};
 const TYPELABEL={de:{start:"Startbedingung",branch:"Verzweigungspunkt ◇",convergence:"Konvergenzknoten ◎",outcome:"Zustand",bright:"Heller Pfad",tipping:"Kipp-Variable ★",locked:"Verriegelt 🔒",premise:"Substrat-Prämisse ⊙"},
                  en:{start:"Starting condition",branch:"Branch point ◇",convergence:"Convergence ◎",outcome:"State",bright:"Bright path",tipping:"Tipping variable ★",locked:"Locked 🔒",premise:"Substrate premise ⊙"}};
 const POLTXT={de:{p:"gleichgerichtet (+)",m:"gegengerichtet (−)",loop:" · Rückkopplung ↺"},
               en:{p:"same-direction (+)",m:"opposite-direction (−)",loop:" · feedback ↺"}};
 const FILTERTXT={
-  de:{title:"Filter",conf:"Konfidenz",chain:"Kette",pol:"Vorzeichen",reset:"Reset",
+  de:{title:"Filter",conf:"Konfidenz / Definition",chain:"Kette",pol:"Vorzeichen",reset:"Reset",
       plus:"+",minus:"−"},
-  en:{title:"Filters",conf:"Confidence",chain:"Chain",pol:"Sign",reset:"Reset",
+  en:{title:"Filters",conf:"Confidence / definition",chain:"Chain",pol:"Sign",reset:"Reset",
       plus:"+",minus:"−"}
 };
 const LOOPTXT={
@@ -451,11 +498,11 @@ const LOOPTXT={
 };
 const LOOP_COLOR={reinforcing:"#e05a5a",balancing:"#5aa7ff"};
 const LOOPS=[
-  {id:"master",kind:"reinforcing",name:"Master-Schleife",nameEn:"Master loop",
-   edges:[["LK","DIST"],["DIST","SEC"],["SEC","P"],["P","LK"]],
-   note:"Der Standort-Riegel drückt Verteilung; Verteilung hebt Sicherheit; Sicherheit weitet den Kreis; der weite Kreis schwächt den Riegel.",
-   noteEn:"The location lock depresses distribution; distribution raises security; security widens the circle; the wide circle weakens the lock."},
-  {id:"minsky",kind:"balancing",name:"Minsky-Oszillator",nameEn:"Minsky oscillator",
+  {id:"master",kind:"reinforcing",name:"Verteilung und Standortwettbewerb",nameEn:"Distribution and competition between jurisdictions",
+   edges:[["LK","DIST"],["DIST","GAIN"],["GAIN","SEC"],["SEC","P"],["P","LK"]],
+   note:"Standortwettbewerb kann den Anteil breiter Schichten am Überschuss senken. Kleinere Zugewinne können Sicherheit und Solidarität schwächen. Sinkt die Unterstützung für internationale Koordination, verstärkt sich der Standortwettbewerb.",
+   noteEn:"Competition between jurisdictions can reduce the share reaching the broader population. Smaller gains may weaken security and solidarity. Falling support for international coordination can in turn intensify competition."},
+  {id:"minsky",kind:"balancing",name:"Minsky-Rückkopplung",nameEn:"Minsky feedback",
    edges:[["GROW","FIN"],["FIN","GROW"]],
    note:"Wachstum nährt Leverage und Fragilität; der Crash bremst Wachstum. Das Vorzeichenprodukt ist negativ.",
    noteEn:"Growth feeds leverage and fragility; the crash brakes growth. The sign product is negative."},
@@ -472,9 +519,9 @@ const LOOPS=[
    note:"Sichtbarer Verfall senkt Sicherheit für alle; der engere Kreis radikalisiert und speist über C neue soziale Erosion.",
    noteEn:"Visible decay lowers security for everyone; the narrower circle radicalizes and feeds new social erosion via C."},
   {id:"bismarck",kind:"balancing",name:"Bismarck-Thermostat",nameEn:"Bismarck thermostat",
-   edges:[["D","Dp"],["Dp","C"],["C","D"]],
-   note:"Radikalisierung erzeugt Umverteilung über Elitenangst; Absicherung dämpft C und damit die Radikalisierung.",
-   noteEn:"Radicalization produces redistribution through elite fear; protection dampens C and therefore radicalization."}
+   edges:[["D","PRESS"],["PRESS","Dp"],["Dp","C"],["C","D"]],
+   note:"Radikalisierung kann politischen Druck für Absicherung erzeugen. Setzt eine Regierung zusätzliche Leistungen um, können Präkarisierung und Radikalisierung zurückgehen.",
+   noteEn:"Radicalization can generate political pressure for protection. If the government implements additional benefits, insecurity and radicalization can decline."}
 ];
 const ROUTETXT={
   de:{choose:"Route nachzeichnen",kind:"Route",path:"Pfad",mechanism:"Mechanismus",
@@ -487,14 +534,20 @@ const TRACETXT={
   en:{upstream:"Causes",downstream:"Effects",active:"Highlighted",nodes:"nodes",edges:"edges"}
 };
 const SIMTXT={
-  de:{title:"DIST-Schalter", experimental:"experimentell", captured:"gekapert", off:"aus", distributed:"verteilt",
-      mode:"Szenario", result:"Qualitative Wirkung", good:"stabilisierend", bad:"destabilisierend",
-      conflict:"Pfadkonflikt", method:"Methode",
-      note:"Qualitative Vorzeichen-Propagation ab DIST auf der kürzesten BFS-Schicht; keine Gewichtung. Widersprüchliche gleich kurze Pfade werden gestreift."},
-  en:{title:"DIST switch", experimental:"experimental", captured:"captured", off:"off", distributed:"distributed",
-      mode:"Scenario", result:"Qualitative effect", good:"stabilizing", bad:"destabilizing",
-      conflict:"path conflict", method:"Method",
-      note:"Qualitative sign propagation from DIST on the shortest BFS layer; no weighting. Contradictory equal-length paths are striped."}
+  de:{title:"Verteilungsgrad", captured:"stärker konzentriert", off:"aus", distributed:"breiter verteilt",
+      hint:"Verändere den Anteil, der bei breiten Bevölkerungsschichten ankommt. Der Gesamtüberschuss bleibt dabei gleich.",
+      up:"nur steigend",down:"nur fallend",conflict:"gegenläufig",target:"Wirkung auf", paths:"Wirkungspfade",
+      upPath:"Pfad mit steigender Wirkung",downPath:"Pfad mit fallender Wirkung",steps:"Mechanismen lesen",
+      highlight:"Auf der Karte zeigen",allPaths:"Alle Pfade zeigen",nodeDetail:"Knotendetails öffnen",method:"Berechnung",
+      empty:"Von DIST aus ist mit den aktiven Filtern kein anderer Knoten erreichbar.",
+      note:"Die aktiven Filter bestimmen, welche Kanten zählen. Jeder Pfad besucht einen Knoten höchstens einmal. Je Richtung siehst du ein kürzestes Beispiel. Die Pfeile ↑ und ↓ zeigen die Veränderung am jeweiligen Knoten. Die Wirkungsstärken und der Nettoeffekt bleiben offen."},
+  en:{title:"Distribution share", captured:"more concentrated", off:"off", distributed:"more broadly shared",
+      hint:"Change the share reaching the broader population while holding total surplus constant.",
+      up:"increase only",down:"decrease only",conflict:"opposing paths",target:"Effect on",paths:"Effect paths",
+      upPath:"Path to an increase",downPath:"Path to a decrease",steps:"Read mechanisms",
+      highlight:"Show on map",allPaths:"Show all paths",nodeDetail:"Open node details",method:"Calculation",
+      empty:"No other node is reachable from DIST with the current filters.",
+      note:"The active filters determine which edges count. Each path visits a node at most once. One shortest example is shown for each direction. The arrows ↑ and ↓ show the change at each node. Effect sizes and the net outcome are undetermined."}
 };
 const NAVTXT={
   de:{search:"Knoten suchen", reset:"Ansicht zurücksetzen", jump:"Springen", noMatch:"Kein Treffer"},
@@ -518,14 +571,14 @@ const ROMAN={ // Taktverlust (Fassung 2): Kapitel → tragende Kanten. Destillat
   7:{teil:"II",kanten:[["B","Bw"],["Bw","C"]]},
   8:{teil:"II",kanten:[["Bw","C"]],sek:[["A","B"]]},
   9:{teil:"II",kanten:[["B","Bs"],["Bs","C"]]},
-  10:{teil:"II",kanten:[["SURP","DIST"]]},
+  10:{teil:"II",kanten:[["SURP","GAIN"],["DIST","GAIN"]]},
   11:{teil:"II",kanten:[["SEC","P"]]},
   12:{teil:"III",kanten:[["ADL","C"]],sek:[["EDU","ADL"]]},
   13:{teil:"III",kanten:[["A","AUT"]]},
   14:{teil:"III",kanten:[["EDU","Au"]]},
   15:{teil:"III",kanten:[["PLAT","MPWR"]],sek:[["A","B"]]},
   16:{teil:"III",kanten:[["C","SEC"]],sek:[["SEC","P"]]},
-  17:{teil:"III",kanten:[["MPWR","DIST"]],sek:[["SURP","DIST"]]},
+  17:{teil:"III",kanten:[["MPWR","DIST"]],sek:[["SURP","GAIN"],["DIST","GAIN"]]},
   18:{teil:"IV",kanten:[["HOU","SEC"]],sek:[["HOU","SOZ"]]},
   19:{teil:"IV",kanten:[["DIST","C"]],sek:[["MPWR","DIST"]]},
   20:{teil:"IV",kanten:[["C","D"]],sek:[["P","E"]]},
@@ -559,25 +612,20 @@ const A11YTXT={
 const ROUTE_COLOR={utopia:"#78c86f",dystopia:"#e05a5a"};
 const ROUTES=[
   {id:"utopia",kind:"utopia",name:"Utopie-Route",nameEn:"Utopia route",
-   edges:[["DIST","SEC"],["SEC","P"],["P","LK"],["LK","Dp"]],
-   note:"Breit verteilter Überschuss hebt Sicherheit; Sicherheit weitet den Kreis; der weite Kreis schwächt den Riegel und öffnet Stabilisierung.",
-   noteEn:"Broadly distributed surplus raises security; security widens the circle; the wide circle weakens the lock and opens stabilization."},
+   edges:[["DIST","GAIN"],["GAIN","SEC"],["SEC","P"],["P","LK"],["LK","Dp"]],
+   note:"Ein größerer Anteil am Überschuss kann materielle Zugewinne und Sicherheit breiter Schichten erhöhen. Wächst dadurch die Solidarität, wird internationale Koordination politisch leichter und eröffnet Spielraum für Absicherung.",
+   noteEn:"A larger share of the surplus can increase material gains and security for the broader population. If this broadens solidarity, international coordination becomes politically easier and can leave more room for social protection."},
   {id:"dystopia",kind:"dystopia",name:"Dystopie-Route",nameEn:"Dystopia route",
    edges:[["Au","DIST"],["DIST","C"],["C","SOZ"],["SOZ","SEC"],["SEC","P"],["P","ORD"]],
    note:"Knappe Aufwertung drückt Verteilung; gekaperter Überfluss nährt Präkarisierung und soziale Erosion; Sicherheit fällt, der Kreis verengt sich bis zur Machtordnung.",
    noteEn:"Scarce upgrading depresses distribution; captured abundance feeds precarity and social erosion; security falls, the circle contracts into power-based order."}
 ];
-const SIM_VALENCE={
-  DIST:1, SEC:1, TRUST:1, SPROT:1, T3:1, GROW:1, INV:1, AUT:1, SURP:1, EDU:1, MED:1,
-  FUND:1, OWN:1, VAC:1, CFT:1, BLOC:1, ECOc:1, ADL:1,
-  C:-1, D:-1, E:-1, LK:-1, P:-1, ORD:-1, SYS:-1, SOZ:-1, ECO:-1, FIN:-1, CYBER:-1,
-  FS:-1, WZ:-1, R:-1, J:-1, L:-1, B:-1, Bs:-1, Bm:-1, Bw:-1, Au:-1, Dp:-1, HOU:-1, MPWR:-1, PLAT:-1
-};
 const CHAINLABEL={
   de:{0:"Substrat",1:"Arbeit/KI",2:"Steuer/LK",3:"Machtordnung",4:"Schulden",5:"Ökologie",6:"Überschuss",7:"Demografie",8:"Soziales",9:"Institutionen",10:"Eigentum",11:"Finanzfragilität",13:"Cyber"},
   en:{0:"substrate",1:"work/AI",2:"tax/location",3:"power order",4:"debt",5:"ecology",6:"surplus",7:"demography",8:"social",9:"institutions",10:"ownership",11:"finance",13:"cyber"}
 };
-const CONF_FILTERS=["belegt","plausibel","umstritten","spekulativ"];
+const CONF_FILTERS_V1=["belegt","plausibel","umstritten","spekulativ"];
+const CONF_FILTERS=[...CONF_FILTERS_V1,"definition"];
 const POL_FILTERS=["+","-"];
 const CHAIN_FILTERS=[...new Set(Object.values(NODES).map(n=>n.chain).filter(c=>c!==undefined))].sort((a,b)=>a-b).map(String);
 const FILTER_KEY="quo-vadimus-filter-v1";
@@ -592,6 +640,9 @@ function normalizeFilter(raw){
     const incoming=Array.isArray(raw[group])?raw[group].map(String):allowed;
     f[group]=new Set(incoming.filter(v=>allowed.includes(v)));
   });
+  if(raw.version===undefined && CONF_FILTERS_V1.every(value=>f.conf.has(value))){
+    f.conf.add("definition");
+  }
   return f;
 }
 function loadFilter(){
@@ -628,28 +679,26 @@ function panelHTML(name,title,body,{badge=""}={}){
   const expanded=!!panels[name], controls=`${name}PanelBody`;
   return `<button type="button" class="panelHead" aria-expanded="${expanded}" aria-controls="${controls}"
       aria-label="${escAttr(panelButtonLabel(name,expanded))}" onclick="togglePanel('${name}');event.stopPropagation()">
-      <span class="panelTitle">${title}</span>${badge?` <span class="panelBadge">${badge}</span>`:""}
+      <span class="panelTitle">${title}</span><span class="panelBadge" ${badge?"":"hidden"}>${badge}</span>
       <span class="panelChevron">${expanded?"−":"+"}</span></button>
     <div class="panelBody" id="${controls}" ${expanded?"":"hidden"}>${body}</div>`;
 }
 function legendHTML(){
   const L=LANG==='de'
-   ?{conf:"Konfidenz (Kantenfarbe)",b:"belegt",p:"plausibel",u:"umstritten",
+   ?{conf:"Konfidenz / Definition (Kantenfarbe)",
      pol:"Polarität (Vorzeichen + Linie)",plus:"gleichgerichtet (mehr → mehr)",minus:"gegengerichtet (mehr → weniger)",loop:"gebogen = Rückkopplung",
      nodes:"Knoten",nl:"◇ Verzweigung · ◎ Konvergenz · ★ Kipp-Variable · 🔒 verriegelt · ⊙ Substrat",
      hub:"Dickerer Rahmen = stärker vernetzter Hub",loopColors:"Schleifenfarbe",re:"rot = verstärkend",ba:"blau = balancierend",
      routeColors:"Routenfarbe",ut:"grün = Utopie",dy:"rot = Dystopie",
-     sim:"DIST-Simulation",sg:"grün = stabilisierend",sr:"rot = destabilisierend",sc:"gestreift = Pfadkonflikt"}
-   :{conf:"Confidence (edge color)",b:"evidenced",p:"plausible",u:"contested",
+     sim:"Wirkungspfade ab DIST",sg:"↑ nur steigende Pfade",sr:"↓ nur fallende Pfade",sc:"gestreift = beide Richtungen"}
+   :{conf:"Confidence / definition (edge color)",
      pol:"Polarity (sign + line)",plus:"same-direction (more → more)",minus:"opposite-direction (more → less)",loop:"curved = feedback",
      nodes:"Nodes",nl:"◇ branch · ◎ convergence · ★ tipping · 🔒 locked · ⊙ substrate",
      hub:"Thicker frame = more connected hub",loopColors:"Loop color",re:"red = reinforcing",ba:"blue = balancing",
      routeColors:"Route color",ut:"green = utopia",dy:"red = dystopia",
-     sim:"DIST simulation",sg:"green = stabilizing",sr:"red = destabilizing",sc:"striped = path conflict"};
+     sim:"Effect paths from DIST",sg:"↑ increasing paths only",sr:"↓ decreasing paths only",sc:"striped = both directions"};
   return `<div style="margin-bottom:6px"><b>${L.conf}</b></div>
-   <div class="li"><span class="sw" style="border-color:var(--belegt)"></span> ${L.b}</div>
-   <div class="li"><span class="sw" style="border-color:var(--plausibel)"></span> ${L.p}</div>
-   <div class="li"><span class="sw" style="border-color:var(--umstritten)"></span> ${L.u}</div>
+   ${CONF_FILTERS.map(c=>`<div class="li"><span class="sw" style="border-color:var(--${c})"></span> ${CONFLABEL[LANG][c]}</div>`).join("")}
    <div style="margin:8px 0 4px"><b>${L.pol}</b></div>
    <div class="li"><span class="sw" style="border-color:var(--muted)"></span> <b>+</b> ${L.plus}</div>
    <div class="li"><span class="sw" style="border-color:var(--muted);border-top-style:dashed"></span> <b>−</b> ${L.minus}</div>
@@ -664,13 +713,13 @@ function legendHTML(){
    <div class="li"><span class="sw" style="border-color:${ROUTE_COLOR.utopia}"></span> ${L.ut}</div>
    <div class="li"><span class="sw" style="border-color:${ROUTE_COLOR.dystopia}"></span> ${L.dy}</div>
    <div style="margin:8px 0 4px"><b>${L.sim}</b></div>
-   <div class="li"><span class="sw" style="border-color:#78c86f"></span> ${L.sg}</div>
-   <div class="li"><span class="sw" style="border-color:#e05a5a"></span> ${L.sr}</div>
+   <div class="li"><span class="sw" style="border-color:#77b7eb"></span> ${L.sg}</div>
+   <div class="li"><span class="sw" style="border-color:#cd9ad7"></span> ${L.sr}</div>
    <div class="li"><span class="sw" style="border-color:#c9b458;border-top-style:dashed"></span> ${L.sc}</div>`;
 }
 function saveFilter(){
   try{localStorage.setItem(FILTER_KEY,JSON.stringify({
-    conf:[...filter.conf],chain:[...filter.chain],pol:[...filter.pol]
+    version:2,conf:[...filter.conf],chain:[...filter.chain],pol:[...filter.pol]
   }));}catch{}
 }
 function filterActive(){
@@ -709,18 +758,18 @@ function simModeLabel(mode){
 function simSummaryHTML(){
   if(!activeSim) return "";
   const S=SIMTXT[LANG], c=activeSim.counts;
-  return `<div class="simCounts"><span class="simPill good">${c.good} ${S.good}</span>
-    <span class="simPill bad">${c.bad} ${S.bad}</span>
+  return `<div class="simCounts"><span class="simPill up">↑ ${c.up} ${S.up}</span>
+    <span class="simPill down">↓ ${c.down} ${S.down}</span>
     <span class="simPill conflict">${c.conflict} ${S.conflict}</span></div>`;
 }
 function simControlHTML(){
   const S=SIMTXT[LANG];
   const mark=mode=>`<span class="simMode ${distSimMode===mode?"active":""}">${simModeLabel(mode)}</span>`;
-  return `<div class="simControl"><b>${S.title}</b> <span class="simMode">${S.experimental}</span>
+  return `<div class="simControl"><b>${S.title}</b>
     <input id="distSimRange" type="range" min="-1" max="1" step="1" value="${distSimMode}"
-      aria-label="${escAttr(S.title)}" oninput="setDistSim(Number(this.value))">
+      aria-label="${escAttr(S.title)}" aria-valuetext="${simModeLabel(distSimMode)}" oninput="setDistSim(Number(this.value))">
     <div class="simScale">${mark(-1)}${mark(0)}${mark(1)}</div>
-    <div class="simHint">${S.note}</div><div id="simSummary">${simSummaryHTML()}</div></div>`;
+    <div class="simHint">${S.hint}</div><div id="simSummary" aria-live="polite">${simSummaryHTML()}</div></div>`;
 }
 function traceActionsHTML(id){
   const T=TRACETXT[LANG];
@@ -809,7 +858,7 @@ function jumpToSearch(){
   if(input) input.value=id;
   if(status) status.textContent=id;
   centerOnNode(id);
-  showNode(id);
+  inspectMapNode(id);
 }
 function edgeIndexByPair(f,t){return EDGES.findIndex(e=>e.f===f&&e.t===t);}
 function loopSets(loop){
@@ -840,39 +889,44 @@ function traceSets(id,direction){
   return {nodes,edges};
 }
 function distSimResult(mode){
-  const data=new Map([["DIST",{depth:0,signs:new Set([mode])}]]);
-  const queue=[{id:"DIST",sign:mode,depth:0}], edges=new Set();
-  while(queue.length){
-    const current=queue.shift();
-    const currentData=data.get(current.id);
-    if(!currentData||currentData.depth!==current.depth) continue;
-    EDGES.forEach((edge,ei)=>{
-      if(edge.f!==current.id) return;
-      edges.add(ei);
-      const nextDepth=current.depth+1;
-      const nextSign=current.sign*(edge.pol==="+"?1:-1);
-      const nextData=data.get(edge.t);
-      if(!nextData){
-        data.set(edge.t,{depth:nextDepth,signs:new Set([nextSign])});
-        queue.push({id:edge.t,sign:nextSign,depth:nextDepth});
-      } else if(nextData.depth===nextDepth&&!nextData.signs.has(nextSign)){
-        nextData.signs.add(nextSign);
-        queue.push({id:edge.t,sign:nextSign,depth:nextDepth});
-      }
-    });
-  }
-  const nodes=new Set(data.keys()), state={}, counts={good:0,bad:0,conflict:0};
-  data.forEach((entry,id)=>{
-    if(entry.signs.size>1){
-      state[id]="conflict"; counts.conflict+=1; return;
-    }
-    const signal=[...entry.signs][0];
-    const valence=SIM_VALENCE[id]||1;
-    const qualitative=signal*valence;
-    state[id]=qualitative>=0?"good":"bad";
-    counts[state[id]]+=1;
+  const outgoing=new Map();
+  EDGES.forEach((edge,index)=>{
+    if(!edgeVisible(edge)) return;
+    if(!outgoing.has(edge.f)) outgoing.set(edge.f,[]);
+    outgoing.get(edge.f).push(index);
   });
-  return {mode,nodes,edges,state,counts};
+  const nodes=new Set(["DIST"]), edges=new Set();
+  const paths=Object.create(null), state=Object.create(null), counts={up:0,down:0,conflict:0};
+  const onPath=new Set(["DIST"]), path=[];
+
+  function visit(id,sign){
+    for(const index of outgoing.get(id)||[]){
+      const edge=EDGES[index];
+      if(onPath.has(edge.t)) continue;
+      const nextSign=edge.pol==="+"?sign:-sign;
+      const direction=nextSign>0?"up":"down";
+      nodes.add(edge.t);
+      edges.add(index);
+      path.push(index);
+      const examples=paths[edge.t]??={up:null,down:null};
+      if(!examples[direction]||path.length<examples[direction].length){
+        examples[direction]=path.slice();
+      }
+
+      // Another path to the same node can still reach a different set of successors.
+      onPath.add(edge.t);
+      visit(edge.t,nextSign);
+      onPath.delete(edge.t);
+      path.pop();
+    }
+  }
+  if(mode) visit("DIST",mode);
+  for(const [id,examples] of Object.entries(paths)){
+    const direction=examples.up&&examples.down?"conflict":examples.up?"up":"down";
+    state[id]=direction;
+    counts[direction]++;
+  }
+  return {mode,nodes,edges,state,counts,paths};
 }
 function activeLoopEdges(){
   const loop=LOOPS.find(l=>l.id===activeLoopId);
@@ -885,14 +939,10 @@ function activeRouteEdges(){
 function activeTraceEdges(){
   return activeTrace?traceSets(activeTrace.id,activeTrace.direction).edges:new Set();
 }
-function activeSimEdges(){
-  return activeSim?activeSim.edges:new Set();
-}
 function activeForcedEdges(){
   const edges=activeLoopEdges();
   activeRouteEdges().forEach(ei=>edges.add(ei));
   activeTraceEdges().forEach(ei=>edges.add(ei));
-  activeSimEdges().forEach(ei=>edges.add(ei));
   return edges;
 }
 function syncLoopSelect(){
@@ -915,12 +965,21 @@ function syncTraceButtons(){
 }
 function syncDistSimControl(){
   const range=document.getElementById("distSimRange");
-  if(range) range.value=distSimMode;
+  if(range){
+    range.value=distSimMode;
+    range.setAttribute("aria-valuetext",simModeLabel(distSimMode));
+  }
   document.querySelectorAll(".simScale .simMode").forEach((item,index)=>{
     setClass(item,"active",[-1,0,1][index]===distSimMode);
   });
   const summary=document.getElementById("simSummary");
   if(summary) summary.innerHTML=simSummaryHTML();
+  const badge=document.querySelector("#analysis .panelBadge");
+  if(badge){
+    const count=activeAnalysisCount();
+    badge.hidden=!count;
+    badge.textContent=count?`${count} ${PANELTXT[LANG].active}`:"";
+  }
 }
 function edgeVisible(e){
   const chain=String(NODES[e.f]?.chain);
@@ -940,11 +999,17 @@ function applyFilters(){
 function toggleFilter(group,value,checked){
   const set=filter[group];
   if(checked) set.add(String(value)); else set.delete(String(value));
-  saveFilter(); renderFilters(); applyFilters();
+  refreshFilterResults();
 }
 function resetFilters(){
   filter=defaultFilter();
-  saveFilter(); renderFilters(); applyFilters();
+  refreshFilterResults();
+}
+function refreshFilterResults(){
+  saveFilter();
+  renderFilters();
+  if(distSimMode) setDistSim(distSimMode);
+  else applyFilters();
 }
 function loopPathText(loop){
   const ids=loop.edges.map(edge=>edge[0]);
@@ -976,8 +1041,9 @@ function showTraceSummary(result,direction){
   summary.textContent=`${T.active}: ${T[direction]} · ${result.nodes.size} ${T.nodes} · ${result.edges.size} ${T.edges}`;
 }
 function clearDistSimClasses(){
-  document.querySelectorAll(".nodeBox.simGood,.nodeBox.simBad,.nodeBox.simConflict").forEach(node=>{
-    node.classList.remove("simGood","simBad","simConflict");
+  document.querySelectorAll(".nodeBox.simUp,.nodeBox.simDown,.nodeBox.simConflict").forEach(node=>{
+    node.classList.remove("simUp","simDown","simConflict");
+    node.setAttribute("aria-label",nodeAriaLabel(node.dataset.id));
   });
 }
 function applyDistSimClasses(result){
@@ -985,19 +1051,89 @@ function applyDistSimClasses(result){
   Object.entries(result.state).forEach(([id,state])=>{
     const node=document.querySelector(`.nodeBox[data-id="${id}"]`);
     if(!node) return;
-    setClass(node,"simGood",state==="good");
-    setClass(node,"simBad",state==="bad");
+    node.setAttribute("aria-label",`${nodeAriaLabel(id)} ${SIMTXT[LANG][state]}.`);
+    setClass(node,"simUp",state==="up");
+    setClass(node,"simDown",state==="down");
     setClass(node,"simConflict",state==="conflict");
   });
 }
-function showDistSim(result){
+function simPathHTML(direction,indices){
   const S=SIMTXT[LANG];
-  const c=result.counts;
-  const h=`<div class="title">${S.title}</div>
-    <span class="tag" style="background:#222732;color:#cdd2da">${S.mode}: ${simModeLabel(result.mode)}</span>
-    <div class="row"><div class="k">${S.result}</div>${c.good} ${S.good} · ${c.bad} ${S.bad} · ${c.conflict} ${S.conflict}</div>
-    <div class="row"><div class="k">${S.method}</div>${S.note}</div>`;
-  document.getElementById("detail").innerHTML=h;
+  let sign=distSimMode;
+  const trail=[`${S.title} ${sign>0?"↑":"↓"}`];
+  const steps=indices.map(index=>{
+    const edge=EDGES[index];
+    sign*=edge.pol==="+"?1:-1;
+    trail.push(`${escAttr(NL(NODES[edge.t]))} ${sign>0?"↑":"↓"}`);
+    const source=edge.src?`<div class="edgeSource">📎 ${linkify(edge.src)}</div>`:"";
+    return `<li><b>${edge.f} → ${edge.t} (${edge.pol})</b> · ${CONFLABEL[LANG][edge.conf]}<br>${escAttr(EM(edge))}${source}</li>`;
+  });
+  return `<section class="simPath ${direction}"><strong>${direction==="up"?"↑ "+S.upPath:"↓ "+S.downPath}</strong>
+    <div class="simTrail">${trail.join(" → ")}</div>
+    <button type="button" class="traceBtn" data-sim-direction="${direction}" aria-pressed="false"
+      onclick="toggleSimPath('${direction}')">${S.highlight}</button>
+    <details><summary>${S.steps}</summary><ol>${steps.join("")}</ol></details></section>`;
+}
+function toggleSimPath(direction){
+  if(!activeSim?.paths[simTargetId]?.[direction]) return;
+  simDirection=simDirection===direction?"":direction;
+  if(matchMedia("(max-width:760px)").matches){
+    const open=Object.keys(panels).find(name=>panels[name]);
+    if(open) togglePanel(open);
+    stage.scrollIntoView({block:"start"});
+  }
+  drawSimSelection(true);
+}
+function drawSimSelection(fitSelection=false){
+  const indices=activeSim.paths[simTargetId]?.[simDirection];
+  let selection=activeSim;
+  if(indices){
+    const nodes=new Set(["DIST",...indices.map(index=>EDGES[index].t)]);
+    selection={nodes,edges:new Set(indices),tint:simDirection==="up"?"#77b7eb":"#cd9ad7"};
+  }
+  highlight(selection);
+  if(fitSelection) fit(selection.nodes);
+  document.querySelectorAll("[data-sim-direction]").forEach(button=>{
+    const selected=button.dataset.simDirection===simDirection;
+    button.setAttribute("aria-pressed",selected);
+    button.textContent=selected?SIMTXT[LANG].allPaths:SIMTXT[LANG].highlight;
+  });
+}
+function selectSimTarget(id){
+  simTargetId=id;
+  simDirection="";
+  const paths=activeSim.paths[id], select=document.getElementById("simTarget");
+  if(select) select.value=id;
+  const container=document.getElementById("simPaths");
+  if(container && paths){
+    container.innerHTML=["up","down"].filter(direction=>paths[direction])
+      .map(direction=>simPathHTML(direction,paths[direction])).join("");
+  }
+  drawSimSelection();
+}
+function showDistSim(preferredTarget){
+  const S=SIMTXT[LANG], targets=Object.keys(activeSim.state);
+  targets.sort((a,b)=>NL(NODES[a]).localeCompare(NL(NODES[b]),LANG));
+  const examples=[preferredTarget,"Dp",...targets.filter(id=>activeSim.state[id]==="conflict"),...targets];
+  const target=examples.find(id=>activeSim.paths[id])||"";
+  const options=["conflict","up","down"].map(state=>{
+    const group=targets.filter(id=>activeSim.state[id]===state);
+    if(!group.length) return "";
+    const items=group.map(id=>`<option value="${id}">${id} · ${escAttr(NL(NODES[id]))}</option>`);
+    return `<optgroup label="${escAttr(S[state])}">${items.join("")}</optgroup>`;
+  }).join("");
+  const picker=target?`<label for="simTarget">${S.target}</label>
+    <select id="simTarget" class="simTarget" onchange="selectSimTarget(this.value)">${options}</select>
+    <div id="simPaths"></div>
+    <button type="button" class="traceBtn" onclick="showNode(simTargetId)">${S.nodeDetail}</button>`:`<p>${S.empty}</p>`;
+  document.getElementById("detail").innerHTML=`<div class="title">${S.paths}</div>
+    <div class="tag">${S.title} · ${simModeLabel(distSimMode)}</div>
+    <div class="row">${picker}</div><div class="row"><div class="k">${S.method}</div>${S.note}</div>`;
+  selectSimTarget(target);
+}
+function inspectMapNode(id){
+  if(activeSim?.paths[id]) selectSimTarget(id);
+  else showNode(id);
 }
 function clearRouteSequence(){
   routeTimers.forEach(timer=>clearTimeout(timer));
@@ -1088,7 +1224,9 @@ function traceFrom(id,direction){
   showTraceSummary(result,direction);
 }
 function setDistSim(mode){
+  const previousTarget=activeSim?simTargetId:"";
   distSimMode=Math.max(-1,Math.min(1,Number(mode)||0));
+  activeChapter=0;
   activeLoopId="";
   activeRouteId="";
   activeTrace=null;
@@ -1101,18 +1239,17 @@ function setDistSim(mode){
   syncLoopSelect();
   syncRouteButtons();
   syncTraceButtons();
+  syncRomanBtn();
   if(!distSimMode){
-    renderAnalysis();
-    applyFilters();
     clearDetail();
     return;
   }
   activeSim=distSimResult(distSimMode);
-  renderAnalysis();
-  highlight({nodes:activeSim.nodes,edges:activeSim.edges});
+  syncDistSimControl();
   applyDistSimClasses(activeSim);
   applyFilters();
-  showDistSim(activeSim);
+  setHash("");
+  showDistSim(previousTarget);
 }
 
 const NS="http://www.w3.org/2000/svg";
@@ -1147,14 +1284,10 @@ function activateByKey(ev,action){
 
 const svg=document.getElementById("svg");
 const stage=document.getElementById("stage");
-const legendEl=document.getElementById("legend");
-const filtersEl=document.getElementById("filters");
-const analysisEl=document.getElementById("analysis");
-const mapToolsEl=document.getElementById("mapTools");
 const minimapSvg=document.getElementById("minimapSvg");
 const NW=200, NH=72;
-const CONF={belegt:"var(--belegt)",plausibel:"var(--plausibel)",umstritten:"var(--umstritten)",spekulativ:"var(--spekulativ)"};
-const CONFHEX={belegt:"#3ea66b",plausibel:"#d49a2a",umstritten:"#9b6bd6",spekulativ:"#c0564f"};
+const CONF={belegt:"var(--belegt)",plausibel:"var(--plausibel)",umstritten:"var(--umstritten)",spekulativ:"var(--spekulativ)",definition:"var(--definition)"};
+const CONFHEX={belegt:"#3ea66b",plausibel:"#d49a2a",umstritten:"#9b6bd6",spekulativ:"#c0564f",definition:"#80c8e8"};
 const TYPE={
   start:{fill:"#16314d",stroke:"#4a90d9",badge:""},
   branch:{fill:"#2a2433",stroke:"#8a6fb0",badge:"◇"},
@@ -1191,7 +1324,7 @@ for(const c in CONFHEX){
 }
 const simPattern=el("pattern",{id:"simConflictPattern",patternUnits:"userSpaceOnUse",width:10,height:10,patternTransform:"rotate(45)"});
 simPattern.appendChild(el("rect",{width:10,height:10,fill:"#252412"}));
-simPattern.appendChild(el("path",{d:"M0 0 L0 10",stroke:"#c9b458","stroke-width":3}));
+simPattern.appendChild(el("path",{d:"M0 0 L0 10",stroke:"#534b29","stroke-width":3}));
 defs.appendChild(simPattern);
 svg.appendChild(defs);
 const gEdges=el("g");gRoot.appendChild(gEdges);
@@ -1199,6 +1332,7 @@ const gNodes=el("g");gRoot.appendChild(gNodes);
 let focusId=null, focusEdgeId=null, activeLoopId="", activeRouteId="", routeTimers=[];
 let activeTrace=null;
 let distSimMode=0, activeSim=null;
+let simTargetId="", simDirection="";
 let activeChapter=0, hashMuted=true;
 
 function setClass(node,cls,on){node.classList.toggle(cls,!!on);}
@@ -1212,7 +1346,7 @@ function clearHighlight(){
   document.documentElement.style.removeProperty("--focus-glow");
   document.documentElement.style.removeProperty("--loop-tint");
   document.querySelectorAll("#stage .dim,#stage .hot,#stage .loopTint,#stage .routeStep").forEach(node=>node.classList.remove("dim","hot","loopTint","routeStep"));
-  syncLoopSelect(); syncRouteButtons(); syncTraceButtons(); syncDistSimControl(); syncRomanBtn(); renderAnalysis(); applyFilters();
+  syncLoopSelect(); syncRouteButtons(); syncTraceButtons(); syncDistSimControl(); syncRomanBtn(); applyFilters();
 }
 function highlight({nodes=new Set(),edges=new Set(),tint=null}={}){
   const hasFocus=nodes.size>0||edges.size>0;
@@ -1262,9 +1396,9 @@ function focusEdge(edge,ei=edgeIndex(edge)){
   updateMinimap();
 }
 
-function graphBounds(){
+function graphBounds(ids=Object.keys(NODES)){
   let minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9;
-  for(const id in NODES){
+  for(const id of ids){
     const n=NODES[id];
     minX=Math.min(minX,n.x); minY=Math.min(minY,n.y);
     maxX=Math.max(maxX,n.x+NW); maxY=Math.max(maxY,n.y+NH);
@@ -1272,15 +1406,20 @@ function graphBounds(){
   return {minX,minY,maxX,maxY,w:maxX-minX,h:maxY-minY};
 }
 function resetView(){fit();}
-function fit(){
-  const b=graphBounds(), pad=60, r=stage.getBoundingClientRect();
+let fittedView=true;
+function fit(ids){
+  const b=graphBounds(ids), r=stage.getBoundingClientRect();
+  if(!r.width||!r.height) return;
+  const pad=Math.min(60,r.width*.08,r.height*.08);
   const k=Math.min((r.width-pad*2)/b.w,(r.height-pad*2)/b.h,1.4);
+  fittedView=!ids;
   view.k=k;
-  view.x=pad-b.minX*k+(r.width-pad*2-b.w*k)/2;
-  view.y=pad-b.minY*k;
+  view.x=(r.width-b.w*k)/2-b.minX*k;
+  view.y=(r.height-b.h*k)/2-b.minY*k;
   apply();
 }
 function centerOnNode(id){
+  fittedView=false;
   const c=center(id), r=stage.getBoundingClientRect();
   const k=Math.max(.72,Math.min(view.k,1.45));
   view.k=k;
@@ -1381,11 +1520,11 @@ function drawNodes(){
     const div=document.createElement("div");
     div.className="nlabel";
     div.innerHTML=(t.badge?`<span class="badge" style="margin-right:5px">${t.badge}</span>`:"")+NL(n);
-    const openNode=ev=>{ev.stopPropagation();showNode(id);};
+    const openNode=ev=>{ev.stopPropagation();inspectMapNode(id);};
     div.addEventListener("click",openNode);
     fo.appendChild(div);g.appendChild(fo);
     g.addEventListener("click",openNode);
-    g.addEventListener("keydown",ev=>activateByKey(ev,()=>showNode(id)));
+    g.addEventListener("keydown",ev=>activateByKey(ev,()=>inspectMapNode(id)));
     g.addEventListener("focus",()=>g.classList.add("kbdFocus"));
     g.addEventListener("blur",()=>g.classList.remove("kbdFocus"));
     gNodes.appendChild(g);
@@ -1408,6 +1547,8 @@ const KREF={
   K17:"https://joint-research-centre.ec.europa.eu/jrc-news-and-updates/tackling-eus-shrinking-workforce-better-education-more-women-jobs-skilled-migration-2025-06-11_en",
   K18:"https://www.eurofound.europa.eu/en/publications/all/online-platform-work-european-union-implications-working-conditions-access-to-information",
   K19:"https://www.csis.org/analysis/rare-earth-export-restrictions-one-year-later",
+  K20:"https://www.imf.org/external/np/pp/eng/2013/050913.pdf#page=53",
+  K21:"https://www.dallasfed.org/research/economics/2026/0106",
   DE01:"https://doku.iab.de/forschungsbericht/2025/fb2325.pdf"
 };
 function linkify(t){return t.replace(/\b(K\d{2}|DE\d{2})\b/g,m=>KREF[m]
@@ -1444,18 +1585,16 @@ function showEdge(e,ei=edgeIndex(e)){
   setHash("e="+e.f+"-"+e.t);
 }
 function polLabel(e){const T=POLTXT[LANG];return (e.pol==="+"?T.p:T.m)+(e.loop?T.loop:"");}
+function edgeButton(e,label){
+  const ei=edgeIndex(e), m=EM(e);
+  return `<button class="edgeDetail" type="button" onclick="showEdge(EDGES[${ei}],${ei})">
+    <span style="color:${CONFHEX[e.conf]}">${e.pol==="+"?"＋":"－"}</span> ${label}
+    <span class="mech">${m.slice(0,90)}${m.length>90?"…":""}</span></button>`;
+}
 function edgeLine(e,other,incoming){
-  const arrow=incoming?"← ":"→ ", m=EM(e);
-  return `<div style="margin:5px 0;cursor:pointer" onclick='__se(${JSON.stringify(JSON.stringify(e))})'>
-    <span style="color:${CONFHEX[e.conf]}">${e.pol==="+"?"＋":"－"}</span> ${arrow}${other}
-    <div class="mech" style="color:var(--muted);font-size:11.5px;margin:2px 0 0 14px">${m.slice(0,90)}${m.length>90?"…":""}</div>
-    ${e.src?`<div style="color:#6f9a6f;font-size:10.5px;margin:2px 0 0 14px">📎 ${linkify(e.src)}</div>`:""}</div>`;
+  const source=e.src?`<div class="edgeSource">📎 ${linkify(e.src)}</div>`:"";
+  return `<div class="edgeEntry">${edgeButton(e,(incoming?"← ":"→ ")+other)}${source}</div>`;
 }
-function parseEdgePayload(s){
-  const parsed=typeof s==="string"?JSON.parse(s):s;
-  return typeof parsed==="string"?JSON.parse(parsed):parsed;
-}
-window.__se=s=>showEdge(parseEdgePayload(s));
 function clearDetail(){
   clearHighlight();
   document.getElementById("detail").innerHTML=
@@ -1477,6 +1616,10 @@ function applyHash(){
   } else if(m[1]==="e"){
     const i=m[2].indexOf("-"), f=m[2].slice(0,i), t=m[2].slice(i+1), ei=edgeIndexByPair(f,t);
     if(ei>-1){centerOnNode(f);showEdge(EDGES[ei],ei);}
+    else {
+      const replacement={"SURP-DIST":"GAIN","DIST-SEC":"GAIN","C-Dp":"PRESS","D-Dp":"PRESS"}[m[2]];
+      if(typeof replacement==="string"){centerOnNode(replacement);showNode(replacement);}
+    }
   } else {
     const n=Number(m[2]);
     if(ROMAN[n]) showChapter(n);
@@ -1484,10 +1627,7 @@ function applyHash(){
 }
 window.addEventListener("hashchange",applyHash);
 function chLine(e){
-  const m=EM(e);
-  return `<div style="margin:6px 0;cursor:pointer" onclick='__se(${JSON.stringify(JSON.stringify(e))})'>
-    <span style="color:${CONFHEX[e.conf]}">${e.pol==="+"?"＋":"－"}</span> ${NL(NODES[e.f])} → ${NL(NODES[e.t])}
-    <div class="mech" style="color:var(--muted);font-size:11.5px;margin:2px 0 0 14px">${m.slice(0,90)}${m.length>90?"…":""}</div></div>`;
+  return `<div class="edgeEntry">${edgeButton(e,NL(NODES[e.f])+" → "+NL(NODES[e.t]))}</div>`;
 }
 function showChapter(n){
   const ch=ROMAN[n]; if(!ch) return;
@@ -1532,40 +1672,79 @@ function render(){
   document.querySelector(".vselect").setAttribute("aria-label",A11YTXT[LANG].version);
   renderMapTools(); renderPanels(); drawEdges(); drawNodes(); renderMinimap(); applyFilters(); clearDetail();
 }
-function toggleLang(){LANG=LANG==="de"?"en":"de";render();}
+function toggleLang(){
+  const mode=distSimMode, target=simTargetId, direction=simDirection;
+  const hash=location.hash;
+  LANG=LANG==="de"?"en":"de";
+  render();
+  if(mode){
+    setDistSim(mode);
+    if(activeSim.paths[target]) selectSimTarget(target);
+    simDirection=direction;
+    drawSimSelection();
+  } else if(hash){
+    setHash(hash.slice(1));
+    applyHash();
+  }
+}
 
 // pan & zoom
 function apply(){
   gRoot.setAttribute("transform",`translate(${view.x},${view.y}) scale(${view.k})`);
   updateMinimap();
 }
-let drag=null;
-legendEl.addEventListener("click",e=>e.stopPropagation());
-legendEl.addEventListener("mousedown",e=>e.stopPropagation());
-legendEl.addEventListener("wheel",e=>e.stopPropagation(),{passive:true});
-filtersEl.addEventListener("click",e=>e.stopPropagation());
-filtersEl.addEventListener("mousedown",e=>e.stopPropagation());
-filtersEl.addEventListener("wheel",e=>e.stopPropagation(),{passive:true});
-analysisEl.addEventListener("click",e=>e.stopPropagation());
-analysisEl.addEventListener("mousedown",e=>e.stopPropagation());
-analysisEl.addEventListener("wheel",e=>e.stopPropagation(),{passive:true});
-mapToolsEl.addEventListener("click",e=>e.stopPropagation());
-mapToolsEl.addEventListener("mousedown",e=>e.stopPropagation());
-mapToolsEl.addEventListener("wheel",e=>e.stopPropagation(),{passive:true});
-minimapSvg.addEventListener("click",e=>e.stopPropagation());
-minimapSvg.addEventListener("mousedown",e=>e.stopPropagation());
-minimapSvg.addEventListener("wheel",e=>e.stopPropagation(),{passive:true});
-stage.addEventListener("mousedown",e=>{drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};stage.classList.add("drag");});
-window.addEventListener("mousemove",e=>{if(!drag)return;view.x=drag.vx+(e.clientX-drag.x);view.y=drag.vy+(e.clientY-drag.y);apply();});
-window.addEventListener("mouseup",()=>{drag=null;stage.classList.remove("drag");});
-stage.addEventListener("wheel",e=>{e.preventDefault();
-  const r=stage.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
-  const f=e.deltaY<0?1.1:0.9,nk=Math.max(.3,Math.min(2.4,view.k*f));
-  view.x=mx-(mx-view.x)*(nk/view.k);view.y=my-(my-view.y)*(nk/view.k);view.k=nk;apply();
+const mapPointers=new Map();
+let gestureMoved=false;
+function gestureFrame(){
+  const [a,b]=mapPointers.values();
+  if(!b) return {x:a.x,y:a.y,distance:0};
+  return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,distance:Math.hypot(a.x-b.x,a.y-b.y)};
+}
+function moveView(from,to,factor){
+  const r=svg.getBoundingClientRect();
+  const scale=Math.max(.04,Math.min(2.4,view.k*factor));
+  view.x=to.x-r.left-(from.x-r.left-view.x)*scale/view.k;
+  view.y=to.y-r.top-(from.y-r.top-view.y)*scale/view.k;
+  view.k=scale;
+  fittedView=false;
+  apply();
+}
+svg.addEventListener("pointerdown",e=>{
+  if(e.button!==0||mapPointers.size===2) return;
+  gestureMoved=mapPointers.size>0;
+  mapPointers.set(e.pointerId,{x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY});
+  e.target.setPointerCapture(e.pointerId);
+});
+svg.addEventListener("pointermove",e=>{
+  const point=mapPointers.get(e.pointerId);
+  if(!point) return;
+  if(!gestureMoved&&Math.hypot(e.clientX-point.startX,e.clientY-point.startY)<4) return;
+  const from=gestureFrame();
+  point.x=e.clientX; point.y=e.clientY;
+  const to=gestureFrame();
+  gestureMoved=true;
+  stage.classList.add("drag");
+  moveView(from,to,from.distance&&to.distance?to.distance/from.distance:1);
+});
+function releasePointer(e){
+  mapPointers.delete(e.pointerId);
+  if(!mapPointers.size) stage.classList.remove("drag");
+}
+svg.addEventListener("pointerup",releasePointer);
+svg.addEventListener("pointercancel",releasePointer);
+svg.addEventListener("lostpointercapture",releasePointer);
+svg.addEventListener("click",e=>{
+  if(gestureMoved&&e.detail) e.stopImmediatePropagation();
+},true);
+svg.addEventListener("wheel",e=>{
+  e.preventDefault();
+  const point={x:e.clientX,y:e.clientY};
+  moveView(point,point,e.deltaY<0?1.1:.9);
 },{passive:false});
 window.addEventListener("keydown",e=>{if(e.key==="Tab") setTimeout(()=>syncKeyboardFocus(),0);});
 window.addEventListener("mousedown",()=>clearKeyboardFocus());
-stage.addEventListener("click",()=>clearDetail());
+svg.addEventListener("click",()=>clearDetail());
+new ResizeObserver(()=>{if(fittedView) fit(); else updateMinimap();}).observe(stage);
 
 render();
 fit();

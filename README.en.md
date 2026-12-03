@@ -2,71 +2,82 @@
 
 [Deutsch](./README.md) · **English**
 
-A scenario of the future, built as a **system of effects**: not a vibe, not a prophecy, but a directed causal graph you can disagree with at a specific point. Every causal link carries a named mechanism ("because…"), a confidence (evidenced / plausible / contested), and a **sign** (+ same-direction / − opposite-direction).
+Quo Vadimus is an interactive map of possible social and economic developments. Each directed edge explains how a change in one quantity might affect another. Its sign gives the direction of the effect. Its color indicates the assessment of the evidence or a mathematical definition.
 
-The interactive map lives in [`quo-vadimus.html`](./quo-vadimus.html) — open it in a browser, click a node or an edge to see the mechanism. State **V0.5**: 54 nodes, 127 signed edges, structurally checked (no dead ends, no dangling references); 33 edges carry source citations. V0 through V0.4 are available as frozen intermediate states through the version menu in the header. The map is bilingual — use the DE/EN toggle in the header.
+The revised **V0.5** has 56 nodes and 129 signed edges. 34 edges include a source reference. The version menu still provides access to V0 through V0.4. The map also works as a local HTML file. [Open the map](https://3lc4pt41n.github.io/quo-vadimus/quo-vadimus.html) · [HTML file](./quo-vadimus.html)
 
-## The system in five sentences
+## What the system explores
 
-Seven independent starting conditions — AI automation, the tax system, the return of power politics, public debt, ecological degeneration, technological/medical progress, and demographics — almost all converge on the same few nodes: **precarization of the salaried middle (and, downstream, of workers)**, a **locational-competition lock** that blocks every national solution, and a contracting **moral circle**. Beneath the chains lies a substrate: the human as an organism that tends to itself first, then family, community, country, and lastly the world — Kantian universalism only in the exceptional state of abundance. Via perceived security (`SEC`), three forces pull the circle inward: precarization itself and two unpriced **externalities** — ecological degeneration and social erosion (felt poverty, homelessness, hopelessness, vandalism, crime). Yet the same future is also rich: automation, AI education, and medical progress generate a massive surplus. **Whether that becomes utopia or dystopia hangs on a single switch — not abundance versus scarcity, but distributed versus captured abundance.**
+Automation and medical progress can create wealth. Whether households benefit depends in part on employment, ownership and social policy. If housing costs rise or earnings become less predictable, people may feel less secure even as the economy grows. The map asks when those experiences might change the scope of solidarity, political decisions and international cooperation.
 
-## The tipping variable
+## How much reaches whom?
 
-> **Degree of distribution: Is the growing surplus broadly distributed — or captured by a few?**
+The map distinguishes three quantities for the same region, period and population group, for example the bottom 90 percent by income.
 
-It sits upstream of everything else (`DIST → SEC` on the map) and is **wired into the graph**, not merely asserted. What pushes it toward capture: the locational-competition lock (`LK`), power-based order (`ORD`), tax mispricing (`S2`), the debt-driven growth imperative (`WZ`), the concentrated upskilling of a few (`Au`), and autocracy (`SYS`). What lifts it: broadly accessible AI education (`EDU`), the surplus itself (`SURP`) — and since V0.1: the citizen fund (`FUND`), worker ownership (`OWN`), labor scarcity (`VAC`), plus, contested, external threat (`G`). Both poles hang on this one node:
+| Quantity | Meaning |
+| --- | --- |
+| `SURP` · Surplus | How much additional real value is available for distribution? |
+| `DIST` · Share | What proportion of that value reaches the group? |
+| `GAIN` · Material gain | How much reaches the group in real terms? This is surplus multiplied by share. |
 
-**Utopia route** — broadly distributed → broadly felt prosperity → perceived security rises → the moral circle widens → the locks open (supranational coordination becomes possible) → stabilization.
+A group receiving 20 percent of 100 units gets 20 units. If total surplus rises to 150 at the same share, the group gets 30. If it still gets 20, its share falls to about 13 percent. The two edges from `SURP` and `DIST` to `GAIN` are therefore marked **definition**. How secure those gains make households feel (`GAIN → SEC`) is a separate, empirically testable assumption.
 
-**Dystopia route** — captured → upskilling for the few, the rest precarious → **abundance without security** → the circle contracts *despite* wealth → social erosion, radicalization, renationalization, power-based order.
+The distribution control changes `DIST` while holding total surplus constant. Market power, worker ownership and international coordination can influence that share. Select their nodes to explore the mechanisms. The map also distinguishes political pressure for protection (`PRESS`) from implemented protection (`Dp`), which rises when funded policies actually reach households.
 
-The punchline: the dark attractor is not "decline." There is no lack of progress — progress is guaranteed and abundant. The dark attractor is **throttled abundance**: an enormous surplus, narrowly distributed, and therefore not experienced as security. The locks on the map are the machinery of that throttling.
+## Try the map
 
-## The bright forks
+1. Find a node using search or select it on the map. **Causes** and **Effects** highlight the quantities connected to it. Select an edge to read its mechanism and any source references.
+2. Open **Analysis** and set the distribution share to **more broadly shared** or **more concentrated**. Under **Effect on**, choose a target such as implemented social protection (`Dp`). Use **Read mechanisms** to inspect the steps and **Show on map** to follow a path.
+3. Try a filter. Each eligible path visits a node at most once. The map shows a shortest example for each possible direction. If both ↑ and ↓ are possible, the net effect is open. Even where all paths agree on direction, their strength, timing and likelihood remain unknown.
 
-The system keeps four narrow exits open — visible, so it stays a scenario and not a fate:
+## Feedback and countervailing forces
 
-**Productive debt** (investing rather than subsidizing consumption) can generate actual growth → positive-sum → wider circle. **AI education at scale** raises the degree of distribution directly and tips the upskilling path: more people into good roles instead of service and redundancy. **External threat** can widen the circle instead of contracting it — "Europe as a bloc," planetary cooperation against a shared climate risk (asymmetrically braked: war integrates, climate fragments). And **demographics** act as an anti-doom counterforce: a shrinking workforce leaves a gap that automation *fills* rather than merely displacing — dampening net job loss (while also driving debt).
+The **utopia route** traces how a broader share of the surplus might increase material gains and perceived security. If solidarity extends to more people, international rules and social protection may become easier to implement. The **dystopia route** traces how concentrated gains might interact with precarious work, social erosion and nationalist politics.
 
-## The deeper structure
+The current map contains **179 simple directed cycles**. The product of edge signs is reinforcing in 148 cycles and balancing in 31. This describes the connections. Claims about stable states, tipping thresholds or sustained oscillation would also require effect sizes and response times. Countervailing mechanisms are visible on the map. Labor shortages, for example, may soften displacement by automation even as some groups find it harder to enter an occupation.
 
-Three layers: the **surface** (seven chains), the **lock** (`LK` / locational competition, which bolts shut national go-it-alone moves), and the **substrate** (`P` — the concentric moral circle, governed by `SEC`, perceived security). Two **externality engines** mirror each other: ecological degeneration (`ECO`) and social erosion (`SOZ`) — both arise from the system, but their costs fall on society as a whole, and both feed back through `SEC`. Three self-sustaining **feedback loops** hold the dark attractor: renationalization → weaker competitiveness → more pressure → more precarization (`E→C`); precarization → less security → narrower circle → more closure (`C→SEC`); and social erosion → less security for everyone → narrower circle (`SOZ→SEC`).
+## Two mechanisms and their evidence
+
+- **Public debt and pressure for growth (`S4 → WZ`).** An effective interest rate above nominal GDP growth makes stabilizing the debt ratio harder. A sufficient primary surplus, with revenue exceeding spending before interest, can still stabilize the ratio. The political pressure to seek faster growth is rated plausible. [IMF guidance on debt dynamics, p. 53](https://www.imf.org/external/np/pp/eng/2013/050913.pdf#page=53)
+- **AI and early careers (`A → ENT`).** Dallas Fed researchers observe fewer young US workers entering highly AI-exposed occupations. How much of this pattern comes from the automation of junior tasks remains open. This mechanism is rated plausible. [Dallas Fed study](https://www.dallasfed.org/research/economics/2026/0106)
 
 ## Empirical mediators (evidence layer)
 
-A later extension replaces several abstract claims with observable intermediate variables — reducing dependence on the hard-to-measure premise `P`. New nodes include: housing-cost insecurity (`HOU`, explains falling `SEC` despite growth), institutional trust (`TRUST`, a measurable proxy for `P`: insecurity → loss of trust → populism), market power/concentration (`MPWR`, the economic capture channel via markups and labor share), the effectiveness of social protection (`SPROT`), adult-learning access (`ADL`), and demographic labor scarcity (`VAC`). These 15 edges carry source citations (Eurofound, OECD, World Inequality Lab, De Loecker/Autor, etc.), visible in the map's detail panel.
+Observable quantities make individual assumptions easier to test. These include the housing cost burden (`HOU`), institutional trust (`TRUST`), market power (`MPWR`), the effectiveness of social protection (`SPROT`), access to adult education (`ADL`) and labor shortages (`VAC`). The detail panel includes research from Eurofound and the OECD on links involving these quantities.
 
-## V0.1 — what the loop census and the Reddit discussion added
+## Version history
+
+The following sections record how the scenarios evolved. The revised V0.5 updates several earlier links, labels and assessments of the evidence.
+
+### V0.1 — what the loop census and the Reddit discussion added
 
 The first outside round ([r/SocialDemocracy](https://www.reddit.com/r/SocialDemocracy/comments/1u19nlw/)) and a machine-run structural analysis changed the map in five places:
 
-**Bistability instead of doom.** The census counts 178 cycles in V0.1, 148 of them self-reinforcing. Reinforcing loops are directionless — they amplify any displacement, downward and upward alike. The master loop `LK→DIST→SEC→P→LK` is now marked as feedback: the same wiring that holds the dystopia locks in as utopia once `DIST` rises. The map measures sensitivity, not probability.
+**Reinforcing feedback.** The V0.1 census found 178 simple cycles, 148 of them reinforcing. In that version, `LK→DIST→SEC→P→LK` linked competition between jurisdictions with distribution and security. The material pathway now goes through `GAIN`. Whether the system has multiple stable states cannot be inferred from that loop alone.
 
 **The citizen-fund fork (`CFT→FUND`).** The most concrete new exit: a cash flow tax with domestic payroll deductible — a robot tax without having to define a robot; automating firms pay, employing firms shield themselves — feeds a broadly diversified citizen fund paying a universal dividend. Self-financing (bypasses `FS`), exit-resistant (domestic cash flow cannot flee), politically armored Alaska-style. Remaining lock: hegemon retaliation (`ORD→CFT`, contested).
 
 **Economic democracy (`OWN`).** Worker-owned capital cannot flee — it sidesteps the location lock. But voice isn't ownership, and mandates get arbitraged via legal-form change (SE flight). Practicable as a financed option: worker right of first refusal, buyout fund (Marcora), co-op bank.
 
-**The Bismarck thermostat (`D→Dp`) and the fourth lock (`C→FS`).** Historically, radicalization produces redistribution via elite fear (Bismarck, the New Deal, the NHS at ~250% debt-to-GDP) — for the first time the map's social system contains balancing loops (30 in V0.1 versus 2 in V0). Pulling the other way: wage-financed redistribution depends on exactly the wage base the AI chain erodes.
+**The Bismarck loop.** V0.1 added `D→Dp` to represent the hypothesis that radicalization could prompt social reforms. The current model separates political pressure from measures that reach households (`D→PRESS→Dp`). An opposing funding channel (`C→FS`) tracks how an eroding wage base can limit what a government can finance.
 
 **Counter-edges & 2026 evidence.** The distribution gate leaks (`AUT→SEC`: consumption inequality is everywhere smaller than income inequality), mass threat historically lifted distribution (`G→DIST`, Scheve/Stasavage, contested), labor scarcity pushes `DIST` upward (`VAC→DIST`). And three "contested" bright forks have become running empirics: the global minimum tax in force (side-by-side carve-out instead of collapse), CBAM live since 1 Jan 2026, SAFE/Readiness 2030 signed by 18 member states.
 
-## V0.2 — the financial-externality engine
+### V0.2 — the financial-externality engine
 
 An outside round (r/wallstreetbets, the private-credit thesis) closed a real gap: the map had no node for **endogenous financial fragility**. Chain 4 models *public* debt (g vs. r), not private leverage and liquidity dynamics. New in V0.2: **`FIN` — debt-financed automation/asset bubble → boom-bust**, the **third externality engine** beside ecological (`ECO`) and social (`SOZ`) erosion. Shared signature: privatized gains, socialized losses, feedback onto everyone via `SEC`.
 
-`FIN` attacks the map's most optimistic assumption. The whole bright path hangs on `AUT→SURP→GROW` — the surplus is "guaranteed and lavish." `FIN` says: part of that surplus is a credit bubble (AI capex and buyouts on private credit, increasingly against "dead software & depreciating GPUs") that can burst rather than be distributed — the one place where *throttled* abundance tips into *destroyed* abundance. Wired with five edges: `AUT→FIN` (the boom builds the bust), `FIN→GROW−` (crash → recession, analogous to `ECO→GROW`), `FIN→SEC−` (savings/pensions wiped out — the engine signature), `FIN→C+` (credit crunch → layoffs, the fast Lehman channel) and `FIN→DIST−` (bailout asymmetry → capture, but *contested*: a crash can also deconcentrate wealth). Plus the **Minsky loop** `GROW→FIN+ (loop)`: realized gains feed leverage → fragility; with `FIN→GROW` it closes a **balancing** boom-bust oscillator (sign product −) that oscillates rather than running away. The recomputed loop census confirms it: V0.2 counts **179 cycles (148 reinforcing, 31 balancing)** — `FIN` adds exactly *one* new loop over V0.1 (178), and it is balancing.
+The new node added a financial channel alongside potential productivity gains. Rising asset prices can mimic real gains. A credit crunch can depress investment, employment and security. Alongside `AUT→FIN`, `FIN→GROW−`, `FIN→SEC−`, `FIN→C+` and the contested `FIN→DIST−`, the edge `GROW→FIN+` closed the Minsky loop. Its negative sign product identifies balancing feedback. Whether it generates oscillations also depends on factors such as response strengths and loan maturities. V0.2 counted **179 cycles (148 reinforcing, 31 balancing)**.
 
 Evidenced, not speculated: IMF GFSR 2024 (five vulnerabilities, "bad PIK" = 57% of BDC PIK, >40% negative cash flow) and real gating in Q1 2026 (Blue Owl capped at 5%, Blackstone +$400m own capital, Cliffwater at 7%; Fed 6/2026 dot plot flips to a hike). Deliberately *not* turned into nodes, because below the abstraction level: PIK, synthetic PIK via DDTL, private-credit CLOs, mark-to-model/Level-3 opacity, liquidity mismatch — they live as detail in `FIN`'s `note`. Likewise out: "worse than 2008 / from 2027" is timing speculation, not wired.
 
-## V0.3 — the broken career ladder
+### V0.3 — the broken career ladder
 
-The map modeled the AI shock as a *stock* problem so far: `B` displaces the established "mid-level/office" middle. It had no node for the *flow* problem — that AI eats the **bottom rung** first and a whole cohort misses its career entry. (The "hopelessness" in `SOZ` named only the symptom; the "entry" in the `C` note means the entry *of the wave*, not of a person.) New in V0.3: **`ENT` — entry-level erosion / career-ladder break**, the twin of `B` with inverted incidence.
+V0.3 added `ENT` to explore difficulty entering occupations as a possible effect of AI. While `B` concerns the employment of established workers, `ENT` describes whether young people can enter those jobs in the first place. The version linked barriers to entry with precarious work (`C`), social erosion (`SOZ`) and a smaller pool of future supervisors (`Au`). Labor shortages (`VAC`) might push in the opposite direction.
 
-The lever is the **ladder break**: AI automates exactly the junior rung by which one used to climb to the scarce oversight roles (`Au`). `ENT` thus attacks *two bright paths* — the `Au` pipeline dries up, and reskilling (`EDU`/`ADL`) fizzles without an on-ramp ("the learning curve is being automated"). Five edges: `A→ENT+` (junior tasks are the most codifiable → automated first), `ENT→C+` (blocked entry → youth precarization, a distinct flow channel), `ENT→SOZ+` (fills the "hopelessness" with a cause and a cohort), `ENT→Au−` (the ladder break) and `VAC→ENT−` (*contested*: labor scarcity *can* keep the rung open, but so far automation wins — "need the job to get the job"). `ENT` thus sharpens the `VAC` paradox: scarcity of the experienced alongside a surplus of the locked-out.
+The current map rates the automation mechanism `A→ENT` as plausible. The evidence section above discusses the observed US employment pattern and its possible causes. `ENT` added no new cycle.
 
-Evidenced: Dallas Fed (22–25-year-olds in AI-exposed occupations −13% since 2022), US entry-level postings −35% since 1/2023 (Revelio), UK tech graduate roles −46% (2024), graduate unemployment 9.7% (9/2025). *Contested* is the severity (class of 2026 projected +5.6%); "30% graduate unemployment" is speculative, not wired. `ENT` is upstream and closes no new cycle — the loop census stays **179 (148 reinforcing, 31 balancing)**.
-
-## V0.4 — a rival's economic statecraft
+### V0.4 — a rival's economic statecraft
 
 The map named the stage of power politics (`G` = "China/Taiwan…", `ORD` = power-based order, `SYS` = autocracy, `RES` = arms/prestige) but not the *economic weapons*. The lock `LK` was driven only *internally* (`S2`); an external subsidized rival was missing entirely, and the original **Autor China shock** (import competition → local job collapse) was wired nowhere — `MPWR` cites Autor only for *markups*, not the trade shock. New in V0.4: two nodes.
 
@@ -76,7 +87,7 @@ The map named the stage of power politics (`G` = "China/Taiwan…", `ORD` = powe
 
 Both hang on `G` and close no new cycle — the loop census stays **179 (148 reinforcing, 31 balancing)**. Deliberately kept separate (price/trade weapon vs. supply weapon), as the map also separates `S2`/`LK`/`MPWR`.
 
-## V0.5 — digital fragility (offense-dominance)
+### V0.5 — digital fragility (offense-dominance)
 
 The map modeled AI so far as a labor force (`A→B`/`ENT`) and a surplus force (`A→AUT`), never as an *offensive* one. New in V0.5: **`CYBER` — digital fragility**, the fourth Janus face of `A` and the **third fragility engine** beside `FIN` (financial) and `CHOKE` (physical). The map-distinct claim none of the others carries: the entire bright surplus runs on a networked software substrate, and AI tips the offense-defense balance.
 
@@ -86,7 +97,7 @@ Evidenced, not hype: Claude Mythos Preview (Anthropic, 7 Apr 2026) — thousands
 
 ## Which link don't you believe?
 
-The disagreement at the node is the engine. Three edges I'd attack first (two are already marked *contested* on the map):
+The disagreement at the node is the engine. These are three assumptions I'd examine first.
 
 1. **"AI makes jobs net-obsolete" (`A → B`, plausible).** Historically, automation rebuilt jobs rather than destroying them (the loom; ATMs → *more* bank tellers). If this edge flips, the first chain breaks at the root.
 
@@ -96,11 +107,11 @@ The disagreement at the node is the engine. Three edges I'd attack first (two ar
 
 ## Reading the map
 
-- **Edge color = confidence:** green evidenced · amber plausible · purple contested
-- **Sign = polarity:** solid / **+** = same-direction (more → more) · dashed / **−** = opposite-direction (more → less) · curved ↺ = feedback loop
-- **Nodes:** ◇ branch point · ◎ convergence (attractor) · ★ tipping variable · 🔒 locked · ⊙ substrate premise · green border = bright path
+- **Edge color** identifies mechanisms rated as evidenced, plausible or contested. The **definition** category marks the two mathematical inputs to material gains (`GAIN`).
+- **Signs** show what happens as the source quantity increases. A plus means the target increases, a minus means it decreases. A curved return edge closes a highlighted feedback loop.
+- **Node symbols** identify branches (◇), converging effects (◎), potential tipping points (★), constrained policy options (🔒) and premises (⊙).
 
-The file is data-driven: the `NODES` and `EDGES` objects at the top of the `<script>` block are the single source of truth. Every edge carries `conf` (confidence), `pol` (`+`/`−`), and optionally `loop:true`. A new chain = a few lines there.
+The `NODES` and `EDGES` data objects hold the model's quantities and links. Each edge has a sign (`pol`), a mechanism in both languages and a classification (`conf`).
 
 ---
 
